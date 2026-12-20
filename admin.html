@@ -21,7 +21,18 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background-color: var(--bg-color); color: var(--text-main); padding: 20px; }
-        header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0 15px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
         h1 { font-size: 1.3rem; color: #ffffff; }
 
         .status-badge { background-color: rgba(35, 134, 54, 0.15); color: #3fb950; border: 1px solid #238636; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
@@ -54,6 +65,14 @@
 
         .creator-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; background: #0d1117; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); }
         input, select { background: #0b0e14; border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 10px; border-radius: 6px; font-size: 0.85rem; }
+
+        /* Fallback styling for Deposits Control Centre without Tailwind */
+        .deposits-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; overflow-x: auto; }
+        .deposits-title { font-size: 1.1rem; font-weight: 700; color: #ffffff; margin-bottom: 12px; }
+        .text-muted-cell { text-align: center; color: var(--text-muted); padding: 16px; }
+        .text-error-cell { text-align: center; color: #f85149; padding: 16px; }
+        .mono-id { font-family: monospace; font-size: 0.8rem; color: #79c0ff; }
+        .amount-green { font-weight: 700; color: #3fb950; }
     </style>
 </head>
 <body>
@@ -85,31 +104,32 @@
                 <tbody id="re-body"><tr><td colspan="5">Checking database...</td></tr></tbody>
             </table>
         </section>
-      
+
         <!-- Deposits Control Centre -->
-<div class="bg-[#0f172a] border border-[#1e293b] rounded-xl p-4 mb-6 text-white shadow-lg">
-    <div class="flex justify-between items-center mb-4">
-        <h3 class="text-lg font-bold flex items-center gap-2">💳 Deposits Control Centre</h3>
-    </div>
-    <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm text-gray-300">
-            <thead>
-                <tr class="border-b border-[#1e293b] text-gray-400 text-xs uppercase tracking-wider">
-                    <th class="py-2 px-2">User ID</th>
-                    <th class="py-2 px-2">Amount</th>
-                    <th class="py-2 px-2">Method</th>
-                    <th class="py-2 px-2">Status</th>
-                    <th class="py-2 px-2">Action</th>
-                </tr>
-            </thead>
-            <tbody id="admin-deposits-table-body">
-                <tr>
-                    <td colspan="5" class="py-4 text-center text-gray-500">Loading deposits...</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
+        <section class="deposits-card bg-[#0f172a] border border-[#1e293b] rounded-xl p-4 mb-6 text-white shadow-lg">
+            <div class="card-header-flex flex justify-between items-center mb-4">
+                <h3 class="deposits-title text-lg font-bold flex items-center gap-2">💳 Deposits Control Centre</h3>
+                <button class="btn btn-secondary" onclick="exportToCSV('deposits')">📥 Export CSV</button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-gray-300">
+                    <thead>
+                        <tr class="border-b border-[#1e293b] text-gray-400 text-xs uppercase tracking-wider">
+                            <th class="py-2 px-2">User ID</th>
+                            <th class="py-2 px-2">Amount</th>
+                            <th class="py-2 px-2">Method</th>
+                            <th class="py-2 px-2">Status</th>
+                            <th class="py-2 px-2">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-deposits-table-body">
+                        <tr>
+                            <td colspan="5" class="text-muted-cell">Loading deposits...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
         <!-- GIFT CARDS -->
         <section class="control-card">
@@ -162,6 +182,7 @@
 
         function loadAll() {
             fetchRealEstate();
+            fetchAdminDeposits();
             fetchGiftCards();
             fetchTransactions();
             fetchUsers();
@@ -275,76 +296,76 @@
             if (!error) { alert('Entry created successfully!'); loadAll(); }
             else alert('Error inserting: ' + error.message);
         }
+
         async function fetchAdminDeposits() {
-    const tbody = document.getElementById('admin-deposits-table-body');
-    if (!tbody) {
-        console.error("Element with ID 'admin-deposits-table-body' not found in HTML!");
-        return;
-    }
+            const tbody = document.getElementById('admin-deposits-table-body');
+            if (!tbody) {
+                console.error("Element with ID 'admin-deposits-table-body' not found in HTML!");
+                return;
+            }
 
-    console.log("Fetching deposits from Supabase...");
+            try {
+                const { data, error } = await client
+                    .from('deposits')
+                    .select('*')
+                    .order('created_at', { ascending: false });
 
-    try {
-        // Use 'client' directly since that matches your working functions
-        const { data, error } = await client
-            .from('deposits')
-            .select('*')
-            .order('created_at', { ascending: false });
+                if (error) {
+                    console.error('Supabase query error:', error);
+                    tbody.innerHTML = `<tr><td colspan="5" class="text-error-cell">Error: ${error.message}</td></tr>`;
+                    return;
+                }
 
-        if (error) {
-            console.error('Supabase query error:', error);
-            tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-red-400">Error: ${error.message}</td></tr>`;
-            return;
+                if (!data || data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="text-muted-cell">No records found.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = data.map(dep => {
+                    const statusNormalized = (dep.status || 'pending').toLowerCase();
+                    const isPending = statusNormalized === 'pending';
+                    return `
+                        <tr>
+                            <td><code class="mono-id">${dep.user_id ? String(dep.user_id).substring(0, 8) + '...' : 'N/A'}</code></td>
+                            <td class="amount-green">$${dep.amount}</td>
+                            <td>${dep.payment_method || 'Crypto'}</td>
+                            <td class="status-${statusNormalized}">${dep.status || 'pending'}</td>
+                            <td>
+                                ${isPending
+                                    ? `<button class="btn btn-approve" onclick="approveDeposit('${dep.id}')">Approve</button>`
+                                    : 'Completed'}
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error('Exception caught:', err);
+                tbody.innerHTML = `<tr><td colspan="5" class="text-error-cell">Exception: ${err.message}</td></tr>`;
+            }
         }
 
-        if (!data || data.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-gray-500">No records found.</td></tr>`;
-            return;
+        async function approveDeposit(depositId) {
+            try {
+                const { error } = await client
+                    .from('deposits')
+                    .update({ status: 'approved' })
+                    .eq('id', depositId);
+
+                if (error) {
+                    alert('Failed to approve: ' + error.message);
+                    return;
+                }
+
+                alert('Deposit approved successfully!');
+                fetchAdminDeposits();
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
         }
 
-        tbody.innerHTML = data.map(dep => `
-            <tr class="border-b border-[#1e293b]/50 hover:bg-[#1e293b]/30">
-                <td class="py-3 px-2 font-mono text-xs text-sky-400">${dep.user_id ? dep.user_id.substring(0, 8) + '...' : 'N/A'}</td>
-                <td class="py-3 px-2 font-bold text-green-400">$${dep.amount}</td>
-                <td class="py-3 px-2">${dep.payment_method || 'Crypto'}</td>
-                <td class="py-3 px-2 uppercase text-xs font-semibold ${dep.status === 'approved' ? 'text-green-400' : 'text-yellow-400'}">${dep.status || 'pending'}</td>
-                <td class="py-3 px-2">
-                    ${dep.status === 'pending' || !dep.status 
-                        ? `<button onclick="approveDeposit('${dep.id}')" class="bg-green-600 hover:bg-green-500 text-white px-3 py-1 rounded text-xs font-bold transition">Approve</button>` 
-                        : '<span class="text-gray-500 text-xs font-medium">Completed</span>'}
-                </td>
-            </tr>
-        `).join('');
-    } catch (err) {
-        console.error('Exception caught:', err);
-        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-red-400">Exception: ${err.message}</td></tr>`;
-    }
-}
-
-async function approveDeposit(depositId) {
-    try {
-        const { error } = await client
-            .from('deposits')
-            .update({ status: 'approved' })
-            .eq('id', depositId);
-
-        if (error) {
-            alert('Failed to approve: ' + error.message);
-            return;
-        }
-
-        alert('Deposit approved successfully!');
-        fetchAdminDeposits();
-    } catch (err) {
-        alert('Error: ' + err.message);
-    }
-}
-
-// Automatically trigger on page load
-document.addEventListener('DOMContentLoaded', () => {
-    fetchAdminDeposits();
-}
-
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchAdminDeposits();
+        });
 
         async function exportToCSV(tableName) {
             const { data } = await client.from(tableName).select('*');

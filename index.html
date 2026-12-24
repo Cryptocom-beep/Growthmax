@@ -604,14 +604,23 @@
           <button onclick="openDepositModalWithPlan('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days')" class="w-full py-2.5 btn-3d-red text-white font-bold text-xs rounded-xl transition">Select Package</button>
         </div>
 
-        <div class="glass-card-3d yield-bg-gradient p-6 rounded-2xl hover-zoom-3d flex flex-col justify-between space-y-4 border border-white/10">
+        <!-- 4th Plan: Top Investor with Tesla Model 3 Benefit Hub -->
+        <div class="glass-card-3d yield-bg-gradient p-6 rounded-2xl hover-zoom-3d flex flex-col justify-between space-y-4 border border-red-500/40 relative">
+          <span class="absolute -top-3 right-5 bg-red-600 text-white font-black text-[10px] uppercase px-3 py-1 rounded-full shadow-lg">
+            Tesla Model 3 Benefit
+          </span>
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-red-400">Top Investor</span>
             <div class="text-3xl font-black mt-2 text-white">42% <span class="text-xs text-gray-400 font-normal">ROI</span></div>
             <p class="text-xs text-gray-300 mt-2">Duration: 98H / 62 Days</p>
             <p class="text-xs text-red-300 font-semibold mt-1">Min: $5,000 | Max: Unlimited</p>
+            <p class="text-[11px] text-white/90 mt-2 bg-black/50 border border-red-500/30 rounded-lg px-2.5 py-1.5">
+              First-Time Benefit: Tesla Model 3 showcase &amp; allocation
+            </p>
           </div>
-          <button onclick="openDepositModalWithPlan('Top Investor', 5000, 1000000, '42%', '98H / 62 Days')" class="w-full py-2.5 bg-black/60 hover:bg-red-600 hover:text-white font-bold text-xs rounded-xl transition border border-white/10">Select Package</button>
+          <button onclick="openTopInvestorHub('Top Investor', 5000, 1000000, '42%', '98H / 62 Days')" class="w-full py-2.5 btn-3d-red text-white font-bold text-xs rounded-xl transition">
+            View Tesla Hub &amp; Select
+          </button>
         </div>
       </div>
     </section>
@@ -917,7 +926,7 @@
         </div>
         <div onclick="selectPlan('Top Investor', 5000, 1000000, '42%', '98H / 62 Days')" class="p-3 border border-white/10 bg-black/60 rounded-xl cursor-pointer hover:border-red-500 transition">
           <div class="flex justify-between font-bold text-gray-200"><span>Top Investor</span><span class="text-red-400">42% ROI</span></div>
-          <p class="text-xs text-gray-400 mt-1">$5,000 - Unlimited</p>
+          <p class="text-xs text-gray-400 mt-1">$5,000 - Unlimited • Includes Tesla Model 3 Benefit</p>
         </div>
       </div>
       <div id="deposit-step-2" class="hidden space-y-4 text-xs">
@@ -946,6 +955,79 @@
           <button onclick="backToStep1()" class="w-1/3 border border-white/10 py-2 rounded-lg text-gray-400 hover:text-white transition">Back</button>
           <button onclick="submitDeposit()" class="w-2/3 btn-3d-red text-white font-bold py-2 rounded-lg">Submit Deposit</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP INVESTOR TESLA MODEL 3 HUB MODAL -->
+  <div id="tesla-hub-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-card-3d border border-red-500/40 rounded-3xl p-6 max-w-2xl w-full shadow-2xl space-y-5 relative max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-start border-b border-white/10 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-red-400">4th Plan • First-Time Investor Benefit</span>
+          <h3 class="text-xl font-black text-white">Top Investor Tesla Model 3 Hub</h3>
+        </div>
+        <button onclick="closeTeslaHubModal()" class="text-gray-400 hover:text-white text-2xl leading-none font-bold">&times;</button>
+      </div>
+
+      <!-- 3-Slide Car Viewer -->
+      <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black">
+        <div class="relative h-56 sm:h-72 w-full">
+          <img id="tesla-slide-img" src="" alt="Tesla Model 3 Slide" class="w-full h-full object-cover transition-all duration-300">
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent p-4 flex flex-col justify-end">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span id="tesla-slide-badge" class="text-[10px] font-bold uppercase bg-red-600 text-white px-2.5 py-0.5 rounded-full"></span>
+                <h4 id="tesla-slide-title" class="text-lg sm:text-xl font-black text-white mt-1"></h4>
+              </div>
+              <span id="tesla-slide-counter" class="text-xs font-mono bg-black/75 border border-white/20 px-2.5 py-1 rounded-lg text-red-300">1 / 3</span>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="prevTeslaSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-black/70 border border-white/20 text-white rounded-full hover:bg-red-600 transition">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button onclick="nextTeslaSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-black/70 border border-white/20 text-white rounded-full hover:bg-red-600 transition">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Slide Selector Pills (Up to 3) -->
+      <div class="grid grid-cols-3 gap-2 text-xs">
+        <button onclick="setTeslaSlide(0)" id="tesla-tab-0" class="py-2 px-3 rounded-xl font-bold bg-red-600 text-white border border-red-400/50 transition">1. Standard</button>
+        <button onclick="setTeslaSlide(1)" id="tesla-tab-1" class="py-2 px-3 rounded-xl font-bold bg-black/60 text-gray-300 border border-white/10 hover:border-red-500 transition">2. Premium</button>
+        <button onclick="setTeslaSlide(2)" id="tesla-tab-2" class="py-2 px-3 rounded-xl font-bold bg-black/60 text-gray-300 border border-white/10 hover:border-red-500 transition">3. Performance</button>
+      </div>
+
+      <!-- Model 3 Lineup Comparison Table -->
+      <div class="overflow-x-auto rounded-2xl border border-white/10 bg-black/60">
+        <table class="w-full text-left text-xs text-gray-200">
+          <thead class="bg-white/5 text-[11px] uppercase text-red-300">
+            <tr>
+              <th class="py-2.5 px-3">Feature</th>
+              <th class="py-2.5 px-3">Standard</th>
+              <th class="py-2.5 px-3">Premium</th>
+              <th class="py-2.5 px-3">Performance</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            <tr><td class="py-2 px-3 font-semibold text-white">Drive</td><td class="py-2 px-3">RWD</td><td class="py-2 px-3">RWD / AWD</td><td class="py-2 px-3">AWD</td></tr>
+            <tr><td class="py-2 px-3 font-semibold text-white">0–60 mph</td><td class="py-2 px-3">5.8 sec</td><td class="py-2 px-3">3.8–4.9 sec</td><td class="py-2 px-3">~2.9 sec</td></tr>
+            <tr><td class="py-2 px-3 font-semibold text-white">Range</td><td class="py-2 px-3">321 miles</td><td class="py-2 px-3">Up to 363 miles*</td><td class="py-2 px-3">Varies*</td></tr>
+            <tr><td class="py-2 px-3 font-semibold text-white">Top Speed</td><td class="py-2 px-3">125 mph</td><td class="py-2 px-3">Varies</td><td class="py-2 px-3">163 mph</td></tr>
+            <tr><td class="py-2 px-3 font-semibold text-white">Character</td><td class="py-2 px-3">Everyday</td><td class="py-2 px-3">Luxury</td><td class="py-2 px-3">Sports</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 pt-1">
+        <button onclick="closeTeslaHubModal()" class="sm:w-1/3 py-3 rounded-xl border border-white/15 text-gray-300 hover:text-white text-xs font-bold">
+          Close
+        </button>
+        <button onclick="proceedFromTeslaHubToDeposit()" class="sm:w-2/3 py-3 rounded-xl btn-3d-red text-white text-xs font-black">
+          Continue to Top Investor Deposit ($5,000 Min)
+        </button>
       </div>
     </div>
   </div>
@@ -1207,11 +1289,32 @@
       'Bitcoin': '1AjyX3mQ54cSdcEWjAbE7mdZbAHG5tDmfY'
     };
 
+    // PASTE YOUR 3 SUPABASE STORAGE IMAGE URLS HERE BEFORE COMMITTING TO GITHUB
+    const TESLA_MODEL_3_SLIDES = [
+      {
+        badge: 'Slide 1 • Everyday RWD',
+        title: 'Tesla Model 3 Standard',
+        url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/PASTE_TESLA_SLIDE_1.jpg'
+      },
+      {
+        badge: 'Slide 2 • Long Range Luxury',
+        title: 'Tesla Model 3 Premium',
+        url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/PASTE_TESLA_SLIDE_2.jpg'
+      },
+      {
+        badge: 'Slide 3 • Track AWD',
+        title: 'Tesla Model 3 Performance',
+        url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/PASTE_TESLA_SLIDE_3.jpg'
+      }
+    ];
+
     let currentUser = null;
     let authMode = 'login';
     let activePlan = null;
     let currentGiftCardTitle = '';
     let currentSlide = 0;
+    let teslaSlideIndex = 0;
+    let pendingTopInvestorPlan = null;
 
     lucide.createIcons();
 
@@ -1252,6 +1355,80 @@
       if (slides.length) setSlide((currentSlide - 1 + slides.length) % slides.length);
     }
     setInterval(nextSlide, 5000);
+
+    /* Top Investor Tesla Model 3 Hub Modal */
+    function renderTeslaSlide() {
+      const slides = TESLA_MODEL_3_SLIDES.slice(0, 3);
+      const slide = slides[teslaSlideIndex] || slides[0];
+      if (!slide) return;
+
+      const img = document.getElementById('tesla-slide-img');
+      const badge = document.getElementById('tesla-slide-badge');
+      const title = document.getElementById('tesla-slide-title');
+      const counter = document.getElementById('tesla-slide-counter');
+
+      if (img) {
+        img.src = slide.url;
+        img.alt = slide.title;
+      }
+      if (badge) badge.textContent = slide.badge;
+      if (title) title.textContent = slide.title;
+      if (counter) counter.textContent = `${teslaSlideIndex + 1} / ${slides.length}`;
+
+      for (let i = 0; i < 3; i++) {
+        const tab = document.getElementById(`tesla-tab-${i}`);
+        if (!tab) continue;
+        if (i === teslaSlideIndex) {
+          tab.className = 'py-2 px-3 rounded-xl font-bold bg-red-600 text-white border border-red-400/50 transition';
+        } else {
+          tab.className = 'py-2 px-3 rounded-xl font-bold bg-black/60 text-gray-300 border border-white/10 hover:border-red-500 transition';
+        }
+      }
+    }
+
+    function setTeslaSlide(index) {
+      teslaSlideIndex = Math.max(0, Math.min(2, index));
+      renderTeslaSlide();
+    }
+
+    function nextTeslaSlide() {
+      teslaSlideIndex = (teslaSlideIndex + 1) % 3;
+      renderTeslaSlide();
+    }
+
+    function prevTeslaSlide() {
+      teslaSlideIndex = (teslaSlideIndex - 1 + 3) % 3;
+      renderTeslaSlide();
+    }
+
+    function openTopInvestorHub(name, min, max, profit, duration) {
+      pendingTopInvestorPlan = { name, min, max, profit, duration };
+      teslaSlideIndex = 0;
+      renderTeslaSlide();
+
+      const modal = document.getElementById('tesla-hub-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeTeslaHubModal() {
+      const modal = document.getElementById('tesla-hub-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function proceedFromTeslaHubToDeposit() {
+      const plan = pendingTopInvestorPlan || {
+        name: 'Top Investor',
+        min: 5000,
+        max: 1000000,
+        profit: '42%',
+        duration: '98H / 62 Days'
+      };
+      closeTeslaHubModal();
+      openDepositModalWithPlan(plan.name, plan.min, plan.max, plan.profit, plan.duration);
+    }
 
     /* How It Works Modal */
     function openHowItWorksModal() {
@@ -1770,7 +1947,7 @@
       closeFeedbackModal();
     }
 
-    /* Auto-Recovery Hub (Fixed: uses supabaseClient) */
+    /* Auto-Recovery Hub */
     async function loadDashboardBalances(userId) {
       const { data: profile, error } = await supabaseClient
         .from('growthmax_profiles')

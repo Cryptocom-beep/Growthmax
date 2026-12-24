@@ -973,7 +973,7 @@
       <!-- 3-Slide Car Viewer -->
       <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black">
         <div class="relative h-56 sm:h-72 w-full">
-          <img id="tesla-slide-img" src="" alt="Tesla Model 3 Slide" class="w-full h-full object-cover transition-all duration-300">
+          <img id="tesla-slide-img" src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/tesla-model-3-2024.webp" alt="Tesla Model 3 Standard" class="w-full h-full object-cover transition-all duration-300">
           <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent p-4 flex flex-col justify-end">
             <div class="flex items-center justify-between gap-2">
               <div>
@@ -1289,22 +1289,21 @@
       'Bitcoin': '1AjyX3mQ54cSdcEWjAbE7mdZbAHG5tDmfY'
     };
 
-    // PASTE YOUR 3 SUPABASE STORAGE IMAGE URLS HERE BEFORE COMMITTING TO GITHUB
     const TESLA_MODEL_3_SLIDES = [
       {
         badge: 'Slide 1 • Everyday RWD',
         title: 'Tesla Model 3 Standard',
-        url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/PASTE_TESLA_SLIDE_1.jpg'
+        url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/tesla-model-3-2024.webp'
       },
       {
         badge: 'Slide 2 • Long Range Luxury',
         title: 'Tesla Model 3 Premium',
-        url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/PASTE_TESLA_SLIDE_2.jpg'
+        url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/2024-tesla-model-3-long-range-rwd-112-66feb72b5731d.jpg'
       },
       {
         badge: 'Slide 3 • Track AWD',
         title: 'Tesla Model 3 Performance',
-        url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/PASTE_TESLA_SLIDE_3.jpg'
+        url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/2022-tesla-model-3-5.jpg'
       }
     ];
 
@@ -2058,6 +2057,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
+      renderTeslaSlide();
       const { data: { user } } = await supabaseClient.auth.getUser();
       if (user) loadUserData(user);
 

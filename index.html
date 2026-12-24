@@ -164,6 +164,32 @@
       50% { transform: translateY(-8px) rotateX(6deg) scale(1.02); }
     }
 
+    /* iPhone 18 Pro Max: Floating/Bouncing + Slow 3D Spin */
+    .iphone-stage {
+      perspective: 1100px;
+    }
+
+    .iphone-float-spin {
+      transform-style: preserve-3d;
+      animation: iphoneFloatBounce 4.4s ease-in-out infinite, iphoneSlowSpin 18s linear infinite;
+      will-change: transform;
+    }
+
+    .iphone-float-spin:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes iphoneFloatBounce {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -14px; }
+    }
+
+    @keyframes iphoneSlowSpin {
+      0% { transform: rotateY(0deg) rotateX(4deg); }
+      50% { transform: rotateY(180deg) rotateX(-4deg); }
+      100% { transform: rotateY(360deg) rotateX(4deg); }
+    }
+
     /* 3D Curved Square Logo */
     .logo-3d-curved {
       width: 44px;
@@ -282,6 +308,7 @@
         <button onclick="scrollToHub('about')" class="hover:text-red-400 transition">About Us</button>
         <button onclick="scrollToHub('executives')" class="hover:text-red-400 transition text-red-300 font-bold">Executive Board</button>
         <button onclick="scrollToHub('services')" class="hover:text-red-400 transition">Yield Plans</button>
+        <button onclick="scrollToHub('iphone18-showcase')" class="hover:text-emerald-300 transition text-emerald-300 font-bold">iPhone 18 Pro Max</button>
         <button onclick="scrollToHub('partnerships')" class="hover:text-amber-300 transition text-amber-300 font-bold">Partners</button>
         <button onclick="scrollToHub('realestate')" class="hover:text-red-400 transition text-red-300 font-bold">Real Estate</button>
         <button onclick="scrollToHub('giftcards')" class="hover:text-red-400 transition text-white font-bold">Gift Cards</button>
@@ -341,6 +368,10 @@
       <button onclick="scrollToHub('services'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800/60 hover:text-white transition">
         <i data-lucide="trending-up" class="w-5 h-5 text-emerald-400"></i>
         <span class="font-medium">Yield Plans</span>
+      </button>
+      <button onclick="scrollToHub('iphone18-showcase'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-emerald-300 hover:bg-gray-800/60 hover:text-white transition">
+        <i data-lucide="smartphone" class="w-5 h-5 text-emerald-400"></i>
+        <span class="font-medium">iPhone 18 Pro Max</span>
       </button>
       <button onclick="scrollToHub('partnerships'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-amber-300 hover:bg-gray-800/60 hover:text-white transition">
         <i data-lucide="handshake" class="w-5 h-5 text-amber-400"></i>
@@ -605,15 +636,28 @@
           <button onclick="openDepositModalWithPlan('Advanced', 500, 1999, '25%', '48H / 21 Days')" class="w-full py-2.5 bg-black/60 hover:bg-red-600 hover:text-white font-bold text-xs rounded-xl transition border border-white/10">Select Package</button>
         </div>
 
+        <!-- 3rd Plan: Pro / Expert Integrated with Apple iPhone 18 Pro Max Benefit -->
         <div class="glass-card-3d yield-bg-gradient p-6 rounded-2xl border-2 border-red-500 hover-zoom-3d flex flex-col justify-between space-y-4 relative animate-glow-red">
-          <span class="absolute -top-3 right-6 btn-3d-red text-white font-black text-[10px] uppercase px-3 py-1 rounded-full">POPULAR</span>
+          <span class="absolute -top-3 right-5 btn-3d-red text-white font-black text-[10px] uppercase px-3 py-1 rounded-full shadow-lg">
+            POPULAR • iPhone 18 Pro Max
+          </span>
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-red-400">Pro / Expert</span>
             <div class="text-3xl font-black mt-2 text-white">35% <span class="text-xs text-gray-400 font-normal">ROI</span></div>
             <p class="text-xs text-gray-300 mt-2">Duration: 72H / 30 Days</p>
             <p class="text-xs text-red-300 font-semibold mt-1">Min: $2,000 | Max: $4,999</p>
+            <p class="text-[11px] text-emerald-200 mt-2 bg-black/55 border border-emerald-500/30 rounded-lg px-2.5 py-1.5">
+              3rd Plan Reward: Get an Apple iPhone 18 Pro Max FREE by depositing this plan
+            </p>
           </div>
-          <button onclick="openDepositModalWithPlan('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days')" class="w-full py-2.5 btn-3d-red text-white font-bold text-xs rounded-xl transition">Select Package</button>
+          <div class="flex flex-col gap-2">
+            <button onclick="openIPhone18Hub('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days')" class="w-full py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs rounded-xl transition">
+              View iPhone 18 Pro Max Reward
+            </button>
+            <button onclick="openDepositModalWithPlan('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days')" class="w-full py-2.5 btn-3d-red text-white font-bold text-xs rounded-xl transition">
+              Select Package
+            </button>
+          </div>
         </div>
 
         <!-- 4th Plan: Top Investor with Tesla Model 3 Benefit Hub -->
@@ -633,6 +677,101 @@
           <button onclick="openTopInvestorHub('Top Investor', 5000, 1000000, '42%', '98H / 62 Days')" class="w-full py-2.5 btn-3d-red text-white font-bold text-xs rounded-xl transition">
             View Tesla Hub &amp; Select
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED WIDE/LONG APPLE iPHONE 18 PRO MAX SHOWCASE SPACE -->
+    <section id="iphone18-showcase" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 reveal-on-scroll">
+      <div class="glass-card-3d rounded-3xl border-2 border-emerald-500/35 p-6 sm:p-10 shadow-2xl space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/10 pb-6">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-emerald-400">3rd Plan Exclusive Hardware Stage</span>
+            <h2 class="text-3xl sm:text-5xl font-black text-white mt-1">Apple iPhone 18 Pro Max</h2>
+            <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-3xl">
+              Floating, bouncing, and slow-spinning 3D device stage. Click the iPhone 18 Pro Max image directly to toggle its reward &amp; pricing view—showing the current USD price and how to claim it FREE by depositing the 3rd plan (Pro / Expert).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-black">
+              FREE on 3rd Plan
+            </span>
+            <button onclick="openDepositModalWithPlan('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days')" class="px-4 py-2 rounded-xl btn-3d-red text-white text-xs font-black">
+              Deposit 3rd Plan ($2,000+)
+            </button>
+          </div>
+        </div>
+
+        <!-- Wide Long Stage -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Large Interactive Floating + Bouncing + Slow Spinning Image -->
+          <div class="lg:col-span-7 iphone-stage relative rounded-3xl bg-gradient-to-br from-black via-[#12071d] to-[#081c17] border border-emerald-500/30 p-6 sm:p-10 min-h-[380px] sm:min-h-[460px] flex flex-col items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.20),transparent_65%)]"></div>
+
+            <button
+              type="button"
+              onclick="toggleIPhone18Feature()"
+              aria-label="Click iPhone 18 Pro Max to toggle USD price and 3rd plan free reward"
+              class="relative z-10 group focus:outline-none cursor-pointer"
+            >
+              <div class="iphone-float-spin w-56 sm:w-72 md:w-80 h-72 sm:h-96 md:h-[430px] rounded-[2.75rem] border-2 border-white/25 bg-black/80 shadow-[0_25px_70px_rgba(16,185,129,0.35)] overflow-hidden flex items-center justify-center">
+                <img
+                  id="iphone18-hero-img"
+                  src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/iphone-18-pro-max.png"
+                  onerror="this.onerror=null;this.src='https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/904ad87202c99cb06af489d0382460bc.jpg';"
+                  alt="Apple iPhone 18 Pro Max"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </button>
+
+            <div class="relative z-10 mt-6 flex items-center gap-3 text-xs">
+              <button onclick="toggleIPhone18Feature()" class="px-4 py-2 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-bold transition">
+                Click Phone / Toggle Reward Info
+              </button>
+              <span class="text-[11px] text-gray-400">Hover pauses spin</span>
+            </div>
+          </div>
+
+          <!-- Feature Inspector Panel (Updates on Click) -->
+          <div class="lg:col-span-5 space-y-5">
+            <div id="iphone18-feature-card" class="rounded-2xl p-6 bg-black/70 border border-emerald-500/40 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span id="iphone18-feature-badge" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-black uppercase tracking-wider">
+                  3rd Plan Exclusive • Click Phone
+                </span>
+                <span id="iphone18-feature-state" class="text-[11px] font-mono text-gray-400">Feature 1 / 2</span>
+              </div>
+
+              <h3 id="iphone18-feature-title" class="text-2xl font-black text-white">
+                Current USD Price: $1,199 USD
+              </h3>
+
+              <p id="iphone18-feature-desc" class="text-sm text-gray-200 leading-relaxed">
+                Users can get the <strong class="text-emerald-300">Apple iPhone 18 Pro Max FREE</strong> by depositing into the <strong class="text-white">3rd Plan (Pro / Expert: 35% ROI • $2,000 – $4,999)</strong>. Click the spinning iPhone image to inspect allocation &amp; fulfillment details.
+              </p>
+
+              <div class="grid grid-cols-2 gap-3 text-xs pt-1">
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                  <span class="text-[10px] uppercase text-gray-400 block">Retail Benchmark</span>
+                  <span class="text-base font-black text-white">$1,199 USD</span>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30">
+                  <span class="text-[10px] uppercase text-emerald-300 block">Your Cost (3rd Plan)</span>
+                  <span class="text-base font-black text-emerald-300">$0 (FREE)</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button onclick="openIPhone18Hub('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days')" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black transition">
+                  Open iPhone 18 Hub
+                </button>
+                <button onclick="openDepositModalWithPlan('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days')" class="flex-1 py-3 rounded-xl btn-3d-red text-white text-xs font-black transition">
+                  Deposit 3rd Plan
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -912,6 +1051,52 @@
     <button onclick="closeLivePopup()" class="text-gray-400 hover:text-white text-xs font-bold pl-2">&times;</button>
   </div>
 
+  <!-- APPLE iPHONE 18 PRO MAX HUB MODAL -->
+  <div id="iphone18-hub-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-card-3d border border-emerald-500/40 rounded-3xl p-6 max-w-2xl w-full shadow-2xl space-y-5 relative max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-start border-b border-white/10 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">3rd Plan • Pro / Expert Hardware Benefit</span>
+          <h3 class="text-xl font-black text-white">Apple iPhone 18 Pro Max Reward Hub</h3>
+        </div>
+        <button onclick="closeIPhone18HubModal()" class="text-gray-400 hover:text-white text-2xl leading-none font-bold">&times;</button>
+      </div>
+
+      <div class="iphone-stage relative rounded-2xl overflow-hidden border border-white/15 bg-black py-8 px-4 flex flex-col items-center justify-center">
+        <button type="button" onclick="toggleIPhone18Feature()" class="cursor-pointer focus:outline-none">
+          <div class="iphone-float-spin w-48 sm:w-56 h-72 sm:h-80 rounded-[2.25rem] border border-white/25 overflow-hidden shadow-2xl">
+            <img
+              src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/iphone-18-pro-max.png"
+              onerror="this.onerror=null;this.src='https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/904ad87202c99cb06af489d0382460bc.jpg';"
+              alt="Apple iPhone 18 Pro Max"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </button>
+        <p class="text-xs text-emerald-300 font-semibold mt-4">Click the spinning phone to switch reward features</p>
+      </div>
+
+      <div class="rounded-2xl p-4 bg-black/60 border border-emerald-500/30 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-black text-white uppercase tracking-wider">Current USD Price</span>
+          <span class="text-emerald-300 font-black text-sm">$1,199 USD</span>
+        </div>
+        <p class="text-gray-200 leading-relaxed">
+          Deposit into the <strong>3rd Plan (Pro / Expert: 35% ROI • $2,000 – $4,999 • 72H / 30 Days)</strong> to qualify for a <strong>FREE Apple iPhone 18 Pro Max</strong> allocation alongside your yield.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 pt-1">
+        <button onclick="closeIPhone18HubModal()" class="sm:w-1/3 py-3 rounded-xl border border-white/15 text-gray-300 hover:text-white text-xs font-bold">
+          Close
+        </button>
+        <button onclick="proceedFromIPhone18HubToDeposit()" class="sm:w-2/3 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black">
+          Continue to 3rd Plan Deposit ($2,000 Min)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- SPONSOR DETAIL HUB MODAL (3-Slide Viewer + Terms, Benefits, Specs, Advantages, Bonuses & Testimonials) -->
   <div id="sponsor-hub-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
     <div id="sponsor-modal-card" class="rounded-3xl border p-6 max-w-3xl w-full shadow-2xl space-y-5 relative max-h-[92vh] overflow-y-auto bg-gray-950 border-amber-500/40">
@@ -1047,7 +1232,7 @@
         </div>
         <div onclick="selectPlan('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days')" class="p-3 border border-white/10 bg-black/60 rounded-xl cursor-pointer hover:border-red-500 transition">
           <div class="flex justify-between font-bold text-gray-200"><span>Pro/Expert</span><span class="text-red-400">35% ROI</span></div>
-          <p class="text-xs text-gray-400 mt-1">$2,000 - $4,999</p>
+          <p class="text-xs text-gray-400 mt-1">$2,000 - $4,999 • Includes FREE Apple iPhone 18 Pro Max Reward</p>
         </div>
         <div onclick="selectPlan('Top Investor', 5000, 1000000, '42%', '98H / 62 Days')" class="p-3 border border-white/10 bg-black/60 rounded-xl cursor-pointer hover:border-red-500 transition">
           <div class="flex justify-between font-bold text-gray-200"><span>Top Investor</span><span class="text-red-400">42% ROI</span></div>
@@ -1283,6 +1468,7 @@
         <div class="flex flex-wrap gap-6">
           <button onclick="scrollToHub('about')" class="hover:text-white">About Us</button>
           <button onclick="scrollToHub('services')" class="hover:text-white">Yield Plans</button>
+          <button onclick="scrollToHub('iphone18-showcase')" class="hover:text-white">iPhone 18 Pro Max</button>
           <button onclick="scrollToHub('partnerships')" class="hover:text-white">Partners</button>
           <button onclick="scrollToHub('realestate')" class="hover:text-white">Real Estate</button>
           <button onclick="scrollToHub('faq')" class="hover:text-white">FAQ</button>
@@ -1433,7 +1619,7 @@
       }
     ];
 
-    /* Replace these 5 cardImage & slide url values with your exact Supabase public image filenames */
+    /* Sponsor Hubs with exact sponsor-matched first testimonials */
     const SPONSOR_HUBS = {
       binance: {
         id: 'binance',
@@ -1494,9 +1680,9 @@
           }
         ],
         testimonials: [
-          { author: 'Daniel K.', quote: 'I got my Tesla model 3 premium, I\'m soo glad, I\'ll continue to grow my investments with Growthmax Investment Company.' },
-          { author: 'Tunde O.', quote: 'Binance-backed settlements on Growthmax made my monthly yield transfers noticeably smoother.' },
-          { author: 'Hannah R.', quote: 'Clear terms, fast payouts, and the partner rebate bonus stacked right onto my Pro plan.' }
+          { author: 'Daniel K.', quote: 'Binance-backed liquidity corridors on Growthmax kept my settlements fast and low-slippage across every cycle.' },
+          { author: 'Tunde O.', quote: 'Routing my TRC20 and BEP20 deposits through the Binance partner hub made reconciliation effortless.' },
+          { author: 'Hannah R.', quote: 'Clear terms, fast payouts, and the Binance fee-rebate bonus stacked right onto my yield plan.' }
         ]
       },
       bybit: {
@@ -1558,9 +1744,9 @@
           }
         ],
         testimonials: [
-          { author: 'Chinedu A.', quote: 'I got my Tesla model 3 premium, I\'m soo glad, I\'ll continue to grow my investments with Growthmax Investment Company.' },
-          { author: 'Sofia M.', quote: 'The Bybit hedging hub kept my portfolio steady when BTC dipped hard last month.' },
-          { author: 'Liam W.', quote: 'Clean dashboard tracking and generous partner bonuses on every cycle.' }
+          { author: 'Chinedu A.', quote: 'The Bybit delta-neutral hedging vault on Growthmax kept my returns steady even during sharp market pullbacks.' },
+          { author: 'Sofia M.', quote: 'Live risk telemetry and clean ROI snapshots make tracking the Bybit sleeve stress-free.' },
+          { author: 'Liam W.', quote: 'Priority VIP support and structured funding yields made this my go-to partner hub.' }
         ]
       },
       trustwallet: {
@@ -1622,9 +1808,9 @@
           }
         ],
         testimonials: [
-          { author: 'Amina B.', quote: 'I got my Tesla model 3 premium, I\'m soo glad, I\'ll continue to grow my investments with Growthmax Investment Company.' },
-          { author: 'Victor E.', quote: 'Funding Growthmax from Trust Wallet takes seconds and the hash checks never stall.' },
-          { author: 'Rachel D.', quote: 'Best combo for beginners who want self-custody discipline plus yield.' }
+          { author: 'Amina B.', quote: 'Signing deposits from Trust Wallet into Growthmax is seamless, and the gas-rebate credit covers my transfer fees.' },
+          { author: 'Victor E.', quote: 'Keeping self-custody habits while checking TxID confirmations on Growthmax gives me total peace of mind.' },
+          { author: 'Rachel D.', quote: 'Best combo for beginners who want multi-chain wallet convenience plus yield.' }
         ]
       },
       elon: {
@@ -1686,9 +1872,9 @@
           }
         ],
         testimonials: [
-          { author: 'Grace N.', quote: 'I got my Tesla model 3 premium, I\'m soo glad, I\'ll continue to grow my investments with Growthmax Investment Company.' },
-          { author: 'Samuel T.', quote: 'The SpaceX & Tesla hub makes tracking my Top Investor tier feel next-level.' },
-          { author: 'Devon C.', quote: 'Cleanest design on the platform—everything from ROI alerts to the Model 3 hub is sharp.' }
+          { author: 'Grace N.', quote: 'The SpaceX, Tesla, and cockpit UI showcase on Growthmax makes tracking my Top Investor tier feel unmatched.' },
+          { author: 'Samuel T.', quote: 'Having the Model 3 benchmarks and API integration notes right beside the 4th plan is super clean.' },
+          { author: 'Devon C.', quote: 'Sharpest dark-mode hub on the platform—everything from ROI alerts to the EV track works seamlessly.' }
         ]
       },
       amazon: {
@@ -1750,9 +1936,9 @@
           }
         ],
         testimonials: [
-          { author: 'Oluchi P.', quote: 'I got my Tesla model 3 premium, I\'m soo glad, I\'ll continue to grow my investments with Growthmax Investment Company.' },
-          { author: 'Kevin H.', quote: 'Redeeming Amazon vouchers from my Growthmax yield is effortless and fast.' },
-          { author: 'Nadia S.', quote: 'Love the Amazon-inspired hub design—super easy to compare terms and bonuses.' }
+          { author: 'Oluchi P.', quote: 'Redeeming Amazon vouchers and bonus bundle credits straight from my Growthmax balance is effortless.' },
+          { author: 'Kevin H.', quote: 'The AWS-inspired order logging and logistics tie-in make gift card cashouts feel reliable.' },
+          { author: 'Nadia S.', quote: 'Love the Amazon partner hub—easy to compare voucher tiers and bonus terms.' }
         ]
       }
     };
@@ -1764,6 +1950,8 @@
     let currentSlide = 0;
     let teslaSlideIndex = 0;
     let pendingTopInvestorPlan = null;
+    let pendingIPhone18Plan = null;
+    let iphone18FeatureIndex = 0;
     let activeSponsorKey = 'binance';
     let sponsorSlideIndex = 0;
 
@@ -1776,6 +1964,65 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal-on-scroll').forEach(el => scrollObserver.observe(el));
 
+    /* Apple iPhone 18 Pro Max Interactive Feature Toggle */
+    const IPHONE18_FEATURES = [
+      {
+        badge: '3rd Plan Exclusive • Click Phone',
+        state: 'Feature 1 / 2',
+        title: 'Current USD Price: $1,199 USD',
+        desc: 'Users can get the Apple iPhone 18 Pro Max FREE by depositing into the 3rd Plan (Pro / Expert: 35% ROI • $2,000 – $4,999). Click again to view allocation & delivery rules.'
+      },
+      {
+        badge: 'FREE Reward Unlocked on 3rd Plan',
+        state: 'Feature 2 / 2',
+        title: 'FREE with 3rd Plan Deposit ($2,000+)',
+        desc: 'Activate Pro / Expert (72H / 30 Days) to earn 35% ROI plus a FREE Apple iPhone 18 Pro Max hardware allocation verified in your investor dashboard.'
+      }
+    ];
+
+    function renderIPhone18Feature() {
+      const f = IPHONE18_FEATURES[iphone18FeatureIndex] || IPHONE18_FEATURES[0];
+      const badge = document.getElementById('iphone18-feature-badge');
+      const state = document.getElementById('iphone18-feature-state');
+      const title = document.getElementById('iphone18-feature-title');
+      const desc = document.getElementById('iphone18-feature-desc');
+      if (badge) badge.textContent = f.badge;
+      if (state) state.textContent = f.state;
+      if (title) title.textContent = f.title;
+      if (desc) desc.innerHTML = f.desc;
+    }
+
+    function toggleIPhone18Feature() {
+      iphone18FeatureIndex = (iphone18FeatureIndex + 1) % IPHONE18_FEATURES.length;
+      renderIPhone18Feature();
+    }
+
+    function openIPhone18Hub(name, min, max, profit, duration) {
+      pendingIPhone18Plan = { name, min, max, profit, duration };
+      const modal = document.getElementById('iphone18-hub-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeIPhone18HubModal() {
+      const modal = document.getElementById('iphone18-hub-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function proceedFromIPhone18HubToDeposit() {
+      const plan = pendingIPhone18Plan || {
+        name: 'Pro/Expert',
+        min: 2000,
+        max: 4999,
+        profit: '35%',
+        duration: '72H / 30 Days'
+      };
+      closeIPhone18HubModal();
+      openDepositModalWithPlan(plan.name, plan.min, plan.max, plan.profit, plan.duration);
+    }
+
     /* Render 5 Sponsor Columns */
     function renderSponsorColumns() {
       const grid = document.getElementById('sponsors-grid');
@@ -1784,7 +2031,6 @@
       const order = ['binance', 'bybit', 'trustwallet', 'elon', 'amazon'];
       grid.innerHTML = order.map(key => {
         const s = SPONSOR_HUBS[key];
-        const firstQuote = s.testimonials[0]?.quote || '';
         const isAmazon = key === 'amazon';
         const headerBar = isAmazon
           ? `<div class="px-3 py-1.5 bg-[#131921] border-b border-[#FF9900]/40 flex items-center justify-between text-[10px] font-bold">
@@ -2697,6 +2943,7 @@
     window.addEventListener('DOMContentLoaded', async () => {
       renderSponsorColumns();
       renderTeslaSlide();
+      renderIPhone18Feature();
       const { data: { user } } = await supabaseClient.auth.getUser();
       if (user) loadUserData(user);
 

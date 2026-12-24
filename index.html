@@ -211,6 +211,13 @@
 
     .reveal-on-scroll { opacity: 0; transform: translateY(35px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
     .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Sponsor Theme Accents */
+    .sponsor-card-binance { background: linear-gradient(160deg, rgba(24, 19, 6, 0.96) 0%, rgba(10, 9, 6, 0.98) 100%); border-color: rgba(240, 185, 11, 0.35); }
+    .sponsor-card-bybit { background: linear-gradient(160deg, rgba(28, 19, 8, 0.96) 0%, rgba(11, 11, 14, 0.98) 100%); border-color: rgba(247, 166, 0, 0.35); }
+    .sponsor-card-trustwallet { background: linear-gradient(160deg, rgba(8, 22, 46, 0.96) 0%, rgba(6, 11, 24, 0.98) 100%); border-color: rgba(51, 117, 187, 0.45); }
+    .sponsor-card-elon { background: linear-gradient(160deg, rgba(24, 8, 14, 0.96) 0%, rgba(7, 7, 10, 0.98) 100%); border-color: rgba(232, 33, 39, 0.45); }
+    .sponsor-card-amazon { background: linear-gradient(160deg, rgba(35, 47, 62, 0.92) 0%, rgba(19, 26, 34, 0.98) 100%); border-color: rgba(255, 153, 0, 0.5); }
   </style>
 </head>
 <body class="text-gray-100 min-h-screen font-sans antialiased flex flex-col justify-between overflow-x-hidden relative">
@@ -270,11 +277,12 @@
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center space-x-7 text-xs font-semibold text-gray-200">
+      <nav class="hidden md:flex items-center space-x-6 text-xs font-semibold text-gray-200">
         <button onclick="showSection('landing')" class="hover:text-red-400 transition">Home</button>
         <button onclick="scrollToHub('about')" class="hover:text-red-400 transition">About Us</button>
         <button onclick="scrollToHub('executives')" class="hover:text-red-400 transition text-red-300 font-bold">Executive Board</button>
         <button onclick="scrollToHub('services')" class="hover:text-red-400 transition">Yield Plans</button>
+        <button onclick="scrollToHub('partnerships')" class="hover:text-amber-300 transition text-amber-300 font-bold">Partners</button>
         <button onclick="scrollToHub('realestate')" class="hover:text-red-400 transition text-red-300 font-bold">Real Estate</button>
         <button onclick="scrollToHub('giftcards')" class="hover:text-red-400 transition text-white font-bold">Gift Cards</button>
         <button onclick="scrollToHub('faq')" class="hover:text-red-400 transition">FAQ</button>
@@ -333,6 +341,10 @@
       <button onclick="scrollToHub('services'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800/60 hover:text-white transition">
         <i data-lucide="trending-up" class="w-5 h-5 text-emerald-400"></i>
         <span class="font-medium">Yield Plans</span>
+      </button>
+      <button onclick="scrollToHub('partnerships'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-amber-300 hover:bg-gray-800/60 hover:text-white transition">
+        <i data-lucide="handshake" class="w-5 h-5 text-amber-400"></i>
+        <span class="font-medium">Partners & Sponsors</span>
       </button>
       <button onclick="scrollToHub('executives'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800/60 hover:text-white transition">
         <i data-lucide="users" class="w-5 h-5 text-blue-400"></i>
@@ -625,6 +637,27 @@
       </div>
     </section>
 
+    <!-- SEPARATE PARTNERSHIPS & SPONSORS HUB -->
+    <section id="partnerships" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-8 reveal-on-scroll">
+      <div class="glass-card-3d p-6 sm:p-10 rounded-3xl border border-amber-500/30 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+          <div>
+            <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Strategic Alliances &amp; Sponsors Hub</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Official Partners &amp; Sponsors</h2>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-2xl">
+              Explore dedicated partnership terms, benefits, 3-slide visual hubs, and verified investor testimonials across Binance, Bybit, Trust Wallet, Elon Musk, and Amazon.
+            </p>
+          </div>
+          <span class="text-[11px] font-mono px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 shrink-0">
+            5 Dedicated Partner Hubs
+          </span>
+        </div>
+
+        <!-- 5 Sponsor Columns Grid -->
+        <div id="sponsors-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
     <!-- Real Estate Investment Hub -->
     <section id="realestate" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-8 reveal-on-scroll">
       <div class="glass-card-3d realestate-bg-gradient p-8 rounded-3xl border border-red-500/20 space-y-6">
@@ -877,6 +910,98 @@
       <span class="text-[9px] text-gray-400">Just now • Verified</span>
     </div>
     <button onclick="closeLivePopup()" class="text-gray-400 hover:text-white text-xs font-bold pl-2">&times;</button>
+  </div>
+
+  <!-- SPONSOR DETAIL HUB MODAL (3-Slide Viewer + Terms, Benefits, Specs, Advantages, Bonuses & Testimonials) -->
+  <div id="sponsor-hub-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div id="sponsor-modal-card" class="rounded-3xl border p-6 max-w-3xl w-full shadow-2xl space-y-5 relative max-h-[92vh] overflow-y-auto bg-gray-950 border-amber-500/40">
+      <div class="flex justify-between items-start border-b border-white/15 pb-3 gap-4">
+        <div>
+          <span id="sponsor-modal-badge" class="text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300"></span>
+          <h3 id="sponsor-modal-title" class="text-2xl font-black text-white mt-1.5"></h3>
+          <p id="sponsor-modal-subtitle" class="text-xs text-gray-300"></p>
+        </div>
+        <button onclick="closeSponsorHubModal()" class="text-gray-400 hover:text-white text-2xl leading-none font-bold">&times;</button>
+      </div>
+
+      <!-- 3-Slide Visual Hub -->
+      <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black">
+        <div class="relative h-56 sm:h-72 w-full">
+          <img id="sponsor-slide-img" src="" alt="Sponsor Slide" class="w-full h-full object-cover transition-all duration-300">
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent p-4 flex flex-col justify-end">
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                <span id="sponsor-slide-tag" class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-white/15 text-white"></span>
+                <h4 id="sponsor-slide-caption" class="text-lg sm:text-xl font-black text-white mt-1"></h4>
+                <p id="sponsor-slide-desc" class="text-xs text-gray-200 mt-0.5"></p>
+              </div>
+              <span id="sponsor-slide-counter" class="text-xs font-mono bg-black/80 border border-white/20 px-2.5 py-1 rounded-lg text-amber-300 shrink-0">1 / 3</span>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="prevSponsorSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-black/70 border border-white/20 text-white rounded-full hover:bg-amber-500 hover:text-black transition">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button onclick="nextSponsorSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-black/70 border border-white/20 text-white rounded-full hover:bg-amber-500 hover:text-black transition">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- 3 Slide Selector Tabs -->
+      <div class="grid grid-cols-3 gap-2 text-xs">
+        <button onclick="setSponsorSlide(0)" id="sponsor-tab-0" class="py-2 px-3 rounded-xl font-bold border transition truncate"></button>
+        <button onclick="setSponsorSlide(1)" id="sponsor-tab-1" class="py-2 px-3 rounded-xl font-bold border transition truncate"></button>
+        <button onclick="setSponsorSlide(2)" id="sponsor-tab-2" class="py-2 px-3 rounded-xl font-bold border transition truncate"></button>
+      </div>
+
+      <!-- Overview & Terms -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-2xl bg-black/55 border border-white/10 space-y-2">
+          <h4 class="font-black text-white uppercase tracking-wider text-[11px]">Partnership Overview</h4>
+          <p id="sponsor-modal-writeup" class="text-gray-300 leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-2xl bg-black/55 border border-white/10 space-y-2">
+          <h4 class="font-black text-white uppercase tracking-wider text-[11px]">Partnership Terms</h4>
+          <ul id="sponsor-modal-terms" class="space-y-1.5 text-gray-200 list-disc list-inside"></ul>
+        </div>
+      </div>
+
+      <!-- Benefits, Specs/Features, Advantages & Bonuses -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-2xl bg-black/55 border border-white/10 space-y-1.5">
+          <h4 class="font-black text-amber-300 uppercase tracking-wider text-[11px]">Benefits</h4>
+          <ul id="sponsor-modal-benefits" class="space-y-1 text-gray-200 list-disc list-inside"></ul>
+        </div>
+        <div class="p-4 rounded-2xl bg-black/55 border border-white/10 space-y-1.5">
+          <h4 class="font-black text-emerald-300 uppercase tracking-wider text-[11px]">Specs &amp; Features</h4>
+          <ul id="sponsor-modal-specs" class="space-y-1 text-gray-200 list-disc list-inside"></ul>
+        </div>
+        <div class="p-4 rounded-2xl bg-black/55 border border-white/10 space-y-1.5">
+          <h4 class="font-black text-sky-300 uppercase tracking-wider text-[11px]">Advantages</h4>
+          <ul id="sponsor-modal-advantages" class="space-y-1 text-gray-200 list-disc list-inside"></ul>
+        </div>
+        <div class="p-4 rounded-2xl bg-black/55 border border-white/10 space-y-1.5">
+          <h4 class="font-black text-rose-300 uppercase tracking-wider text-[11px]">Exclusive Bonuses</h4>
+          <ul id="sponsor-modal-bonuses" class="space-y-1 text-gray-200 list-disc list-inside"></ul>
+        </div>
+      </div>
+
+      <!-- 3 Verified User Testimonials inside Hub -->
+      <div class="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-3">
+        <h4 class="font-black text-white uppercase tracking-wider text-[11px]">Investor Testimonials (3)</h4>
+        <div id="sponsor-modal-testimonials" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 pt-1">
+        <button onclick="closeSponsorHubModal()" class="sm:w-1/3 py-3 rounded-xl border border-white/15 text-gray-300 hover:text-white text-xs font-bold">
+          Close Hub
+        </button>
+        <button onclick="proceedFromSponsorHub()" id="sponsor-modal-cta" class="sm:w-2/3 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-black transition">
+          Activate Partner Plan
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- HOW IT WORKS MODAL -->
@@ -1158,6 +1283,7 @@
         <div class="flex flex-wrap gap-6">
           <button onclick="scrollToHub('about')" class="hover:text-white">About Us</button>
           <button onclick="scrollToHub('services')" class="hover:text-white">Yield Plans</button>
+          <button onclick="scrollToHub('partnerships')" class="hover:text-white">Partners</button>
           <button onclick="scrollToHub('realestate')" class="hover:text-white">Real Estate</button>
           <button onclick="scrollToHub('faq')" class="hover:text-white">FAQ</button>
           <button onclick="scrollToHub('privacy')" class="hover:text-white">Privacy Policy</button>
@@ -1307,6 +1433,330 @@
       }
     ];
 
+    /* Replace these 5 cardImage & slide url values with your exact Supabase public image filenames */
+    const SPONSOR_HUBS = {
+      binance: {
+        id: 'binance',
+        name: 'Binance',
+        badge: 'Liquidity & Clearing Sponsor',
+        subtitle: 'Institutional Order-Book Routing & Multi-Chain Settlement',
+        cardClass: 'sponsor-card-binance',
+        accentText: 'text-amber-300',
+        accentBg: 'bg-amber-400 hover:bg-amber-300 text-black',
+        cardImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-binance-cover.jpg',
+        fallbackImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/362b8584cd9016d7d3b6046bd66938f8.jpg',
+        writeup: 'Growthmax coordinates liquidity routing and reserve verification alongside institutional Binance corridors to keep yield executions fast, transparent, and low-slippage across major pairs.',
+        terms: [
+          'Minimum partner-linked allocation: $250 equivalent',
+          'Settlement window: T+0 automated ledger reconciliation',
+          'Lock-up flexibility: Tiered 14-day to 62-day cycles'
+        ],
+        benefits: [
+          'Deep order-book execution for yield strategies',
+          'Priority VIP fee-rebate alignment on eligible tiers',
+          'Real-time balance visibility inside Growthmax'
+        ],
+        specs: [
+          'Multi-rail support: TRC20, ERC20, BEP20 & BTC',
+          'Automated arbitrage & funding-rate hedging',
+          'Cold-storage custody segregation'
+        ],
+        advantages: [
+          'Reduced slippage during volatile market swings',
+          'Faster withdrawal queue verification'
+        ],
+        bonuses: [
+          'Up to 8% rebate boost on Pro/Expert deposits',
+          'Fee-waiver voucher on first $2,500+ allocation'
+        ],
+        depositPlan: { name: 'Binance Partner Yield', min: 250, max: 250000, profit: '28%', duration: '30 Days' },
+        slides: [
+          {
+            tab: '1. Liquidity Engine',
+            tag: 'Slide 1 • Order Routing',
+            caption: 'Binance Institutional Liquidity Corridor',
+            desc: 'High-depth spot & futures execution paired with Growthmax yield vaults.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-binance-1.jpg'
+          },
+          {
+            tab: '2. Reserve Proof',
+            tag: 'Slide 2 • Custody',
+            caption: 'Multi-Signature Settlement Architecture',
+            desc: 'Segmented cold-storage verification and automated audit trails.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-binance-2.jpg'
+          },
+          {
+            tab: '3. VIP Tiers',
+            tag: 'Slide 3 • Rewards',
+            caption: 'Partner Fee Rebates & Yield Boosts',
+            desc: 'Unlock enhanced compounding multipliers for active Growthmax members.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-binance-3.jpg'
+          }
+        ],
+        testimonials: [
+          { author: 'Daniel K.', quote: 'I got my Tesla model 3 premium, I\'m soo glad, I\'ll continue to grow my investments with Growthmax Investment Company.' },
+          { author: 'Tunde O.', quote: 'Binance-backed settlements on Growthmax made my monthly yield transfers noticeably smoother.' },
+          { author: 'Hannah R.', quote: 'Clear terms, fast payouts, and the partner rebate bonus stacked right onto my Pro plan.' }
+        ]
+      },
+      bybit: {
+        id: 'bybit',
+        name: 'Bybit',
+        badge: 'Derivatives & Yield Sponsor',
+        subtitle: 'Delta-Neutral Hedging & High-Frequency Execution',
+        cardClass: 'sponsor-card-bybit',
+        accentText: 'text-orange-300',
+        accentBg: 'bg-orange-400 hover:bg-orange-300 text-black',
+        cardImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-bybit-cover.jpg',
+        fallbackImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/b6cb6650b06100efea3af580ba76d40e.jpg',
+        writeup: 'Bybit powers delta-neutral hedging sleeves and structured yield strategies within Growthmax, helping protect principal during sharp drawdowns while capturing funding-rate upside.',
+        terms: [
+          'Minimum partner-linked allocation: $500 equivalent',
+          'Risk model: Automated margin & volatility caps',
+          'Reporting: Daily ROI & equity curve snapshots'
+        ],
+        benefits: [
+          'Structured upside across sideways & bull markets',
+          'Dedicated VIP desk escalation for large tranches',
+          'Seamless conversion into Growthmax gift card liquidity'
+        ],
+        specs: [
+          'Unified trading account telemetry',
+          'Sub-millisecond matching engine compatibility',
+          'Automated stop-loss & drawdown guards'
+        ],
+        advantages: [
+          'Balanced yield stability vs. pure spot holding',
+          'Transparent performance tiers'
+        ],
+        bonuses: [
+          '$150 welcome credit match on $2,000+ tranche',
+          'Priority copy-vault allocation access'
+        ],
+        depositPlan: { name: 'Bybit Hedged Yield', min: 500, max: 500000, profit: '35%', duration: '30 Days' },
+        slides: [
+          {
+            tab: '1. Hedging Vault',
+            tag: 'Slide 1 • Delta-Neutral',
+            caption: 'Bybit Structured Yield Architecture',
+            desc: 'Engineered to smooth returns across high-volatility crypto sessions.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-bybit-1.jpg'
+          },
+          {
+            tab: '2. Analytics',
+            tag: 'Slide 2 • Telemetry',
+            caption: 'Live Risk & Margin Monitoring',
+            desc: 'Continuous exposure checks before profits post to your dashboard.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-bybit-2.jpg'
+          },
+          {
+            tab: '3. VIP Perks',
+            tag: 'Slide 3 • Allocation',
+            caption: 'Exclusive Partner Bonus Pools',
+            desc: 'Extra reward multipliers for high-volume Growthmax investors.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-bybit-3.jpg'
+          }
+        ],
+        testimonials: [
+          { author: 'Chinedu A.', quote: 'I got my Tesla model 3 premium, I\'m soo glad, I\'ll continue to grow my investments with Growthmax Investment Company.' },
+          { author: 'Sofia M.', quote: 'The Bybit hedging hub kept my portfolio steady when BTC dipped hard last month.' },
+          { author: 'Liam W.', quote: 'Clean dashboard tracking and generous partner bonuses on every cycle.' }
+        ]
+      },
+      trustwallet: {
+        id: 'trustwallet',
+        name: 'Trust Wallet',
+        badge: 'Self-Custody & Web3 Sponsor',
+        subtitle: 'Non-Custodial Wallet Bridge & Multi-Chain Security',
+        cardClass: 'sponsor-card-trustwallet',
+        accentText: 'text-sky-300',
+        accentBg: 'bg-sky-500 hover:bg-sky-400 text-white',
+        cardImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-trustwallet-cover.jpg',
+        fallbackImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/904ad87202c99cb06af489d0382460bc.jpg',
+        writeup: 'Trust Wallet anchors self-custody convenience for Growthmax users—simplifying TRC20, ERC20, and BTC deposits, hardware-backed signing hygiene, and rapid on-chain verification.',
+        terms: [
+          'Minimum partner-linked allocation: $50 equivalent',
+          'Custody rule: User retains full seed-phrase control',
+          'Verification: Instant TxID / hash confirmation'
+        ],
+        benefits: [
+          'Direct mobile wallet-to-Growthmax funding flow',
+          'Zero middleman friction on supported chains',
+          'Built-in phishing & contract-approval warnings'
+        ],
+        specs: [
+          '100+ supported blockchain networks',
+          'Biometric & encrypted local key storage',
+          'QR & deep-link deposit compatibility'
+        ],
+        advantages: [
+          'Fastest onboarding for everyday mobile investors',
+          'Strong personal security posture'
+        ],
+        bonuses: [
+          'Gas-rebate credit on verified TRC20/BEP20 deposits',
+          'Early access to Web3 gift card drops'
+        ],
+        depositPlan: { name: 'Trust Wallet Web3 Plan', min: 50, max: 100000, profit: '18%', duration: '14 Days' },
+        slides: [
+          {
+            tab: '1. Self-Custody',
+            tag: 'Slide 1 • Keys & Security',
+            caption: 'Trust Wallet Mobile Vault Integration',
+            desc: 'Sign deposits directly from your device with encrypted key protection.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-trustwallet-1.jpg'
+          },
+          {
+            tab: '2. Multi-Chain',
+            tag: 'Slide 2 • Networks',
+            caption: 'Seamless Cross-Chain Transfers',
+            desc: 'Route USDT, BTC, and stable liquidity without juggling clunky bridges.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-trustwallet-2.jpg'
+          },
+          {
+            tab: '3. Gas Rewards',
+            tag: 'Slide 3 • Perks',
+            caption: 'Partner Rebates & Instant Cashout',
+            desc: 'Turn earned yields into wallet balances or instant vouchers.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-trustwallet-3.jpg'
+          }
+        ],
+        testimonials: [
+          { author: 'Amina B.', quote: 'I got my Tesla model 3 premium, I\'m soo glad, I\'ll continue to grow my investments with Growthmax Investment Company.' },
+          { author: 'Victor E.', quote: 'Funding Growthmax from Trust Wallet takes seconds and the hash checks never stall.' },
+          { author: 'Rachel D.', quote: 'Best combo for beginners who want self-custody discipline plus yield.' }
+        ]
+      },
+      elon: {
+        id: 'elon',
+        name: 'Elon Musk',
+        badge: 'SpaceX • Tesla • Integrations & Design',
+        subtitle: 'Aerospace Telemetry, EV Mobility Showcase & Futuristic UI',
+        cardClass: 'sponsor-card-elon',
+        accentText: 'text-red-300',
+        accentBg: 'bg-red-600 hover:bg-red-500 text-white',
+        cardImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/tesla-model-3-2024.webp',
+        fallbackImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/2024-tesla-model-3-long-range-rwd-112-66feb72b5731d.jpg',
+        writeup: 'Inspired by SpaceX orbital engineering, Tesla EV performance, and minimalist industrial design, this flagship showcase hub pairs high-tier Growthmax allocations with our Tesla Model 3 reward track.',
+        terms: [
+          'Minimum partner-linked allocation: $5,000 Top Investor tier',
+          'Cycle: 98H / 62 Days verified investor track',
+          'Allocation review: Subject to eligibility & compliance checks'
+        ],
+        benefits: [
+          'Direct entry into the Top Investor Tesla Model 3 Hub',
+          'Priority executive onboarding & portfolio review',
+          'Cross-asset exposure across crypto & real estate'
+        ],
+        specs: [
+          'SpaceX-grade telemetry & uptime design language',
+          'Tesla Model 3 lineup benchmarks (RWD / AWD / Performance)',
+          'API-ready portfolio & alert integrations'
+        ],
+        advantages: [
+          'Flagship prestige & high-tier compounding cap',
+          'Unified EV & wealth-milestone showcase'
+        ],
+        bonuses: [
+          'Tesla Model 3 showcase & allocation eligibility',
+          'VIP bonus multiplier on first $10,000+ deposit'
+        ],
+        depositPlan: { name: 'Top Investor (Elon / Tesla Track)', min: 5000, max: 1000000, profit: '42%', duration: '98H / 62 Days' },
+        slides: [
+          {
+            tab: '1. SpaceX Tech',
+            tag: 'Slide 1 • SpaceX',
+            caption: 'Orbital Telemetry & Precision Engineering',
+            desc: 'High-reliability systems thinking applied to Growthmax risk & uptime design.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-spacex-1.jpg'
+          },
+          {
+            tab: '2. Tesla EV',
+            tag: 'Slide 2 • Tesla',
+            caption: 'Model 3 Performance & Long-Range Showcase',
+            desc: 'Flagship EV mobility tied to our Top Investor milestone hub.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/2024-tesla-model-3-long-range-rwd-112-66feb72b5731d.jpg'
+          },
+          {
+            tab: '3. Design & API',
+            tag: 'Slide 3 • Integrations & Design',
+            caption: 'Minimalist Cockpit UI & Automated Feeds',
+            desc: 'Low-friction dark-mode interfaces with real-time portfolio integrations.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/2022-tesla-model-3-5.jpg'
+          }
+        ],
+        testimonials: [
+          { author: 'Grace N.', quote: 'I got my Tesla model 3 premium, I\'m soo glad, I\'ll continue to grow my investments with Growthmax Investment Company.' },
+          { author: 'Samuel T.', quote: 'The SpaceX & Tesla hub makes tracking my Top Investor tier feel next-level.' },
+          { author: 'Devon C.', quote: 'Cleanest design on the platform—everything from ROI alerts to the Model 3 hub is sharp.' }
+        ]
+      },
+      amazon: {
+        id: 'amazon',
+        name: 'Amazon',
+        badge: 'Commerce, Cloud & Voucher Sponsor',
+        subtitle: 'AWS-Grade Infrastructure & Instant Gift Card Fulfillment',
+        cardClass: 'sponsor-card-amazon',
+        accentText: 'text-[#FF9900]',
+        accentBg: 'bg-[#FF9900] hover:bg-[#ffad33] text-[#131921]',
+        cardImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-amazon-cover.jpg',
+        fallbackImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/a82c0799-c3d9-4580-94a0-34c875a0d4fa.png',
+        writeup: 'Styled after Amazon\'s signature dark-slate header and #FF9900 smile accent, this hub highlights cloud-scale logistics synergy and instant Amazon voucher redemption straight from Growthmax balances.',
+        terms: [
+          'Minimum partner-linked allocation: $100 equivalent',
+          'Voucher denominations: $25 to $500 USD digital codes',
+          'Redemption: Deducted from verified Growthmax balance'
+        ],
+        benefits: [
+          'Turn yield profits into global shopping power',
+          'Logistics-backed real estate alignment',
+          'Fast digital voucher logging in Dashboard history'
+        ],
+        specs: [
+          'Distributed cloud-style settlement queues',
+          'Multi-region e-card code formatting',
+          'Instant balance-check validation'
+        ],
+        advantages: [
+          'Zero bank-wire delay for everyday purchases',
+          'Pairs naturally with Apex Prime Logistics exposure'
+        ],
+        bonuses: [
+          '5% bonus credit voucher on $1,000+ gift card bundles',
+          'Holiday Prime-style reward boost for active members'
+        ],
+        depositPlan: { name: 'Amazon Commerce Yield', min: 100, max: 250000, profit: '22%', duration: '21 Days' },
+        slides: [
+          {
+            tab: '1. Prime Storefront',
+            tag: 'Slide 1 • Amazon Style',
+            caption: 'Global E-Commerce & Voucher Hub',
+            desc: 'Convert Growthmax earnings into instant Amazon digital gift cards.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-amazon-1.jpg'
+          },
+          {
+            tab: '2. AWS Cloud',
+            tag: 'Slide 2 • Infrastructure',
+            caption: 'High-Availability Settlement Pipelines',
+            desc: 'Resilient order routing and automated ledger confirmation.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/sponsor-amazon-2.jpg'
+          },
+          {
+            tab: '3. Fulfillment',
+            tag: 'Slide 3 • Logistics',
+            caption: 'Automated Distribution & Rewards',
+            desc: 'Connected with commercial logistics yields and bonus vouchers.',
+            url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/a82c0799-c3d9-4580-94a0-34c875a0d4fa.png'
+          }
+        ],
+        testimonials: [
+          { author: 'Oluchi P.', quote: 'I got my Tesla model 3 premium, I\'m soo glad, I\'ll continue to grow my investments with Growthmax Investment Company.' },
+          { author: 'Kevin H.', quote: 'Redeeming Amazon vouchers from my Growthmax yield is effortless and fast.' },
+          { author: 'Nadia S.', quote: 'Love the Amazon-inspired hub design—super easy to compare terms and bonuses.' }
+        ]
+      }
+    };
+
     let currentUser = null;
     let authMode = 'login';
     let activePlan = null;
@@ -1314,6 +1764,8 @@
     let currentSlide = 0;
     let teslaSlideIndex = 0;
     let pendingTopInvestorPlan = null;
+    let activeSponsorKey = 'binance';
+    let sponsorSlideIndex = 0;
 
     lucide.createIcons();
 
@@ -1323,6 +1775,192 @@
       });
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal-on-scroll').forEach(el => scrollObserver.observe(el));
+
+    /* Render 5 Sponsor Columns */
+    function renderSponsorColumns() {
+      const grid = document.getElementById('sponsors-grid');
+      if (!grid) return;
+
+      const order = ['binance', 'bybit', 'trustwallet', 'elon', 'amazon'];
+      grid.innerHTML = order.map(key => {
+        const s = SPONSOR_HUBS[key];
+        const firstQuote = s.testimonials[0]?.quote || '';
+        const isAmazon = key === 'amazon';
+        const headerBar = isAmazon
+          ? `<div class="px-3 py-1.5 bg-[#131921] border-b border-[#FF9900]/40 flex items-center justify-between text-[10px] font-bold">
+               <span class="text-white tracking-wide">amazon<span class="text-[#FF9900]">.partner</span></span>
+               <span class="text-[#FF9900] uppercase">Smile Rewards</span>
+             </div>`
+          : '';
+
+        return `
+          <article class="rounded-2xl border overflow-hidden flex flex-col justify-between hover-zoom-3d ${s.cardClass}">
+            <div>
+              ${headerBar}
+              <div class="relative h-44 w-full bg-black overflow-hidden border-b border-white/10">
+                <img
+                  src="${s.cardImage}"
+                  alt="${s.name} Sponsor Cover"
+                  onerror="this.onerror=null;this.src='${s.fallbackImage}';"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-4 flex flex-col justify-end">
+                  <span class="text-[10px] font-black uppercase tracking-wider ${s.accentText}">${s.badge}</span>
+                  <h3 class="text-xl font-black text-white">${s.name}</h3>
+                </div>
+              </div>
+
+              <div class="p-5 space-y-4 text-xs">
+                <p class="text-gray-300 leading-relaxed">${s.writeup}</p>
+
+                <div class="p-3 rounded-xl bg-black/50 border border-white/10 space-y-1">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Key Terms &amp; Bonus</span>
+                  <p class="text-white font-semibold">${s.terms[0]}</p>
+                  <p class="${s.accentText} font-semibold">${s.bonuses[0]}</p>
+                </div>
+
+                <div class="space-y-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Testimonials</span>
+                  ${s.testimonials.map(t => `
+                    <div class="p-2.5 rounded-xl bg-black/40 border border-white/10">
+                      <p class="text-gray-200 italic leading-snug">"${t.quote}"</p>
+                      <p class="text-[10px] text-gray-400 font-bold mt-1">— ${t.author}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 pt-0">
+              <button
+                onclick="openSponsorHub('${s.id}')"
+                class="w-full py-3 rounded-xl font-black text-xs transition flex items-center justify-center gap-2 ${s.accentBg}"
+              >
+                <span>View ${s.name} Hub, Terms &amp; 3 Slides</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    /* Sponsor Hub Modal Controls */
+    function renderSponsorSlide() {
+      const sponsor = SPONSOR_HUBS[activeSponsorKey];
+      if (!sponsor) return;
+      const slides = sponsor.slides.slice(0, 3);
+      const slide = slides[sponsorSlideIndex] || slides[0];
+
+      const img = document.getElementById('sponsor-slide-img');
+      const tag = document.getElementById('sponsor-slide-tag');
+      const caption = document.getElementById('sponsor-slide-caption');
+      const desc = document.getElementById('sponsor-slide-desc');
+      const counter = document.getElementById('sponsor-slide-counter');
+
+      if (img) {
+        img.src = slide.url;
+        img.alt = slide.caption;
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = sponsor.fallbackImage;
+        };
+      }
+      if (tag) tag.textContent = slide.tag;
+      if (caption) caption.textContent = slide.caption;
+      if (desc) desc.textContent = slide.desc;
+      if (counter) counter.textContent = `${sponsorSlideIndex + 1} / 3`;
+
+      for (let i = 0; i < 3; i++) {
+        const tab = document.getElementById(`sponsor-tab-${i}`);
+        if (!tab) continue;
+        tab.textContent = slides[i]?.tab || `Slide ${i + 1}`;
+        tab.className = i === sponsorSlideIndex
+          ? `py-2 px-3 rounded-xl font-bold border transition truncate ${sponsor.accentBg} border-white/30`
+          : 'py-2 px-3 rounded-xl font-bold bg-black/60 text-gray-300 border-white/10 hover:border-white/30 transition truncate';
+      }
+    }
+
+    function openSponsorHub(key) {
+      const sponsor = SPONSOR_HUBS[key];
+      if (!sponsor) return;
+      activeSponsorKey = key;
+      sponsorSlideIndex = 0;
+
+      const card = document.getElementById('sponsor-modal-card');
+      if (card) {
+        card.className = `rounded-3xl border p-6 max-w-3xl w-full shadow-2xl space-y-5 relative max-h-[92vh] overflow-y-auto ${sponsor.cardClass}`;
+      }
+
+      document.getElementById('sponsor-modal-badge').textContent = sponsor.badge;
+      document.getElementById('sponsor-modal-title').textContent = `${sponsor.name} Partnership Hub`;
+      document.getElementById('sponsor-modal-subtitle').textContent = sponsor.subtitle;
+      document.getElementById('sponsor-modal-writeup').textContent = sponsor.writeup;
+
+      const fillList = (id, items) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = items.map(item => `<li>${item}</li>`).join('');
+      };
+      fillList('sponsor-modal-terms', sponsor.terms);
+      fillList('sponsor-modal-benefits', sponsor.benefits);
+      fillList('sponsor-modal-specs', sponsor.specs);
+      fillList('sponsor-modal-advantages', sponsor.advantages);
+      fillList('sponsor-modal-bonuses', sponsor.bonuses);
+
+      const tBox = document.getElementById('sponsor-modal-testimonials');
+      if (tBox) {
+        tBox.innerHTML = sponsor.testimonials.map(t => `
+          <div class="p-3 rounded-xl bg-black/60 border border-white/10 space-y-1">
+            <p class="text-gray-200 italic leading-relaxed">"${t.quote}"</p>
+            <p class="text-[10px] font-bold ${sponsor.accentText}">— ${t.author}</p>
+          </div>
+        `).join('');
+      }
+
+      const cta = document.getElementById('sponsor-modal-cta');
+      if (cta) {
+        cta.className = `sm:w-2/3 py-3 rounded-xl text-xs font-black transition ${sponsor.accentBg}`;
+        cta.textContent = `Activate ${sponsor.name} Plan (${sponsor.depositPlan.profit} / ${sponsor.depositPlan.duration})`;
+      }
+
+      renderSponsorSlide();
+
+      const modal = document.getElementById('sponsor-hub-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeSponsorHubModal() {
+      const modal = document.getElementById('sponsor-hub-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setSponsorSlide(index) {
+      sponsorSlideIndex = Math.max(0, Math.min(2, index));
+      renderSponsorSlide();
+    }
+
+    function nextSponsorSlide() {
+      sponsorSlideIndex = (sponsorSlideIndex + 1) % 3;
+      renderSponsorSlide();
+    }
+
+    function prevSponsorSlide() {
+      sponsorSlideIndex = (sponsorSlideIndex - 1 + 3) % 3;
+      renderSponsorSlide();
+    }
+
+    function proceedFromSponsorHub() {
+      const sponsor = SPONSOR_HUBS[activeSponsorKey];
+      closeSponsorHubModal();
+      if (!sponsor) return;
+      const p = sponsor.depositPlan;
+      openDepositModalWithPlan(p.name, p.min, p.max, p.profit, p.duration);
+    }
 
     /* Mobile Drawer */
     function toggleMobileMenu(open) {
@@ -2057,6 +2695,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
+      renderSponsorColumns();
       renderTeslaSlide();
       const { data: { user } } = await supabaseClient.auth.getUser();
       if (user) loadUserData(user);

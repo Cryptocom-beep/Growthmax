@@ -235,13 +235,25 @@
     .hover-zoom-3d { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
     .hover-zoom-3d:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 25px 45px rgba(0, 0, 0, 0.7), 0 0 30px rgba(220, 38, 38, 0.3); }
 
-    .reveal-on-scroll { opacity: 0; transform: translateY(35px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+    /* Bidirectional Scroll Reveal (Re-animates from both up & down scroll) */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+    .reveal-on-scroll.scroll-from-top {
+      transform: translateY(-35px);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-    /* Growthmax Affiliate Partnership — 9:16 Staggered Chat-Bubble Slide-Up Grid Album */
+    /* Growthmax Affiliate Partnership — 9:16 Borderless, Wider & Longer Auto-Slide Hub */
     .affiliate-916-frame {
       aspect-ratio: 9 / 16;
-      min-height: 640px;
+      min-height: 820px;
       background:
         radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.22), transparent 55%),
         linear-gradient(180deg, #12061c 0%, #07030a 100%);
@@ -249,12 +261,19 @@
 
     .affiliate-chat-card {
       opacity: 0;
-      transform: translateY(36px) scale(0.96);
+      transform: translateY(44px) scale(0.97);
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
       transition:
         opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.3s ease;
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
+    }
+
+    .affiliate-chat-card.scroll-from-top {
+      transform: translateY(-44px) scale(0.97);
     }
 
     .affiliate-chat-card.is-slid {
@@ -262,8 +281,11 @@
       transform: translateY(0) scale(1);
     }
 
-    .affiliate-chat-card:hover {
-      box-shadow: 0 18px 36px rgba(220, 38, 38, 0.28);
+    .affiliate-chat-card img {
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
     }
 
     /* Sponsor Theme Accents */
@@ -518,7 +540,7 @@
     </section>
 
     <!-- Christmas Promo Hub & Auto-Recovery Section -->
-    <section class="my-8 px-4 max-w-7xl mx-auto space-y-6">
+    <section class="my-8 px-4 max-w-7xl mx-auto space-y-6 reveal-on-scroll">
       <div class="relative overflow-hidden rounded-3xl border-2 border-red-500/50 shadow-[0_0_30px_rgba(239,68,68,0.2)] bg-gray-900">
         <div class="absolute inset-0 z-0 opacity-30 bg-cover bg-center" style="background-image: url('https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/edc05dd798c8c97794db0f6e2151ffbe.jpg');"></div>
         <div class="absolute inset-0 z-0 bg-gradient-to-r from-gray-950 via-gray-900/90 to-red-950/40"></div>
@@ -543,7 +565,7 @@
       </div>
 
       <!-- Autorecovery Hub Section -->
-      <div class="bg-gray-900 border border-blue-500/30 rounded-2xl p-6 shadow-xl">
+      <div class="bg-gray-900 border border-blue-500/30 rounded-2xl p-6 shadow-xl reveal-on-scroll">
         <div class="flex items-center space-x-3 mb-3">
           <div class="p-2 bg-blue-500/20 text-blue-400 rounded-lg font-bold">🛡️</div>
           <h3 class="text-lg font-bold text-white">Lost Funds Auto-Recovery</h3>
@@ -559,27 +581,18 @@
         </button>
       </div>
 
-      <!-- Growthmax Affiliate Partnership (9:16 Staggered Chat-Bubble Slide-Up Image Album) -->
-      <div id="affiliate-partnership" class="glass-card-3d rounded-3xl border border-red-500/30 p-6 sm:p-8 shadow-2xl space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
-          <div>
-            <span class="text-[10px] font-black uppercase tracking-widest text-red-400">9:16 Vertical Grid Album</span>
-            <h3 class="text-2xl sm:text-3xl font-black text-white mt-0.5">Growthmax Affiliate Partnership</h3>
-          </div>
-          <button
-            type="button"
-            onclick="replayAffiliateSlideUp()"
-            class="px-4 py-2 rounded-xl bg-red-950/70 hover:bg-red-600 border border-red-500/40 text-xs font-bold text-white transition shrink-0"
-          >
-            Replay Slide-Up
-          </button>
+      <!-- Growthmax Affiliate Partnership (9:16 Borderless, Wider & Longer Auto-Slide Hub) -->
+      <div id="affiliate-partnership" class="glass-card-3d rounded-3xl border border-red-500/30 p-6 sm:p-8 shadow-2xl space-y-5 reveal-on-scroll">
+        <div class="border-b border-white/10 pb-4">
+          <span class="text-[10px] font-black uppercase tracking-widest text-red-400">9:16 Vertical Grid Album</span>
+          <h3 class="text-2xl sm:text-3xl font-black text-white mt-0.5">Growthmax Affiliate Partnership</h3>
         </div>
 
-        <div class="affiliate-916-frame w-full max-w-[430px] mx-auto rounded-[2rem] border-2 border-red-500/35 p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-[0_24px_60px_rgba(0,0,0,0.8)] overflow-hidden">
-          <!-- Slot 1 (Staggered Chat-Bubble Slide-Up #1) -->
+        <div class="affiliate-916-frame w-full max-w-[540px] mx-auto rounded-[2rem] border-2 border-red-500/35 p-3 sm:p-4 flex flex-col justify-between gap-4 shadow-[0_24px_60px_rgba(0,0,0,0.8)] overflow-hidden">
+          <!-- Slot 1 (Borderless, Wider & Longer) -->
           <div
             data-affiliate-slot="0"
-            class="affiliate-chat-card w-[84%] self-start rounded-3xl rounded-bl-md overflow-hidden border border-red-500/40 bg-black/80 h-[30%] shadow-xl"
+            class="affiliate-chat-card w-[97%] self-start overflow-hidden h-[32%]"
           >
             <img
               id="affiliate-img-0"
@@ -590,10 +603,10 @@
             />
           </div>
 
-          <!-- Slot 2 (Staggered Chat-Bubble Slide-Up #2) -->
+          <!-- Slot 2 (Borderless, Wider & Longer) -->
           <div
             data-affiliate-slot="1"
-            class="affiliate-chat-card w-[84%] self-end rounded-3xl rounded-br-md overflow-hidden border border-white/20 bg-black/80 h-[30%] shadow-xl"
+            class="affiliate-chat-card w-full self-center overflow-hidden h-[32%]"
           >
             <img
               id="affiliate-img-1"
@@ -604,10 +617,10 @@
             />
           </div>
 
-          <!-- Slot 3 (Staggered Chat-Bubble Slide-Up #3) -->
+          <!-- Slot 3 (Borderless, Wider & Longer) -->
           <div
             data-affiliate-slot="2"
-            class="affiliate-chat-card w-[84%] self-start rounded-3xl rounded-bl-md overflow-hidden border border-red-500/40 bg-black/80 h-[30%] shadow-xl"
+            class="affiliate-chat-card w-[97%] self-end overflow-hidden h-[32%]"
           >
             <img
               id="affiliate-img-2"
@@ -1959,17 +1972,33 @@
     let activeSponsorKey = 'binance';
     let sponsorSlideIndex = 0;
     let affiliateTimers = [];
+    let lastScrollY = window.scrollY;
+    let scrollDirection = 'down';
 
     lucide.createIcons();
 
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      scrollDirection = y >= lastScrollY ? 'down' : 'up';
+      lastScrollY = y;
+    }, { passive: true });
+
+    /* Bidirectional Auto-Reanimating Scroll Observer for All Hubs & Slide Elements */
     const scrollObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+        const el = entry.target;
+        if (entry.isIntersecting) {
+          el.classList.remove('scroll-from-top');
+          requestAnimationFrame(() => el.classList.add('is-visible'));
+        } else {
+          el.classList.remove('is-visible');
+          el.classList.toggle('scroll-from-top', scrollDirection === 'up');
+        }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
     document.querySelectorAll('.reveal-on-scroll').forEach(el => scrollObserver.observe(el));
 
-    /* Growthmax Affiliate Partnership — 3-Image Staggered Slide-Up Engine */
+    /* Growthmax Affiliate Partnership — Bidirectional Auto-Slide (No Button Needed) */
     function applyAffiliateImages() {
       AFFILIATE_PARTNERSHIP_IMAGES.slice(0, 3).forEach((url, idx) => {
         const img = document.getElementById(`affiliate-img-${idx}`);
@@ -1977,21 +2006,31 @@
       });
     }
 
-    function runAffiliateSlideUpSequence() {
+    function runAffiliateSlideUpSequence(fromTop = false) {
       affiliateTimers.forEach(t => clearTimeout(t));
       affiliateTimers = [];
       const cards = Array.from(document.querySelectorAll('[data-affiliate-slot]'));
-      cards.forEach(card => card.classList.remove('is-slid'));
+      cards.forEach(card => {
+        card.classList.remove('is-slid');
+        card.classList.toggle('scroll-from-top', fromTop);
+      });
       cards.forEach((card, idx) => {
         const timer = setTimeout(() => {
+          card.classList.remove('scroll-from-top');
           card.classList.add('is-slid');
-        }, 160 + idx * 420);
+        }, 140 + idx * 360);
         affiliateTimers.push(timer);
       });
     }
 
-    function replayAffiliateSlideUp() {
-      runAffiliateSlideUpSequence();
+    function resetAffiliateSlideState(fromTop = false) {
+      affiliateTimers.forEach(t => clearTimeout(t));
+      affiliateTimers = [];
+      const cards = Array.from(document.querySelectorAll('[data-affiliate-slot]'));
+      cards.forEach(card => {
+        card.classList.remove('is-slid');
+        card.classList.toggle('scroll-from-top', fromTop);
+      });
     }
 
     function initAffiliateObserver() {
@@ -2000,11 +2039,12 @@
       const obs = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            runAffiliateSlideUpSequence();
-            obs.disconnect();
+            runAffiliateSlideUpSequence(scrollDirection === 'up');
+          } else {
+            resetAffiliateSlideState(scrollDirection === 'up');
           }
         });
-      }, { threshold: 0.2 });
+      }, { threshold: 0.12 });
       obs.observe(container);
     }
 

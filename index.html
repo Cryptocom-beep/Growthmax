@@ -391,11 +391,24 @@
   <div id="growthmax-preloader" role="status" aria-live="polite" aria-label="Loading Growthmax">
     <div class="preloader-ring-wrap">
       <div class="preloader-ring"></div>
-      <img
-        src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/34a2ad4699bae785b8d444b6caa4f02e.jpg"
-        alt="Growthmax Loading Logo"
+      <video
+        id="growthmax-preloader-video"
+        src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/growthmax_logo.mp4"
+        poster="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/34a2ad4699bae785b8d444b6caa4f02e.jpg"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        aria-label="Growthmax Loading Logo Animation"
         class="preloader-logo"
-      />
+      >
+        <img
+          src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/34a2ad4699bae785b8d444b6caa4f02e.jpg"
+          alt="Growthmax Loading Logo"
+          class="preloader-logo"
+        />
+      </video>
     </div>
     <div class="text-center space-y-1">
       <p class="text-sm font-black tracking-[0.25em] text-white uppercase">GROWTHMAX</p>
@@ -2870,6 +2883,10 @@
     async function signOutUser() { await supabaseClient.auth.signOut(); currentUser = null; window.location.reload(); }
 
     window.addEventListener('DOMContentLoaded', async () => {
+      const preloaderVideo = document.getElementById('growthmax-preloader-video');
+      if (preloaderVideo && typeof preloaderVideo.play === 'function') {
+        preloaderVideo.play().catch(() => {});
+      }
       setPreloaderStatus('Loading hubs & partner feeds...');
       applyAffiliateImages();
       initAffiliateObserver();

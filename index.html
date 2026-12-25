@@ -12,31 +12,80 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 
   <style>
-    /* Growthmax Video Loading / Reloading Preloader */
-    .gm-preloader {
+    /* Growthmax Preloader */
+    #growthmax-preloader {
       position: fixed;
       inset: 0;
-      z-index: 99999;
-      background: #07030a;
+      z-index: 20000;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      opacity: 1;
-      visibility: visible;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      gap: 1.15rem;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(220, 38, 38, 0.22), transparent 55%),
+        linear-gradient(180deg, #12061c 0%, #07030a 100%);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
     }
 
-    .gm-preloader video {
-      width: min(94vw, 760px);
-      max-height: 82vh;
-      object-fit: contain;
-      border-radius: 16px;
-    }
-
-    .gm-preloader.is-hidden {
+    #growthmax-preloader.is-hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+    }
+
+    .preloader-ring-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preloader-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 3px solid rgba(255, 255, 255, 0.08);
+      border-top-color: #ef4444;
+      border-right-color: rgba(239, 68, 68, 0.45);
+      animation: preloaderSpin 1.1s linear infinite;
+    }
+
+    .preloader-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      box-shadow: 0 0 28px rgba(220, 38, 38, 0.45);
+    }
+
+    .preloader-bar-track {
+      width: 210px;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .preloader-bar-fill {
+      width: 45%;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #991b1b, #ef4444, #ffffff);
+      animation: preloaderSweep 1.35s ease-in-out infinite;
+    }
+
+    @keyframes preloaderSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes preloaderSweep {
+      0% { transform: translateX(-110%); }
+      50% { transform: translateX(135%); }
+      100% { transform: translateX(260%); }
     }
 
     /* Google Translate Dropdown Override */
@@ -338,16 +387,23 @@
 </head>
 <body class="text-gray-100 min-h-screen font-sans antialiased flex flex-col justify-between overflow-x-hidden relative">
 
-  <!-- Growthmax Loading / Reloading Video Preloader -->
-  <div id="gm-preloader" class="gm-preloader" aria-hidden="true">
-    <video
-      id="gm-preloader-video"
-      src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/growthmax_logo.mp4"
-      muted
-      playsinline
-      autoplay
-      preload="auto"
-    ></video>
+  <!-- Growthmax Preloader -->
+  <div id="growthmax-preloader" role="status" aria-live="polite" aria-label="Loading Growthmax">
+    <div class="preloader-ring-wrap">
+      <div class="preloader-ring"></div>
+      <img
+        src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/34a2ad4699bae785b8d444b6caa4f02e.jpg"
+        alt="Growthmax Loading Logo"
+        class="preloader-logo"
+      />
+    </div>
+    <div class="text-center space-y-1">
+      <p class="text-sm font-black tracking-[0.25em] text-white uppercase">GROWTHMAX</p>
+      <p id="preloader-status" class="text-[11px] font-mono text-red-300">Initializing yield engine...</p>
+    </div>
+    <div class="preloader-bar-track">
+      <div class="preloader-bar-fill"></div>
+    </div>
   </div>
 
   <!-- 3D Background Canvas -->
@@ -393,17 +449,11 @@
   <header class="site-header">
     <div class="flex items-center justify-between w-full px-4 py-3">
       <a href="#" onclick="showSection('landing'); window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="flex items-center space-x-3 cursor-pointer">
-        <video
-          src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/growthmax_logo.mp4"
-          poster="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/34a2ad4699bae785b8d444b6caa4f02e.jpg"
-          autoplay
-          loop
-          muted
-          playsinline
-          preload="metadata"
-          aria-label="Growthmax Logo"
+        <img
+          src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/34a2ad4699bae785b8d444b6caa4f02e.jpg"
+          alt="Growthmax Logo"
           class="logo-3d-curved"
-        ></video>
+        />
         <div>
           <h1 class="text-xl font-black tracking-wider text-white">GROWTHMAX</h1>
           <p class="text-[10px] text-red-500 font-semibold tracking-widest uppercase">Investment Platform</p>
@@ -457,17 +507,7 @@
   <aside id="mobile-menu-drawer" class="menu-drawer">
     <div class="flex items-center justify-between pb-4 mb-4 border-b border-gray-800">
       <div class="flex items-center gap-2">
-        <video
-          src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/growthmax_logo.mp4"
-          poster="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/34a2ad4699bae785b8d444b6caa4f02e.jpg"
-          autoplay
-          loop
-          muted
-          playsinline
-          preload="metadata"
-          aria-label="Growthmax Logo"
-          class="w-8 h-8 rounded-lg object-cover border border-red-500/40"
-        ></video>
+        <div class="w-8 h-8 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center font-bold text-red-500">G</div>
         <span class="font-bold text-white tracking-wider">GROWTHMAX</span>
       </div>
       <button onclick="toggleMobileMenu(false)" class="text-gray-400 hover:text-white p-2">
@@ -535,7 +575,8 @@
 
   <!-- LANDING PAGE SECTION -->
   <main id="landing-section" class="relative z-10 space-y-20 pb-20">
-    <!-- ... keep all sections unchanged ... -->
+
+    <!-- Hero Section -->
     <section id="hero" class="pt-8 md:pt-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 reveal-on-scroll">
       <div class="text-center space-y-6">
         <div class="flex justify-center my-4">
@@ -548,106 +589,2315 @@
             </span>
           </div>
         </div>
-        <!-- Rest of landing page matches your original HTML -->
+
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight max-w-5xl mx-auto leading-tight">
+          Next-Gen Cryptocurrency Wealth Platform <br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-white to-red-300">Crypto, Real Estate & Instant Gift Cards</span>
+        </h1>
+
+        <p class="text-gray-300 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
+          Maximize returns with multi-chain yield arbitrage, commercial real estate portfolios, and instant global gift card checkout directly from earnings.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+          <button onclick="openAuthModal('register')" class="w-full sm:w-auto px-8 py-4 btn-3d-red text-white font-bold rounded-2xl text-sm flex items-center justify-center space-x-2 shadow-lg shadow-red-600/30">
+            <span>Start Investing Now</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <button onclick="showSection('dashboard')" class="w-full sm:w-auto px-8 py-4 glass-card-3d hover:bg-black/80 text-white font-bold rounded-2xl border border-white/20 hover-zoom-3d text-sm flex items-center justify-center space-x-2">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-red-400"></i>
+            <span>Open Live Dashboard</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Carousel -->
+      <div class="relative max-w-5xl mx-auto rounded-3xl overflow-hidden glass-card-3d border border-red-500/30 shadow-2xl mt-8">
+        <div id="hero-carousel" class="relative h-64 sm:h-96 w-full">
+          <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100 flex items-center justify-center">
+            <img src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/362b8584cd9016d7d3b6046bd66938f8.jpg" alt="Institutional Crypto Engine" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-6 flex flex-col justify-end">
+              <span class="text-red-400 text-xs font-bold uppercase tracking-wider">Automated Trading</span>
+              <h3 class="text-xl sm:text-3xl font-black text-white">Algorithmic Multi-Chain Yield Engine</h3>
+            </div>
+          </div>
+          <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0 flex items-center justify-center">
+            <img src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/766b7a0abda3f4098d0793e4f7cdb83a.jpg" alt="Commercial Real Estate Portfolio" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-6 flex flex-col justify-end">
+              <span class="text-red-400 text-xs font-bold uppercase tracking-wider">Prime Property</span>
+              <h3 class="text-xl sm:text-3xl font-black text-white">Fractional Commercial Real Estate Investments</h3>
+            </div>
+          </div>
+          <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0 flex items-center justify-center">
+            <img src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/904ad87202c99cb06af489d0382460bc.jpg" alt="Instant Giftcard Checkout" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-6 flex flex-col justify-end">
+              <span class="text-red-400 text-xs font-bold uppercase tracking-wider">Instant Liquidity</span>
+              <h3 class="text-xl sm:text-3xl font-black text-white">Global Giftcard Vouchers From Earned Profits</h3>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-black/60 border border-white/20 text-white rounded-full hover:bg-red-600 transition">
+          <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+        <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-black/60 border border-white/20 text-white rounded-full hover:bg-red-600 transition">
+          <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+
+        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-2 z-10">
+          <button onclick="setSlide(0)" class="slide-dot w-3 h-3 rounded-full bg-red-600 transition-all"></button>
+          <button onclick="setSlide(1)" class="slide-dot w-3 h-3 rounded-full bg-white/40 transition-all"></button>
+          <button onclick="setSlide(2)" class="slide-dot w-3 h-3 rounded-full bg-white/40 transition-all"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Christmas Promo Hub & Auto-Recovery Section -->
+    <section class="my-8 px-4 max-w-7xl mx-auto space-y-6 reveal-on-scroll">
+      <div class="relative overflow-hidden rounded-3xl border-2 border-red-500/50 shadow-[0_0_30px_rgba(239,68,68,0.2)] bg-gray-900">
+        <div class="absolute inset-0 z-0 opacity-30 bg-cover bg-center" style="background-image: url('https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/edc05dd798c8c97794db0f6e2151ffbe.jpg');"></div>
+        <div class="absolute inset-0 z-0 bg-gradient-to-r from-gray-950 via-gray-900/90 to-red-950/40"></div>
+        <div class="relative z-10 p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="text-center md:text-left max-w-xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 border border-red-500/40 text-red-400 text-xs font-semibold uppercase tracking-wider mb-3">
+              Festive Special Offer
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Claim upto $5000 in Bonus This Season
+            </h2>
+            <p class="text-gray-300 text-sm sm:text-base mt-2">
+              Participate in our exclusive holiday event. Claim your boosted rewards and elevate your portfolio balance instantly.
+            </p>
+          </div>
+          <div class="flex-shrink-0">
+            <button onclick="openPromoModal()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-bold text-sm tracking-wide shadow-lg shadow-red-600/30 transition-all transform hover:scale-105">
+              Claim Holiday Bonus
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Autorecovery Hub Section -->
+      <div class="bg-gray-900 border border-blue-500/30 rounded-2xl p-6 shadow-xl reveal-on-scroll">
+        <div class="flex items-center space-x-3 mb-3">
+          <div class="p-2 bg-blue-500/20 text-blue-400 rounded-lg font-bold">🛡️</div>
+          <h3 class="text-lg font-bold text-white">Lost Funds Auto-Recovery</h3>
+        </div>
+        <p class="text-gray-300 text-sm mb-4 leading-relaxed">
+          Victim of a scam or lost funds to fake online platforms? Growthmax Investment Company assists verified investors by opening formal tracking files, coordinating with international agencies to trace fraudulent entities, and recovering lost assets directly back to your account.
+        </p>
+        <div class="bg-gray-950 p-3 rounded-xl border border-gray-800 mb-4 text-xs text-yellow-400">
+          <strong>Requirement:</strong> You must be an active investor under Growthmax Investment Company to initiate an auto-recovery case file.
+        </div>
+        <button onclick="initiateAutoRecovery()" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition text-sm shadow-md">
+          Start Auto-Recovery Process
+        </button>
+      </div>
+
+      <!-- Growthmax Affiliate Partnership (9:16 Borderless, Wider & Longer Auto-Slide Hub) -->
+      <div id="affiliate-partnership" class="glass-card-3d rounded-3xl border border-red-500/30 p-6 sm:p-8 shadow-2xl space-y-5 reveal-on-scroll">
+        <div class="border-b border-white/10 pb-4">
+          <span class="text-[10px] font-black uppercase tracking-widest text-red-400">9:16 Vertical Grid Album</span>
+          <h3 class="text-2xl sm:text-3xl font-black text-white mt-0.5">Growthmax Affiliate Partnership</h3>
+        </div>
+
+        <div class="affiliate-916-frame w-full max-w-[540px] mx-auto rounded-[2rem] border-2 border-red-500/35 p-3 sm:p-4 flex flex-col justify-between gap-4 shadow-[0_24px_60px_rgba(0,0,0,0.8)] overflow-hidden">
+          <!-- Slot 1 (Borderless, Wider & Longer) -->
+          <div
+            data-affiliate-slot="0"
+            class="affiliate-chat-card w-[97%] self-start overflow-hidden h-[32%]"
+          >
+            <img
+              id="affiliate-img-0"
+              src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/IMG-20261224-WA0049.jpg"
+              alt="Growthmax Affiliate Partnership 1"
+              onerror="this.onerror=null;this.src='https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/362b8584cd9016d7d3b6046bd66938f8.jpg';"
+              class="w-full h-full object-cover"
+            />
+          </div>
+
+          <!-- Slot 2 (Borderless, Wider & Longer) -->
+          <div
+            data-affiliate-slot="1"
+            class="affiliate-chat-card w-full self-center overflow-hidden h-[32%]"
+          >
+            <img
+              id="affiliate-img-1"
+              src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/file_00000000ec9c91f498a56d3d7cd636f9.png"
+              alt="Growthmax Affiliate Partnership 2"
+              onerror="this.onerror=null;this.src='https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/766b7a0abda3f4098d0793e4f7cdb83a.jpg';"
+              class="w-full h-full object-cover"
+            />
+          </div>
+
+          <!-- Slot 3 (Borderless, Wider & Longer) -->
+          <div
+            data-affiliate-slot="2"
+            class="affiliate-chat-card w-[97%] self-end overflow-hidden h-[32%]"
+          >
+            <img
+              id="affiliate-img-2"
+              src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/file_0000000095b891f493860ceed02fd043.png"
+              alt="Growthmax Affiliate Partnership 3"
+              onerror="this.onerror=null;this.src='https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/904ad87202c99cb06af489d0382460bc.jpg';"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 reveal-on-scroll">
+      <div class="glass-card-3d p-8 md:p-12 rounded-3xl border border-red-500/20 space-y-8">
+        <div class="border-b border-white/10 pb-6">
+          <span class="text-xs font-bold text-red-400 uppercase tracking-widest">Financial Asset Management</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">About GROWTHMAX Corporate Group</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 leading-relaxed text-sm text-gray-300">
+          <div class="space-y-4">
+            <h3 class="text-lg font-bold text-white">Our Vision & Financial Architecture</h3>
+            <p>
+              Founded in 2021, GROWTHMAX operates as a leading multi-asset investment entity combining quantitative cryptocurrency trading strategies with tokenized prime real estate assets. Our algorithmic protocols analyze liquidity pools across global crypto exchanges to execute zero-latency arbitrage, earning stable yields across volatile market cycles.
+            </p>
+            <p>
+              By bridging Cryptocurrency capital markets with decentralized digital assets, GROWTHMAX allows individual investors to gain exposure to real-world commercial properties, high-yielding liquidity pools, and instant liquidity tools without managing multi-platform complexity.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <h3 class="text-lg font-bold text-white">Security, Asset Backing & Operations</h3>
+            <p>
+              Every dollar deployed within our Yield Packages and Real Estate Hub is backed by insured cold-storage custody, physical commercial property equity, or over-collateralized lending vaults. We strictly maintain a 1:1 liquid reserve ratio to ensure seamless user withdrawals and instant gift card voucher issuances 24/7.
+            </p>
+            <p>
+              Our global team operates under stringent corporate governance standards to maintain structural transparency, providing investors with daily yield statements, real-time portfolio analytics, and dedicated support representatives.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Executive Leadership Section -->
+    <section id="executives" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-8 reveal-on-scroll">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-bold text-red-400 uppercase tracking-widest">Corporate Leadership</span>
+        <h2 class="text-3xl font-black text-white">Executive Management Board</h2>
+        <p class="text-xs text-gray-300">Meet the strategic leaders driving GROWTHMAX platform expansion</p>
+      </div>
+
+      <div class="space-y-6">
+        <div class="glass-card-3d p-6 md:p-8 rounded-2xl border border-red-500/20 flex flex-col md:flex-row items-center gap-6">
+          <img src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/64fb2a476b60c9d5d4aff5b6a4423350.jpg" alt="Marcus B. Arnold - Chief Executive Officer" class="w-32 h-32 md:w-40 md:h-40 rounded-2xl object-cover border-2 border-red-500 shrink-0 shadow-xl">
+          <div class="space-y-2 text-center md:text-left">
+            <span class="text-xs font-bold text-red-400 uppercase tracking-wider">Chief Executive Officer</span>
+            <h3 class="text-2xl font-black text-white">Marcus B. Arnold</h3>
+            <p class="text-xs text-gray-300 leading-relaxed">
+              Marcus B. Arnold brings over 18 years of quantitative hedge fund management and capital market expertise. Having managed over $400M in institutional portfolios prior to founding GROWTHMAX, Marcus oversees company expansion, asset allocation, and algorithmic yield operations.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card-3d p-6 md:p-8 rounded-2xl border border-red-500/20 flex flex-col md:flex-row items-center gap-6">
+          <img src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/46ee493650ac19f06c3600f22e2ef3a5.jpg" alt="Patrick Dave - Executive Board Chairman" class="w-32 h-32 md:w-40 md:h-40 rounded-2xl object-cover border-2 border-white/60 shrink-0 shadow-xl">
+          <div class="space-y-2 text-center md:text-left">
+            <span class="text-xs font-bold text-red-300 uppercase tracking-wider">Executive Board Chairman</span>
+            <h3 class="text-2xl font-black text-white">Patrick Dave</h3>
+            <p class="text-xs text-gray-300 leading-relaxed">
+              Patrick Dave leads the GROWTHMAX Executive Board, specializing in cross-border financial compliance and real estate asset acquisition. With a strong track record in commercial property developments, Patrick oversees platform security and institutional partnerships.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card-3d p-6 md:p-8 rounded-2xl border border-red-500/20 flex flex-col md:flex-row items-center gap-6">
+          <img src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/61aa0e9c73eeb86b4751bae70d4b220f.jpg" alt="Jenette Smith - Chief Customer Support Representative" class="w-32 h-32 md:w-40 md:h-40 rounded-2xl object-cover border-2 border-red-400 shrink-0 shadow-xl">
+          <div class="space-y-2 text-center md:text-left">
+            <span class="text-xs font-bold text-red-400 uppercase tracking-wider">Head Customer Service Representative</span>
+            <h3 class="text-2xl font-black text-white">Jenette Smith</h3>
+            <p class="text-xs text-gray-300 leading-relaxed">
+              Jenette Smith directs the 24/7 global customer support team. Ensuring instant inquiry resolution, withdrawal verification assistance, and live chat coordination through our Smartsupp support hub.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crypto Investment Packages Section -->
+    <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-8 reveal-on-scroll">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-3xl font-black text-white">Crypto Yield Packages</h2>
+        <p class="text-xs text-gray-300">Algorithmic returns credited directly into your investor dashboard balance</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-card-3d yield-bg-gradient p-6 rounded-2xl hover-zoom-3d flex flex-col justify-between space-y-4 border border-white/10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-400">Beginners</span>
+            <div class="text-3xl font-black mt-2 text-white">10% <span class="text-xs text-gray-400 font-normal">ROI</span></div>
+            <p class="text-xs text-gray-300 mt-2">Duration: 24H / 14 Days</p>
+            <p class="text-xs text-red-300 font-semibold mt-1">Min: $50 | Max: $499</p>
+          </div>
+          <button onclick="openDepositModalWithPlan('Beginners', 50, 499, '10%', '24H / 14 Days')" class="w-full py-2.5 bg-black/60 hover:bg-red-600 hover:text-white font-bold text-xs rounded-xl transition border border-white/10">Select Package</button>
+        </div>
+
+        <div class="glass-card-3d yield-bg-gradient p-6 rounded-2xl hover-zoom-3d flex flex-col justify-between space-y-4 border border-white/10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-300">Advanced</span>
+            <div class="text-3xl font-black mt-2 text-white">25% <span class="text-xs text-gray-400 font-normal">ROI</span></div>
+            <p class="text-xs text-gray-300 mt-2">Duration: 48H / 21 Days</p>
+            <p class="text-xs text-red-300 font-semibold mt-1">Min: $500 | Max: $1,999</p>
+          </div>
+          <button onclick="openDepositModalWithPlan('Advanced', 500, 1999, '25%', '48H / 21 Days')" class="w-full py-2.5 bg-black/60 hover:bg-red-600 hover:text-white font-bold text-xs rounded-xl transition border border-white/10">Select Package</button>
+        </div>
+
+        <!-- 3rd Plan: Pro / Expert Integrated with Apple iPhone 18 Pro Max Benefit -->
+        <div class="glass-card-3d yield-bg-gradient p-6 rounded-2xl border-2 border-red-500 hover-zoom-3d flex flex-col justify-between space-y-4 relative animate-glow-red">
+          <span class="absolute -top-3 right-5 btn-3d-red text-white font-black text-[10px] uppercase px-3 py-1 rounded-full shadow-lg">
+            POPULAR • iPhone 18 Pro Max
+          </span>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-400">Pro / Expert</span>
+            <div class="text-3xl font-black mt-2 text-white">35% <span class="text-xs text-gray-400 font-normal">ROI</span></div>
+            <p class="text-xs text-gray-300 mt-2">Duration: 72H / 30 Days</p>
+            <p class="text-xs text-red-300 font-semibold mt-1">Min: $2,000 | Max: $4,999</p>
+            <p class="text-[11px] text-emerald-200 mt-2 bg-black/55 border border-emerald-500/30 rounded-lg px-2.5 py-1.5">
+              3rd Plan Reward: Get an Apple iPhone 18 Pro Max FREE by depositing this plan
+            </p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <button onclick="openIPhone18Hub('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days')" class="w-full py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs rounded-xl transition">
+              View iPhone 18 Pro Max Reward
+            </button>
+            <button onclick="openDepositModalWithPlan('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days')" class="w-full py-2.5 btn-3d-red text-white font-bold text-xs rounded-xl transition">
+              Select Package
+            </button>
+          </div>
+        </div>
+
+        <!-- 4th Plan: Top Investor with Tesla Model 3 Benefit Hub -->
+        <div class="glass-card-3d yield-bg-gradient p-6 rounded-2xl hover-zoom-3d flex flex-col justify-between space-y-4 border border-red-500/40 relative">
+          <span class="absolute -top-3 right-5 bg-red-600 text-white font-black text-[10px] uppercase px-3 py-1 rounded-full shadow-lg">
+            Tesla Model 3 Benefit
+          </span>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-400">Top Investor</span>
+            <div class="text-3xl font-black mt-2 text-white">42% <span class="text-xs text-gray-400 font-normal">ROI</span></div>
+            <p class="text-xs text-gray-300 mt-2">Duration: 98H / 62 Days</p>
+            <p class="text-xs text-red-300 font-semibold mt-1">Min: $5,000 | Max: Unlimited</p>
+            <p class="text-[11px] text-white/90 mt-2 bg-black/50 border border-red-500/30 rounded-lg px-2.5 py-1.5">
+              First-Time Benefit: Tesla Model 3 showcase &amp; allocation
+            </p>
+          </div>
+          <button onclick="openTopInvestorHub('Top Investor', 5000, 1000000, '42%', '98H / 62 Days')" class="w-full py-2.5 btn-3d-red text-white font-bold text-xs rounded-xl transition">
+            View Tesla Hub &amp; Select
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED WIDE/LONG APPLE iPHONE 18 PRO MAX SHOWCASE SPACE -->
+    <section id="iphone18-showcase" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 reveal-on-scroll">
+      <div class="glass-card-3d rounded-3xl border-2 border-emerald-500/35 p-6 sm:p-10 shadow-2xl space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/10 pb-6">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-emerald-400">3rd Plan Exclusive Hardware Stage</span>
+            <h2 class="text-3xl sm:text-5xl font-black text-white mt-1">Apple iPhone 18 Pro Max</h2>
+            <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-3xl">
+              Floating, bouncing, and slow-spinning 3D device stage. Click the iPhone 18 Pro Max video directly to toggle its reward &amp; pricing view—showing the current USD price and how to claim it FREE by depositing the 3rd plan (Pro / Expert).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-black">
+              FREE on 3rd Plan
+            </span>
+            <button onclick="openDepositModalWithPlan('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days')" class="px-4 py-2 rounded-xl btn-3d-red text-white text-xs font-black">
+              Deposit 3rd Plan ($2,000+)
+            </button>
+          </div>
+        </div>
+
+        <!-- Wide Long Stage -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 iphone-stage relative rounded-3xl bg-gradient-to-br from-black via-[#12071d] to-[#081c17] border border-emerald-500/30 p-6 sm:p-10 min-h-[380px] sm:min-h-[460px] flex flex-col items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.20),transparent_65%)]"></div>
+
+            <button
+              type="button"
+              onclick="toggleIPhone18Feature()"
+              aria-label="Click iPhone 18 Pro Max to toggle USD price and 3rd plan free reward"
+              class="relative z-10 group focus:outline-none cursor-pointer"
+            >
+              <div class="iphone-float-spin w-56 sm:w-72 md:w-80 h-72 sm:h-96 md:h-[430px] rounded-[2.75rem] border-2 border-white/25 bg-black/80 shadow-[0_25px_70px_rgba(16,185,129,0.35)] overflow-hidden flex items-center justify-center">
+                <video
+                  id="iphone18-hero-video"
+                  src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/d8efea4e-3ae2-41f3-87b3-5d0f1e84404e.mp4"
+                  poster="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/iphone-18-pro-max.png"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  onerror="this.outerHTML='<img src=\\'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/904ad87202c99cb06af489d0382460bc.jpg\\' alt=\\'Apple iPhone 18 Pro Max\\' class=\\'w-full h-full object-cover\\'>';"
+                  class="w-full h-full object-cover"
+                ></video>
+              </div>
+            </button>
+
+            <div class="relative z-10 mt-6 flex items-center gap-3 text-xs">
+              <button onclick="toggleIPhone18Feature()" class="px-4 py-2 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-bold transition">
+                Click Phone / Toggle Reward Info
+              </button>
+              <span class="text-[11px] text-gray-400">Hover pauses spin</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <div id="iphone18-feature-card" class="rounded-2xl p-6 bg-black/70 border border-emerald-500/40 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span id="iphone18-feature-badge" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-black uppercase tracking-wider">
+                  3rd Plan Exclusive • Click Phone
+                </span>
+                <span id="iphone18-feature-state" class="text-[11px] font-mono text-gray-400">Feature 1 / 2</span>
+              </div>
+
+              <h3 id="iphone18-feature-title" class="text-2xl font-black text-white">
+                Current USD Price: $1,199 USD
+              </h3>
+
+              <p id="iphone18-feature-desc" class="text-sm text-gray-200 leading-relaxed">
+                Users can get the <strong class="text-emerald-300">Apple iPhone 18 Pro Max FREE</strong> by depositing into the <strong class="text-white">3rd Plan (Pro / Expert: 35% ROI • $2,000 – $4,999)</strong>. Click the spinning iPhone video to inspect allocation &amp; fulfillment details.
+              </p>
+
+              <div class="grid grid-cols-2 gap-3 text-xs pt-1">
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                  <span class="text-[10px] uppercase text-gray-400 block">Retail Benchmark</span>
+                  <span class="text-base font-black text-white">$1,199 USD</span>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30">
+                  <span class="text-[10px] uppercase text-emerald-300 block">Your Cost (3rd Plan)</span>
+                  <span class="text-base font-black text-emerald-300">$0 (FREE)</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button onclick="openIPhone18Hub('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days')" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black transition">
+                  Open iPhone 18 Hub
+                </button>
+                <button onclick="openDepositModalWithPlan('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days')" class="flex-1 py-3 rounded-xl btn-3d-red text-white text-xs font-black transition">
+                  Deposit 3rd Plan
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEPARATE PARTNERSHIPS & SPONSORS HUB -->
+    <section id="partnerships" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-8 reveal-on-scroll">
+      <div class="glass-card-3d p-6 sm:p-10 rounded-3xl border border-amber-500/30 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+          <div>
+            <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Strategic Alliances &amp; Sponsors Hub</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Official Partners &amp; Sponsors</h2>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-2xl">
+              Explore dedicated partnership terms, benefits, 3-slide visual hubs, and verified investor testimonials across Binance, Bybit, Trust Wallet, Elon Musk, and Amazon.
+            </p>
+          </div>
+          <span class="text-[11px] font-mono px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 shrink-0">
+            5 Dedicated Partner Hubs
+          </span>
+        </div>
+
+        <div id="sponsors-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Real Estate Investment Hub -->
+    <section id="realestate" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-8 reveal-on-scroll">
+      <div class="glass-card-3d realestate-bg-gradient p-8 rounded-3xl border border-red-500/20 space-y-6">
+        <div>
+          <span class="text-xs font-bold text-red-400 uppercase tracking-widest">Institutional Asset Hub</span>
+          <h2 class="text-3xl font-black text-white mt-1">Real Estate Investment Hub</h2>
+          <p class="text-xs text-gray-300 max-w-xl mt-1">Fractional commercial real estate investments with guaranteed quarterly rental yields and capital growth.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card-3d rounded-2xl overflow-hidden hover-zoom-3d flex flex-col justify-between p-5 space-y-4 border border-white/10">
+            <div class="h-44 rounded-xl overflow-hidden relative border border-white/10">
+              <img src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/SEI_238141943-ee12-e1738418678898.jpg" alt="Metropolitan Commercial Tower" class="w-full h-full object-cover">
+              <span class="absolute top-2 right-2 bg-black/80 text-red-400 font-bold text-xs px-3 py-1 rounded-full border border-red-500/40">12.8% APY</span>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-bold text-base text-white">Metropolitan Commercial Tower</h3>
+              <p class="text-xs text-red-300 font-medium">London, UK • Office & Retail Hub</p>
+              <p class="text-[11px] text-gray-400 pt-1">Prime London office asset yielding steady rental income backed by corporate leases.</p>
+            </div>
+            <button onclick="investRealEstate('Metropolitan Commercial Tower', 1000)" class="w-full py-2.5 btn-3d-red text-white font-bold text-xs rounded-xl">Invest ($1,000 Min)</button>
+          </div>
+
+          <div class="glass-card-3d rounded-2xl overflow-hidden hover-zoom-3d flex flex-col justify-between p-5 space-y-4 border border-white/10">
+            <div class="h-44 rounded-xl overflow-hidden relative border border-white/10">
+              <img src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/687166433.jpg" alt="Aura Luxury Bay Resort" class="w-full h-full object-cover">
+              <span class="absolute top-2 right-2 bg-black/80 text-white font-bold text-xs px-3 py-1 rounded-full border border-white/40">14.5% APY</span>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-bold text-base text-white">Aura Luxury Bay Resort</h3>
+              <p class="text-xs text-gray-300 font-medium">Dubai, UAE • Hospitality Complex</p>
+              <p class="text-[11px] text-gray-400 pt-1">High-yield luxury waterfront hospitality portfolio in prime Dubai district.</p>
+            </div>
+            <button onclick="investRealEstate('Aura Luxury Bay Resort', 2500)" class="w-full py-2.5 btn-3d-blackberry text-white font-bold text-xs rounded-xl">Invest ($2,500 Min)</button>
+          </div>
+
+          <div class="glass-card-3d rounded-2xl overflow-hidden hover-zoom-3d flex flex-col justify-between p-5 space-y-4 border border-white/10">
+            <div class="h-44 rounded-xl overflow-hidden relative border border-white/10">
+              <img src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/a82c0799-c3d9-4580-94a0-34c875a0d4fa.png" alt="Apex Prime Logistics Center" class="w-full h-full object-cover">
+              <span class="absolute top-2 right-2 bg-black/80 text-red-400 font-bold text-xs px-3 py-1 rounded-full border border-red-500/40">11.2% APY</span>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-bold text-base text-white">Apex Prime Logistics Center</h3>
+              <p class="text-xs text-red-300 font-medium">Frankfurt, Germany • Logistics Park</p>
+              <p class="text-[11px] text-gray-400 pt-1">Fully automated industrial distribution complex leased to European e-commerce giants.</p>
+            </div>
+            <button onclick="investRealEstate('Apex Prime Logistics Center', 500)" class="w-full py-2.5 btn-3d-red text-white font-bold text-xs rounded-xl">Invest ($500 Min)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gift Card Buying Section -->
+    <section id="giftcards" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-8 reveal-on-scroll">
+      <div class="glass-card-3d giftcard-bg-gradient p-8 rounded-3xl border border-red-500/20 space-y-6">
+        <div class="text-center max-w-2xl mx-auto space-y-1">
+          <span class="text-xs font-bold text-red-400 uppercase tracking-widest">Instant Liquidity Hub</span>
+          <h2 class="text-3xl font-black text-white">Gift Card Purchasing Section</h2>
+          <p class="text-xs text-gray-300">Buy international gift card codes directly using your available investment balance</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+          <div onclick="openGiftCardCheckout('Amazon Gift Card')" class="glass-card-3d p-4 rounded-2xl hover-zoom-3d text-center cursor-pointer border border-white/10 flex flex-col items-center justify-between space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-xl">📦</div>
+            <div><h4 class="font-bold text-xs text-white">Amazon</h4><p class="text-[10px] text-gray-400">$25 - $500</p></div>
+            <span class="text-[10px] bg-red-600/30 text-white px-2 py-0.5 rounded font-bold border border-red-500/30">Buy Now</span>
+          </div>
+          <div onclick="openGiftCardCheckout('Apple iTunes Card')" class="glass-card-3d p-4 rounded-2xl hover-zoom-3d text-center cursor-pointer border border-white/10 flex flex-col items-center justify-between space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-xl">🍏</div>
+            <div><h4 class="font-bold text-xs text-white">Apple Store</h4><p class="text-[10px] text-gray-400">$15 - $500</p></div>
+            <span class="text-[10px] bg-red-600/30 text-white px-2 py-0.5 rounded font-bold border border-red-500/30">Buy Now</span>
+          </div>
+          <div onclick="openGiftCardCheckout('Steam Wallet Card')" class="glass-card-3d p-4 rounded-2xl hover-zoom-3d text-center cursor-pointer border border-white/10 flex flex-col items-center justify-between space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-purple-900/30 border border-purple-500/30 flex items-center justify-center text-xl">🎮</div>
+            <div><h4 class="font-bold text-xs text-white">Steam Wallet</h4><p class="text-[10px] text-gray-400">$20 - $200</p></div>
+            <span class="text-[10px] bg-red-600/30 text-white px-2 py-0.5 rounded font-bold border border-red-500/30">Buy Now</span>
+          </div>
+          <div onclick="openGiftCardCheckout('Google Play Card')" class="glass-card-3d p-4 rounded-2xl hover-zoom-3d text-center cursor-pointer border border-white/10 flex flex-col items-center justify-between space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-red-950/40 border border-red-500/30 flex items-center justify-center text-xl">▶️</div>
+            <div><h4 class="font-bold text-xs text-white">Google Play</h4><p class="text-[10px] text-gray-400">$10 - $300</p></div>
+            <span class="text-[10px] bg-red-600/30 text-white px-2 py-0.5 rounded font-bold border border-red-500/30">Buy Now</span>
+          </div>
+          <div onclick="openGiftCardCheckout('Visa Virtual Card')" class="glass-card-3d p-4 rounded-2xl hover-zoom-3d text-center cursor-pointer border border-white/10 flex flex-col items-center justify-between space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-xl">💳</div>
+            <div><h4 class="font-bold text-xs text-white">Visa Prepaid</h4><p class="text-[10px] text-gray-400">$50 - $1,000</p></div>
+            <span class="text-[10px] bg-red-600/30 text-white px-2 py-0.5 rounded font-bold border border-red-500/30">Buy Now</span>
+          </div>
+          <div onclick="openGiftCardCheckout('PlayStation Network Card')" class="glass-card-3d p-4 rounded-2xl hover-zoom-3d text-center cursor-pointer border border-white/10 flex flex-col items-center justify-between space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-xl">👾</div>
+            <div><h4 class="font-bold text-xs text-white">PlayStation</h4><p class="text-[10px] text-gray-400">$25 - $250</p></div>
+            <span class="text-[10px] bg-red-600/30 text-white px-2 py-0.5 rounded font-bold border border-red-500/30">Buy Now</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pt-8 reveal-on-scroll">
+      <h2 class="text-3xl font-black text-white text-center">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="glass-card-3d p-5 rounded-xl border border-white/10 cursor-pointer">
+          <summary class="font-bold text-white text-sm">How do I purchase gift cards with my account balance?</summary>
+          <p class="text-xs text-gray-300 mt-2 leading-relaxed">Navigate to the Gift Card Buying Section, choose a card type, select your amount, and confirm the purchase. The voucher code will be issued instantly into your Gift Card History log.</p>
+        </details>
+        <details class="glass-card-3d p-5 rounded-xl border border-white/10 cursor-pointer">
+          <summary class="font-bold text-white text-sm">How often can I change my profile username?</summary>
+          <p class="text-xs text-gray-300 mt-2 leading-relaxed">To ensure administrative security and referral integrity, usernames can be updated once every 72 hours from your Profile Hub inside the dashboard.</p>
+        </details>
+        <details class="glass-card-3d p-5 rounded-xl border border-white/10 cursor-pointer">
+          <summary class="font-bold text-white text-sm">How does the 5% Referral Commission work?</summary>
+          <p class="text-xs text-gray-300 mt-2 leading-relaxed">Share your unique link from the Referral Hub. When your referred user registers and deposits, a 5% commission is credited instantly to your referral wallet, viewable in your Referral Hub list.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- DEDICATED LONDON HQ & HERITAGE SPACE (AFTER FAQ) -->
+    <section id="london-hq" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 reveal-on-scroll">
+      <div class="glass-card-3d rounded-3xl border border-red-500/35 p-8 sm:p-12 lg:p-14 shadow-2xl space-y-10">
+        <!-- Header & 5-Year Origin Badges -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/10 pb-8">
+          <div class="space-y-2 max-w-4xl">
+            <span class="text-xs font-black uppercase tracking-widest text-red-400">London Headquarters • 5-Year Heritage &amp; Origin</span>
+            <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+              Canary Wharf, London — HQ &amp; Origin of Growthmax Investment Company
+            </h2>
+            <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+              For <strong class="text-white">5 years (2021–2026)</strong>, <strong class="text-red-300">Growthmax Investment Company</strong> has been headquartered in <strong class="text-white">Canary Wharf, London, United Kingdom</strong>—the town-scale financial district where our corporate architecture, institutional partnerships, and multi-asset operations originated.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <span class="px-4 py-2 rounded-xl bg-red-600/20 border border-red-500/40 text-red-200 text-xs font-black uppercase tracking-wider">
+              Est. 2021 • 5 Years
+            </span>
+            <span class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-black uppercase tracking-wider">
+              London, UK
+            </span>
+          </div>
+        </div>
+
+        <!-- Wide & Long Media Spaces (Image + Video) -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+          <figure class="space-y-3">
+            <div class="london-hq-media-box relative">
+              <img
+                src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/1feffb7650de15d22c6a08905fc4ab6b.jpg"
+                alt="Canary Wharf, London — Growthmax Investment Company Headquarters"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-5 flex items-end justify-between gap-4">
+                <div>
+                  <span class="text-[10px] font-black uppercase tracking-widest text-red-400">Town Architecture</span>
+                  <figcaption class="text-sm sm:text-base font-bold text-white">Canary Wharf District, London E14</figcaption>
+                </div>
+                <span class="text-[11px] font-mono text-gray-300 shrink-0">HQ Origin</span>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="space-y-3">
+            <div class="london-hq-media-box relative">
+              <video
+                src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/4b74acd3-27cc-448a-838b-957e34aaacd0.mp4"
+                poster="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/1feffb7650de15d22c6a08905fc4ab6b.jpg"
+                autoplay
+                loop
+                muted
+                playsinline
+                controls
+                preload="metadata"
+                class="w-full h-full object-cover"
+              ></video>
+              <div class="absolute inset-x-0 top-0 pointer-events-none bg-gradient-to-b from-black/75 to-transparent p-4 flex items-center justify-between">
+                <span class="text-[10px] font-black uppercase tracking-widest text-red-300">London HQ Motion Reel</span>
+                <span class="text-[10px] font-mono text-gray-200 bg-black/50 px-2.5 py-0.5 rounded-full">5 Years in London</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <!-- Heritage & 5-Year Origin Narrative -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
+          <div class="lg:col-span-8 space-y-5 text-sm text-gray-300 leading-relaxed">
+            <h3 class="text-2xl font-black text-white">Heritage of Canary Wharf, London &amp; Our 5-Year Foundation</h3>
+            <p>
+              Set along the River Thames in East London's Isle of Dogs, <strong class="text-white">Canary Wharf</strong> carries a distinctive maritime and commercial heritage. Originally shaped by the West India Docks—built at the turn of the 19th century to handle global trade, sugar, timber, and commodity flows entering Britain—the district evolved over the late 20th and early 21st centuries into one of <strong class="text-red-300">London's</strong> premier financial and corporate towns.
+            </p>
+            <p>
+              That legacy of cross-border settlement, glass-and-steel towers, and high-density connectivity is the exact environment where <strong class="text-white">Growthmax Investment Company</strong> was established <strong class="text-white">5 years ago</strong>. Operating from this <strong class="text-red-300">London headquarters</strong> anchored our early quantitative yield research, institutional compliance standards, and commercial real estate acquisition desk before expanding our digital investor portal globally.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 rounded-2xl bg-black/65 border border-white/10 p-6 space-y-4 text-xs">
+            <h4 class="text-sm font-black uppercase tracking-wider text-red-400">Corporate Record</h4>
+            <div class="space-y-3 divide-y divide-white/10">
+              <div class="pt-2 first:pt-0 flex justify-between gap-3">
+                <span class="text-gray-400">Entity</span>
+                <span class="text-white font-bold text-right">Growthmax Investment Company</span>
+              </div>
+              <div class="pt-3 flex justify-between gap-3">
+                <span class="text-gray-400">Town &amp; City</span>
+                <span class="text-white font-bold text-right">Canary Wharf, London</span>
+              </div>
+              <div class="pt-3 flex justify-between gap-3">
+                <span class="text-gray-400">Tenure</span>
+                <span class="text-red-300 font-bold text-right">5 Years (2021–2026)</span>
+              </div>
+              <div class="pt-3 flex justify-between gap-3">
+                <span class="text-gray-400">Role</span>
+                <span class="text-white font-bold text-right">Global HQ &amp; Origin</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Policy Section -->
+    <section id="privacy" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pt-8 reveal-on-scroll">
+      <div class="glass-card-3d p-8 rounded-2xl border border-white/10 space-y-4 text-xs text-gray-300 leading-relaxed">
+        <h2 class="text-2xl font-black text-white">GROWTHMAX Privacy Policy & Data Protection</h2>
+        <p><strong>Effective Date:</strong> October 2026</p>
+        <p>At GROWTHMAX, safeguarding your personal information and financial privacy is our highest priority. This Privacy Policy details how we collect, store, and shield your data across our digital investment services, real estate fractional portals, and gift card issuance APIs.</p>
+        <h4 class="font-bold text-white text-sm">1. Data Collection & Cryptographic Security</h4>
+        <p>We collect essential account details (email address, encrypted wallet hashes, and transaction logs) solely to provide platform services. Sensitive credential data is protected via AES-256 end-to-end encryption and SSL transport security.</p>
+        <h4 class="font-bold text-white text-sm">2. Data Usage & Non-Disclosure Guarantee</h4>
+        <p>GROWTHMAX does not sell, rent, or lease investor databases to third parties. Information is processed strictly for account authentication, deposit verification, withdrawal dispatching, and regulatory compliance.</p>
       </div>
     </section>
   </main>
 
-  <!-- Growthmax Preloader Controller -->
+  <!-- DASHBOARD SECTION -->
+  <section id="dashboard-section" class="hidden relative z-10 max-w-6xl mx-auto px-4 mt-6 space-y-6 pb-20 w-full">
+    <div class="glass-card-3d p-6 rounded-2xl border border-red-500/30 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-12 h-12 rounded-2xl btn-3d-red flex items-center justify-center font-bold text-white text-xl">G</div>
+        <div>
+          <h2 class="text-xl font-bold text-white">Investor Dashboard</h2>
+          <p id="user-email-display" class="text-xs text-red-400 font-mono mt-0.5"></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button id="dash-btn-overview" onclick="switchDashTab('overview')" class="px-3 py-1.5 rounded-xl bg-red-600/30 text-white border border-red-500/40 font-bold">Overview</button>
+        <button id="dash-btn-profile" onclick="switchDashTab('profile')" class="px-3 py-1.5 rounded-xl bg-black/60 text-gray-300 hover:text-white font-bold border border-white/10">Profile Hub</button>
+        <button id="dash-btn-referral" onclick="switchDashTab('referral')" class="px-3 py-1.5 rounded-xl bg-purple-950/60 text-purple-200 border border-purple-500/40 font-bold">Referral Hub</button>
+        <button onclick="signOutUser()" class="px-3 py-1.5 bg-red-950/80 border border-red-500/40 text-red-300 rounded-xl font-bold hover:bg-red-600 hover:text-white transition">Log Out</button>
+      </div>
+    </div>
+
+    <div id="dash-tab-overview" class="space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass-card-3d p-6 rounded-2xl border-l-4 border-l-red-500 flex justify-between items-center animate-glow-red">
+          <div>
+            <span class="text-xs font-semibold uppercase text-red-200 tracking-wider">Total Portfolio Balance</span>
+            <h2 id="user-balance" class="text-4xl font-black text-red-400 mt-1">$0.00</h2>
+          </div>
+          <button onclick="openDepositModal()" class="btn-3d-red text-white font-bold px-4 py-2.5 rounded-xl text-xs">+ Deposit Funds</button>
+        </div>
+
+        <div class="glass-card-3d p-6 rounded-2xl border-l-4 border-l-purple-500 flex justify-between items-center">
+          <div>
+            <span class="text-xs font-semibold uppercase text-purple-200 tracking-wider">Referral Earnings (5%)</span>
+            <h2 id="user-ref-balance" class="text-4xl font-black text-purple-300 mt-1">$0.00</h2>
+          </div>
+          <button onclick="switchDashTab('referral')" class="bg-black/60 hover:bg-black/80 border border-white/20 text-gray-200 font-bold px-4 py-2.5 rounded-xl text-xs">View Referral Hub</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-card-3d p-6 rounded-2xl space-y-4 border border-white/10">
+          <h3 class="text-base font-bold text-white">Withdrawal Module</h3>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="block text-gray-400 mb-1">Amount ($)</label>
+              <input type="number" id="withdraw-amount" placeholder="Min $10" class="w-full bg-black/60 border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-red-500">
+            </div>
+            <div>
+              <label class="block text-gray-400 mb-1">Wallet Address</label>
+              <input type="text" id="withdraw-address" placeholder="Destination Address" class="w-full bg-black/60 border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-red-500">
+            </div>
+            <div id="withdraw-msg" class="min-h-[16px] text-xs"></div>
+            <button onclick="submitWithdrawal()" class="w-full btn-3d-red text-white font-bold py-2.5 rounded-xl">Request Withdrawal</button>
+          </div>
+        </div>
+
+        <div class="glass-card-3d p-6 rounded-2xl space-y-4 border border-white/10">
+          <h3 class="text-base font-bold text-white">Recent Deposits</h3>
+          <div id="deposit-history" class="space-y-2 text-xs">
+            <p class="text-gray-400">No deposits recorded yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card-3d p-6 rounded-2xl space-y-4 border border-white/10">
+        <h3 class="text-base font-bold text-white">Gift Card Purchase History & Codes</h3>
+        <div id="giftcard-history" class="space-y-2 text-xs">
+          <p class="text-gray-400">No gift card orders logged yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="dash-tab-profile" class="hidden glass-card-3d p-6 rounded-2xl border border-white/10 space-y-6">
+      <div class="border-b border-white/10 pb-4">
+        <h3 class="text-lg font-bold text-white">User Profile Hub</h3>
+        <p class="text-xs text-gray-300">Manage your profile credentials and security preferences</p>
+      </div>
+      <div class="space-y-4 text-xs max-w-xl">
+        <div>
+          <label class="block text-gray-400 mb-1 font-semibold">Account Email</label>
+          <input type="text" id="profile-email" readonly class="w-full bg-black/80 border border-white/10 rounded-xl p-3 text-gray-400 font-mono focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-gray-300 mb-1 font-semibold">Username (Can be updated once every 72 hours)</label>
+          <input type="text" id="profile-username" placeholder="Enter custom username" class="w-full bg-black/60 border border-white/15 rounded-xl p-3 text-white focus:outline-none focus:border-red-500">
+        </div>
+        <div id="username-status" class="min-h-[16px]"></div>
+        <button onclick="updateProfileUsername()" class="btn-3d-red text-white font-bold px-6 py-3 rounded-xl text-xs">Update Username</button>
+      </div>
+    </div>
+
+    <div id="dash-tab-referral" class="hidden glass-card-3d p-6 rounded-2xl border border-white/10 space-y-6">
+      <div class="border-b border-white/10 pb-4">
+        <h3 class="text-lg font-bold text-red-300">Investor Referral Hub</h3>
+        <p class="text-xs text-gray-300">Earn 5% automatic yield commissions on all deposits made by users you refer</p>
+      </div>
+      <div class="space-y-3 text-xs">
+        <label class="block text-gray-300 font-semibold">Your Referral Link</label>
+        <div class="flex gap-2">
+          <input type="text" id="ref-link-input" readonly class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-red-300 font-mono focus:outline-none">
+          <button onclick="copyRefLink()" class="btn-3d-red text-white font-bold px-5 py-2 rounded-xl shrink-0">Copy</button>
+        </div>
+        <span id="copy-msg" class="text-[10px] text-red-400 block h-3"></span>
+      </div>
+      <div class="space-y-4">
+        <h4 class="text-sm font-bold text-white">Referred Users List</h4>
+        <div id="referrals-list" class="space-y-2 text-xs">
+          <p class="text-gray-400">No referred users registered under your link yet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE POPUP NOTIFICATION -->
+  <div id="live-popup-notification" class="fixed bottom-5 left-5 z-50 glass-card-3d border border-red-500/40 rounded-2xl p-4 shadow-2xl transition-all duration-500 transform translate-y-32 opacity-0 max-w-xs flex items-center space-x-3 pointer-events-auto">
+    <div class="w-10 h-10 rounded-xl bg-red-600/30 border border-red-500/50 flex items-center justify-center shrink-0">
+      <i data-lucide="trending-up" class="w-5 h-5 text-red-400"></i>
+    </div>
+    <div class="text-xs space-y-0.5">
+      <p id="popup-user" class="font-bold text-white">Investor from UK</p>
+      <p id="popup-details" class="text-red-300 font-semibold">Just deposited $1,500 in Pro Yield</p>
+      <span class="text-[9px] text-gray-400">Just now • Verified</span>
+    </div>
+    <button onclick="closeLivePopup()" class="text-gray-400 hover:text-white text-xs font-bold pl-2">&times;</button>
+  </div>
+
+  <!-- APPLE iPHONE 18 PRO MAX HUB MODAL -->
+  <div id="iphone18-hub-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-card-3d border border-emerald-500/40 rounded-3xl p-6 max-w-2xl w-full shadow-2xl space-y-5 relative max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-start border-b border-white/10 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">3rd Plan • Pro / Expert Hardware Benefit</span>
+          <h3 class="text-xl font-black text-white">Apple iPhone 18 Pro Max Reward Hub</h3>
+        </div>
+        <button onclick="closeIPhone18HubModal()" class="text-gray-400 hover:text-white text-2xl leading-none font-bold">&times;</button>
+      </div>
+
+      <div class="iphone-stage relative rounded-2xl overflow-hidden border border-white/15 bg-black py-8 px-4 flex flex-col items-center justify-center">
+        <button type="button" onclick="toggleIPhone18Feature()" class="cursor-pointer focus:outline-none">
+          <div class="iphone-float-spin w-48 sm:w-56 h-72 sm:h-80 rounded-[2.25rem] border border-white/25 overflow-hidden shadow-2xl">
+            <video
+              id="iphone18-modal-video"
+              src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/d8efea4e-3ae2-41f3-87b3-5d0f1e84404e.mp4"
+              poster="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/iphone-18-pro-max.png"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+              onerror="this.outerHTML='<img src=\\'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/904ad87202c99cb06af489d0382460bc.jpg\\' alt=\\'Apple iPhone 18 Pro Max\\' class=\\'w-full h-full object-cover\\'>';"
+              class="w-full h-full object-cover"
+            ></video>
+          </div>
+        </button>
+        <p class="text-xs text-emerald-300 font-semibold mt-4">Click the spinning phone to switch reward features</p>
+      </div>
+
+      <div class="rounded-2xl p-4 bg-black/60 border border-emerald-500/30 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-black text-white uppercase tracking-wider">Current USD Price</span>
+          <span class="text-emerald-300 font-black text-sm">$1,199 USD</span>
+        </div>
+        <p class="text-gray-200 leading-relaxed">
+          Deposit into the <strong>3rd Plan (Pro / Expert: 35% ROI • $2,000 – $4,999 • 72H / 30 Days)</strong> to qualify for a <strong>FREE Apple iPhone 18 Pro Max</strong> allocation alongside your yield.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 pt-1">
+        <button onclick="closeIPhone18HubModal()" class="sm:w-1/3 py-3 rounded-xl border border-white/15 text-gray-300 hover:text-white text-xs font-bold">
+          Close
+        </button>
+        <button onclick="proceedFromIPhone18HubToDeposit()" class="sm:w-2/3 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black">
+          Continue to 3rd Plan Deposit ($2,000 Min)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPONSOR DETAIL HUB MODAL -->
+  <div id="sponsor-hub-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div id="sponsor-modal-card" class="rounded-3xl border p-6 max-w-3xl w-full shadow-2xl space-y-5 relative max-h-[92vh] overflow-y-auto bg-gray-950 border-amber-500/40">
+      <div class="flex justify-between items-start border-b border-white/15 pb-3 gap-4">
+        <div>
+          <span id="sponsor-modal-badge" class="text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300"></span>
+          <h3 id="sponsor-modal-title" class="text-2xl font-black text-white mt-1.5"></h3>
+          <p id="sponsor-modal-subtitle" class="text-xs text-gray-300"></p>
+        </div>
+        <button onclick="closeSponsorHubModal()" class="text-gray-400 hover:text-white text-2xl leading-none font-bold">&times;</button>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black">
+        <div class="relative h-56 sm:h-72 w-full">
+          <img id="sponsor-slide-img" src="" alt="Sponsor Slide" class="w-full h-full object-cover transition-all duration-300">
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent p-4 flex flex-col justify-end">
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                <span id="sponsor-slide-tag" class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-white/15 text-white"></span>
+                <h4 id="sponsor-slide-caption" class="text-lg sm:text-xl font-black text-white mt-1"></h4>
+                <p id="sponsor-slide-desc" class="text-xs text-gray-200 mt-0.5"></p>
+              </div>
+              <span id="sponsor-slide-counter" class="text-xs font-mono bg-black/80 border border-white/20 px-2.5 py-1 rounded-lg text-amber-300 shrink-0">1 / 3</span>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="prevSponsorSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-black/70 border border-white/20 text-white rounded-full hover:bg-amber-500 hover:text-black transition">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button onclick="nextSponsorSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-black/70 border border-white/20 text-white rounded-full hover:bg-amber-500 hover:text-black transition">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 text-xs">
+        <button onclick="setSponsorSlide(0)" id="sponsor-tab-0" class="py-2 px-3 rounded-xl font-bold border transition truncate"></button>
+        <button onclick="setSponsorSlide(1)" id="sponsor-tab-1" class="py-2 px-3 rounded-xl font-bold border transition truncate"></button>
+        <button onclick="setSponsorSlide(2)" id="sponsor-tab-2" class="py-2 px-3 rounded-xl font-bold border transition truncate"></button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-2xl bg-black/55 border border-white/10 space-y-2">
+          <h4 class="font-black text-white uppercase tracking-wider text-[11px]">Partnership Overview</h4>
+          <p id="sponsor-modal-writeup" class="text-gray-300 leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-2xl bg-black/55 border border-white/10 space-y-2">
+          <h4 class="font-black text-white uppercase tracking-wider text-[11px]">Partnership Terms</h4>
+          <ul id="sponsor-modal-terms" class="space-y-1.5 text-gray-200 list-disc list-inside"></ul>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-2xl bg-black/55 border border-white/10 space-y-1.5">
+          <h4 class="font-black text-amber-300 uppercase tracking-wider text-[11px]">Benefits</h4>
+          <ul id="sponsor-modal-benefits" class="space-y-1 text-gray-200 list-disc list-inside"></ul>
+        </div>
+        <div class="p-4 rounded-2xl bg-black/55 border border-white/10 space-y-1.5">
+          <h4 class="font-black text-emerald-300 uppercase tracking-wider text-[11px]">Specs &amp; Features</h4>
+          <ul id="sponsor-modal-specs" class="space-y-1 text-gray-200 list-disc list-inside"></ul>
+        </div>
+        <div class="p-4 rounded-2xl bg-black/55 border border-white/10 space-y-1.5">
+          <h4 class="font-black text-sky-300 uppercase tracking-wider text-[11px]">Advantages</h4>
+          <ul id="sponsor-modal-advantages" class="space-y-1 text-gray-200 list-disc list-inside"></ul>
+        </div>
+        <div class="p-4 rounded-2xl bg-black/55 border border-white/10 space-y-1.5">
+          <h4 class="font-black text-rose-300 uppercase tracking-wider text-[11px]">Exclusive Bonuses</h4>
+          <ul id="sponsor-modal-bonuses" class="space-y-1 text-gray-200 list-disc list-inside"></ul>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-3">
+        <h4 class="font-black text-white uppercase tracking-wider text-[11px]">Investor Testimonials (3)</h4>
+        <div id="sponsor-modal-testimonials" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 pt-1">
+        <button onclick="closeSponsorHubModal()" class="sm:w-1/3 py-3 rounded-xl border border-white/15 text-gray-300 hover:text-white text-xs font-bold">
+          Close Hub
+        </button>
+        <button onclick="proceedFromSponsorHub()" id="sponsor-modal-cta" class="sm:w-2/3 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-black transition">
+          Activate Partner Plan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS MODAL -->
+  <div id="how-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-card-3d border border-red-500/30 rounded-3xl p-6 max-w-lg w-full shadow-2xl space-y-5 relative">
+      <div class="flex justify-between items-center border-b border-white/10 pb-3">
+        <h3 class="text-lg font-bold text-white">How GROWTHMAX Works</h3>
+        <button onclick="closeHowItWorksModal()" class="text-gray-400 hover:text-white text-lg font-bold">&times;</button>
+      </div>
+      <div class="space-y-4 text-xs text-gray-300 leading-relaxed">
+        <div class="flex gap-3">
+          <div class="w-7 h-7 rounded-full bg-red-600 text-white font-bold flex items-center justify-center shrink-0">1</div>
+          <div><h4 class="font-bold text-white">Create & Activate Account</h4><p>Register your investor profile in seconds. Secure your access credentials with two-factor capabilities.</p></div>
+        </div>
+        <div class="flex gap-3">
+          <div class="w-7 h-7 rounded-full bg-red-600 text-white font-bold flex items-center justify-center shrink-0">2</div>
+          <div><h4 class="font-bold text-white">Select Yield or Asset Plan</h4><p>Deposit crypto into automated yield algorithms or purchase equity stakes in fractional commercial real estate.</p></div>
+        </div>
+        <div class="flex gap-3">
+          <div class="w-7 h-7 rounded-full bg-red-600 text-white font-bold flex items-center justify-center shrink-0">3</div>
+          <div><h4 class="font-bold text-white">Earn Yields & Instant Gift Card Cashout</h4><p>Accrue compounding ROI daily. Withdraw directly to your external wallet or exchange yield for instant e-gift cards.</p></div>
+        </div>
+      </div>
+      <button onclick="closeHowItWorksModal()" class="w-full py-2.5 btn-3d-red text-white font-bold rounded-xl text-xs">Got It</button>
+    </div>
+  </div>
+
+  <!-- DEPOSIT MODAL -->
+  <div id="deposit-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-card-3d border border-red-500/30 rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-4 relative">
+      <div class="flex justify-between items-center border-b border-white/10 pb-3">
+        <h3 class="text-lg font-bold text-red-400">Choose Yield Package</h3>
+        <button onclick="closeDepositModal()" class="text-gray-400 hover:text-white text-lg font-bold">&times;</button>
+      </div>
+      <div id="deposit-step-1" class="space-y-3">
+        <div onclick="selectPlan('Beginners', 50, 499, '10%', '24H / 14 Days')" class="p-3 border border-white/10 bg-black/60 rounded-xl cursor-pointer hover:border-red-500 transition">
+          <div class="flex justify-between font-bold text-gray-200"><span>Beginners</span><span class="text-red-400">10% ROI</span></div>
+          <p class="text-xs text-gray-400 mt-1">$50 - $499</p>
+        </div>
+        <div onclick="selectPlan('Advanced', 500, 1999, '25%', '48H / 21 Days')" class="p-3 border border-white/10 bg-black/60 rounded-xl cursor-pointer hover:border-red-500 transition">
+          <div class="flex justify-between font-bold text-gray-200"><span>Advanced</span><span class="text-red-400">25% ROI</span></div>
+          <p class="text-xs text-gray-400 mt-1">$500 - $1,999</p>
+        </div>
+        <div onclick="selectPlan('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days')" class="p-3 border border-white/10 bg-black/60 rounded-xl cursor-pointer hover:border-red-500 transition">
+          <div class="flex justify-between font-bold text-gray-200"><span>Pro/Expert</span><span class="text-red-400">35% ROI</span></div>
+          <p class="text-xs text-gray-400 mt-1">$2,000 - $4,999 • Includes FREE Apple iPhone 18 Pro Max Reward</p>
+        </div>
+        <div onclick="selectPlan('Top Investor', 5000, 1000000, '42%', '98H / 62 Days')" class="p-3 border border-white/10 bg-black/60 rounded-xl cursor-pointer hover:border-red-500 transition">
+          <div class="flex justify-between font-bold text-gray-200"><span>Top Investor</span><span class="text-red-400">42% ROI</span></div>
+          <p class="text-xs text-gray-400 mt-1">$5,000 - Unlimited • Includes Tesla Model 3 Benefit</p>
+        </div>
+      </div>
+      <div id="deposit-step-2" class="hidden space-y-4 text-xs">
+        <p id="selected-plan-title" class="text-red-400 font-bold uppercase"></p>
+        <div>
+          <label class="block text-gray-300 mb-1">Enter Amount ($)</label>
+          <input type="number" id="deposit-amount" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-red-500">
+        </div>
+        <div>
+          <label class="block text-gray-300 mb-1">Payment Method</label>
+          <select id="payment-method" onchange="updateWalletDisplay()" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-red-500">
+            <option value="USDT TRC20">USDT (TRC20)</option>
+            <option value="Bitcoin">Bitcoin (BTC)</option>
+          </select>
+        </div>
+        <div class="p-3 bg-black border border-white/10 rounded-xl space-y-1">
+          <p class="text-gray-400">Send deposit to address:</p>
+          <p id="wallet-address-display" class="font-mono text-red-300 break-all select-all">TNKNFATEk2vMZA7FAFs5cHPim9ZQxf4G8W</p>
+        </div>
+        <div>
+          <label class="block text-gray-300 mb-1">Transaction Hash / TxID</label>
+          <input type="text" id="txn-hash" placeholder="e.g. 0x123..." class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-red-500">
+        </div>
+        <div id="deposit-msg" class="text-center min-h-[16px] text-xs"></div>
+        <div class="flex gap-2">
+          <button onclick="backToStep1()" class="w-1/3 border border-white/10 py-2 rounded-lg text-gray-400 hover:text-white transition">Back</button>
+          <button onclick="submitDeposit()" class="w-2/3 btn-3d-red text-white font-bold py-2 rounded-lg">Submit Deposit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP INVESTOR TESLA MODEL 3 HUB MODAL -->
+  <div id="tesla-hub-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-card-3d border border-red-500/40 rounded-3xl p-6 max-w-2xl w-full shadow-2xl space-y-5 relative max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-start border-b border-white/10 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-red-400">4th Plan • First-Time Investor Benefit</span>
+          <h3 class="text-xl font-black text-white">Top Investor Tesla Model 3 Hub</h3>
+        </div>
+        <button onclick="closeTeslaHubModal()" class="text-gray-400 hover:text-white text-2xl leading-none font-bold">&times;</button>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black">
+        <div class="relative h-56 sm:h-72 w-full">
+          <img id="tesla-slide-img" src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/tesla-model-3-2024.webp" alt="Tesla Model 3 Standard" class="w-full h-full object-cover transition-all duration-300">
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent p-4 flex flex-col justify-end">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span id="tesla-slide-badge" class="text-[10px] font-bold uppercase bg-red-600 text-white px-2.5 py-0.5 rounded-full"></span>
+                <h4 id="tesla-slide-title" class="text-lg sm:text-xl font-black text-white mt-1"></h4>
+              </div>
+              <span id="tesla-slide-counter" class="text-xs font-mono bg-black/75 border border-white/20 px-2.5 py-1 rounded-lg text-red-300">1 / 3</span>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="prevTeslaSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-black/70 border border-white/20 text-white rounded-full hover:bg-red-600 transition">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button onclick="nextTeslaSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-black/70 border border-white/20 text-white rounded-full hover:bg-red-600 transition">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 text-xs">
+        <button onclick="setTeslaSlide(0)" id="tesla-tab-0" class="py-2 px-3 rounded-xl font-bold bg-red-600 text-white border border-red-400/50 transition">1. Standard</button>
+        <button onclick="setTeslaSlide(1)" id="tesla-tab-1" class="py-2 px-3 rounded-xl font-bold bg-black/60 text-gray-300 border border-white/10 hover:border-red-500 transition">2. Premium</button>
+        <button onclick="setTeslaSlide(2)" id="tesla-tab-2" class="py-2 px-3 rounded-xl font-bold bg-black/60 text-gray-300 border border-white/10 hover:border-red-500 transition">3. Performance</button>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-white/10 bg-black/60">
+        <table class="w-full text-left text-xs text-gray-200">
+          <thead class="bg-white/5 text-[11px] uppercase text-red-300">
+            <tr>
+              <th class="py-2.5 px-3">Feature</th>
+              <th class="py-2.5 px-3">Standard</th>
+              <th class="py-2.5 px-3">Premium</th>
+              <th class="py-2.5 px-3">Performance</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            <tr><td class="py-2 px-3 font-semibold text-white">Drive</td><td class="py-2 px-3">RWD</td><td class="py-2 px-3">RWD / AWD</td><td class="py-2 px-3">AWD</td></tr>
+            <tr><td class="py-2 px-3 font-semibold text-white">0–60 mph</td><td class="py-2 px-3">5.8 sec</td><td class="py-2 px-3">3.8–4.9 sec</td><td class="py-2 px-3">~2.9 sec</td></tr>
+            <tr><td class="py-2 px-3 font-semibold text-white">Range</td><td class="py-2 px-3">321 miles</td><td class="py-2 px-3">Up to 363 miles*</td><td class="py-2 px-3">Varies*</td></tr>
+            <tr><td class="py-2 px-3 font-semibold text-white">Top Speed</td><td class="py-2 px-3">125 mph</td><td class="py-2 px-3">Varies</td><td class="py-2 px-3">163 mph</td></tr>
+            <tr><td class="py-2 px-3 font-semibold text-white">Character</td><td class="py-2 px-3">Everyday</td><td class="py-2 px-3">Luxury</td><td class="py-2 px-3">Sports</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 pt-1">
+        <button onclick="closeTeslaHubModal()" class="sm:w-1/3 py-3 rounded-xl border border-white/15 text-gray-300 hover:text-white text-xs font-bold">
+          Close
+        </button>
+        <button onclick="proceedFromTeslaHubToDeposit()" class="sm:w-2/3 py-3 rounded-xl btn-3d-red text-white text-xs font-black">
+          Continue to Top Investor Deposit ($5,000 Min)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIFT CARD CHECKOUT MODAL -->
+  <div id="giftcard-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-card-3d border border-red-500/30 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4 relative">
+      <div class="flex justify-between items-center border-b border-white/10 pb-3">
+        <h3 class="text-lg font-bold text-red-400">Checkout Gift Card</h3>
+        <button onclick="closeGiftCardModal()" class="text-gray-400 hover:text-white text-lg font-bold">&times;</button>
+      </div>
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block text-gray-400 mb-1">Selected Brand</label>
+          <input type="text" id="gc-selected-title" readonly class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-red-300 font-bold focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-gray-300 mb-1">Select Denomination ($)</label>
+          <select id="gc-amount" class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white font-bold focus:outline-none focus:border-red-500">
+            <option value="25">$25.00 USD</option>
+            <option value="50">$50.00 USD</option>
+            <option value="100">$100.00 USD</option>
+            <option value="250">$250.00 USD</option>
+            <option value="500">$500.00 USD</option>
+          </select>
+        </div>
+        <div id="gc-modal-msg" class="text-center min-h-[16px] text-xs"></div>
+        <button onclick="processGiftCardPurchase()" class="w-full py-3 btn-3d-red text-white font-bold rounded-xl">Confirm & Issue Code</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="auth-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-card-3d max-w-md w-full p-8 rounded-3xl border border-red-500/30 shadow-2xl relative space-y-6">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white p-2 text-xl font-bold">&times;</button>
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 btn-3d-red rounded-2xl mx-auto flex items-center justify-center font-black text-white text-2xl">G</div>
+        <h3 id="auth-title" class="text-2xl font-black text-white">Sign In to GROWTHMAX</h3>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block text-gray-300 uppercase mb-1">Email Address</label>
+          <input type="email" id="auth-email" required class="w-full bg-black/60 border border-white/15 rounded-xl p-3 text-white focus:outline-none focus:border-red-500">
+        </div>
+        <div>
+          <label class="block text-gray-300 uppercase mb-1">Password</label>
+          <input type="password" id="auth-password" required class="w-full bg-black/60 border border-white/15 rounded-xl p-3 text-white focus:outline-none focus:border-red-500">
+        </div>
+        <div id="auth-modal-msg" class="text-center min-h-[14px] text-xs"></div>
+        <button type="submit" id="auth-submit-btn" class="w-full py-3.5 btn-3d-red text-white font-bold rounded-xl text-sm">Sign In</button>
+      </form>
+      <p class="text-center text-xs text-gray-300">
+        <span id="auth-toggle-text">Don't have an account?</span>
+        <button onclick="toggleAuthMode()" id="auth-toggle-btn" class="text-red-400 font-bold hover:underline ml-1">Register Now</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- 3-Button Bonus Hub Popup Modal -->
+  <div id="bonusHubModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
+    <div class="relative w-full max-w-md p-6 sm:p-8 bg-gray-900 border border-red-500/40 rounded-3xl shadow-2xl">
+      <button onclick="closeBonusHubModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white text-xl font-bold">&times;</button>
+      <div class="text-center mb-6">
+        <span class="px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-semibold uppercase tracking-wider">Growthmax Promotions</span>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-2">Select Your Bonus Tier</h3>
+        <p class="text-gray-400 text-xs sm:text-sm mt-1">Choose an option below to proceed with your claim.</p>
+      </div>
+      <div class="flex flex-col gap-3.5">
+        <button onclick="selectBonusOption('500_bonus')" class="w-full p-4 rounded-2xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-bold text-sm text-left flex items-center justify-between shadow-lg shadow-red-600/20 transition-all transform hover:scale-[1.02]">
+          <span>💰 Claim $500 Bonus</span>
+          <span class="text-xs bg-black/30 px-2.5 py-1 rounded-lg">Instant</span>
+        </button>
+        <button onclick="selectBonusOption('year_end')" class="w-full p-4 rounded-2xl bg-gray-800 hover:bg-gray-700/80 border border-gray-700 text-white font-semibold text-sm text-left flex items-center justify-between transition-all transform hover:scale-[1.02]">
+          <span>🎄 Year End Promo Offer</span>
+          <span class="text-xs bg-red-500/20 text-red-400 px-2.5 py-1 rounded-lg">Active</span>
+        </button>
+        <button onclick="selectBonusOption('top_investor')" class="w-full p-4 rounded-2xl bg-gray-800 hover:bg-gray-700/80 border border-gray-700 text-white font-semibold text-sm text-left flex items-center justify-between transition-all transform hover:scale-[1.02]">
+          <span>👑 Top Investor's Bonus</span>
+          <span class="text-xs bg-red-500/20 text-red-400 px-2.5 py-1 rounded-lg">VIP</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Feedback Modal Container -->
+  <div id="dynamicFeedbackModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden px-4">
+    <div class="relative w-full max-w-md">
+      <div id="modalDynamicContent"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-red-900/30 bg-black/95 text-xs text-gray-400 relative z-10 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+        <div class="space-y-3">
+          <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 rounded-xl bg-red-600 flex items-center justify-center font-bold text-white">G</div>
+            <span class="text-lg font-black text-white tracking-tight">GROWTHMAX</span>
+          </div>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            Leading financial yield platform integrating quantitative digital asset management, commercial real estate portfolios, and instant global e-gift card issuance.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white mb-2">Subscribe to Financial Market Updates</h4>
+          <form onsubmit="event.preventDefault(); alert('Subscribed to Growthmax Financial Digest.');" class="flex gap-2">
+            <input type="email" placeholder="Enter business email" required class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-red-500">
+            <button type="submit" class="btn-3d-red px-4 py-2 text-white font-bold rounded-xl shrink-0">Join</button>
+          </form>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-sm font-bold text-white">Supported Payment Gateways</h4>
+          <div class="flex flex-wrap gap-2 text-[10px]">
+            <span class="px-2 py-1 bg-red-950/60 border border-red-500/30 text-red-200 rounded">USDT TRC20</span>
+            <span class="px-2 py-1 bg-red-950/60 border border-red-500/30 text-red-200 rounded">Bitcoin BTC</span>
+            <span class="px-2 py-1 bg-white/10 border border-white/20 text-white rounded">Visa Prepaid</span>
+            <span class="px-2 py-1 bg-white/10 border border-white/20 text-white rounded">Mastercard</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+        <p>© 2026 GROWTHMAX Investment Group. All rights reserved.</p>
+        <div class="flex flex-wrap gap-6">
+          <button onclick="scrollToHub('about')" class="hover:text-white">About Us</button>
+          <button onclick="scrollToHub('services')" class="hover:text-white">Yield Plans</button>
+          <button onclick="scrollToHub('iphone18-showcase')" class="hover:text-white">iPhone 18 Pro Max</button>
+          <button onclick="scrollToHub('partnerships')" class="hover:text-white">Partners</button>
+          <button onclick="scrollToHub('realestate')" class="hover:text-white">Real Estate</button>
+          <button onclick="scrollToHub('faq')" class="hover:text-white">FAQ</button>
+          <button onclick="scrollToHub('london-hq')" class="hover:text-white">London HQ</button>
+          <button onclick="scrollToHub('privacy')" class="hover:text-white">Privacy Policy</button>
+          <button onclick="alert('Risk Disclaimer: Cryptocurrency investments and commercial real estate fractional trading carry inherent market risk. Always invest within your risk tolerance limits.')" class="hover:text-white">Risk Disclaimer</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Google Translate Init -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- 3D Background Canvas Engine -->
   <script>
-    (function () {
-      const preloader = document.getElementById('gm-preloader');
-      const video = document.getElementById('gm-preloader-video');
-      if (!preloader || !video) return;
+    (function init3DCanvasBackground() {
+      const canvas = document.getElementById('3d-bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
 
-      let hideTimer = null;
-      let fallbackTimer = null;
-      let videoDone = false;
-      let pageDone = false;
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
 
-      function clearTimers() {
-        clearTimeout(hideTimer);
-        clearTimeout(fallbackTimer);
-      }
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
 
-      function showPreloader() {
-        clearTimers();
-        videoDone = false;
-        preloader.classList.remove('is-hidden');
-        try {
-          video.currentTime = 0;
-          const playPromise = video.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(() => {});
+      const items = [];
+      const numItems = 45;
+      const types = ['BTC', 'ETH', 'GEM', 'GIFT'];
+
+      class Floating3DItem {
+        constructor() { this.reset(true); }
+
+        reset(initial = false) {
+          this.type = types[Math.floor(Math.random() * types.length)];
+          this.x = Math.random() * width;
+          this.size = Math.random() * 24 + 28;
+          this.z = Math.random() * 0.8 + 0.2;
+          this.angle = Math.random() * Math.PI * 2;
+          this.rotSpeed = (Math.random() - 0.5) * 0.04;
+
+          if (this.type === 'BTC' || this.type === 'GEM') {
+            this.y = initial ? Math.random() * height : -60;
+            this.vy = Math.random() * 1.5 + 1.2;
+            this.vx = (Math.random() - 0.5) * 0.4;
+          } else {
+            this.y = initial ? Math.random() * height : height + 60;
+            this.vy = -(Math.random() * 1.2 + 0.8);
+            this.vx = (Math.random() - 0.5) * 0.5;
           }
-        } catch (_) {}
+        }
 
-        fallbackTimer = setTimeout(() => {
-          videoDone = true;
-          tryHide();
-        }, 4400);
+        update() {
+          this.y += this.vy;
+          this.x += this.vx;
+          this.angle += this.rotSpeed;
+          if ((this.type === 'BTC' || this.type === 'GEM') && this.y > height + 60) this.reset();
+          if ((this.type !== 'BTC' && this.type !== 'GEM') && this.y < -60) this.reset();
+          if (this.x < -60 || this.x > width + 60) this.reset();
+        }
+
+        draw() {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.angle);
+          ctx.scale(this.z, this.z);
+
+          if (this.type === 'BTC') {
+            ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 18;
+            ctx.beginPath(); ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+            ctx.fillStyle = '#dc2626'; ctx.fill();
+            ctx.lineWidth = 3; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+            ctx.fillStyle = '#ffffff'; ctx.font = `bold ${this.size * 0.6}px sans-serif`;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('₿', 0, 1);
+          } else if (this.type === 'GEM') {
+            ctx.shadowColor = '#dc2626'; ctx.shadowBlur = 16;
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath(); ctx.arc(0, 0, this.size / 2.5, 0, Math.PI * 2); ctx.fill();
+            ctx.lineWidth = 2; ctx.strokeStyle = '#fef2f2'; ctx.stroke();
+            ctx.fillStyle = '#ffffff'; ctx.font = `bold ${this.size * 0.4}px sans-serif`;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('◆', 0, 0);
+          } else if (this.type === 'GIFT') {
+            ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 18;
+            ctx.fillStyle = 'rgba(20, 7, 31, 0.9)'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5;
+            const w = this.size * 1.4, h = this.size * 0.9;
+            ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 6); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ffffff'; ctx.font = `bold ${this.size * 0.35}px sans-serif`;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('GIFT', 0, 0);
+          } else {
+            ctx.shadowColor = '#991b1b'; ctx.shadowBlur = 16;
+            ctx.fillStyle = '#3b0764';
+            ctx.beginPath(); ctx.arc(0, 0, this.size / 2.2, 0, Math.PI * 2); ctx.fill();
+            ctx.lineWidth = 2; ctx.strokeStyle = '#ef4444'; ctx.stroke();
+            ctx.fillStyle = '#ffffff'; ctx.font = `bold ${this.size * 0.45}px sans-serif`;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Ξ', 0, 1);
+          }
+          ctx.restore();
+        }
       }
 
-      function hidePreloader() {
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => {
-          preloader.classList.add('is-hidden');
-        }, 250);
+      for (let i = 0; i < numItems; i++) items.push(new Floating3DItem());
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        items.forEach(item => { item.update(); item.draw(); });
+        requestAnimationFrame(animate);
       }
-
-      function tryHide() {
-        if (videoDone && pageDone) hidePreloader();
-      }
-
-      video.addEventListener('ended', () => {
-        videoDone = true;
-        tryHide();
-      });
-
-      video.addEventListener('error', () => {
-        videoDone = true;
-        tryHide();
-      });
-
-      if (document.readyState === 'complete') {
-        pageDone = true;
-        fallbackTimer = setTimeout(() => {
-          videoDone = true;
-          tryHide();
-        }, 4400);
-      } else {
-        window.addEventListener('load', () => {
-          pageDone = true;
-          fallbackTimer = setTimeout(() => {
-            videoDone = true;
-            tryHide();
-          }, 4400);
-          tryHide();
-        }, { once: true });
-      }
-
-      setTimeout(() => {
-        videoDone = true;
-        pageDone = true;
-        preloader.classList.add('is-hidden');
-      }, 6500);
-
-      window.addEventListener('beforeunload', () => {
-        preloader.classList.remove('is-hidden');
-        try {
-          video.currentTime = 0;
-          video.play().catch(() => {});
-        } catch (_) {}
-      });
-
-      window.growthmaxReload = function () {
-        pageDone = false;
-        showPreloader();
-        setTimeout(() => window.location.reload(), 650);
-      };
-
-      showPreloader();
+      animate();
     })();
   </script>
+
+  <!-- Main Application Logic -->
+  <script>
+    const SUPABASE_URL = 'https://psbokzosswthttvxppcf.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBzYm9rem9zc3d0aHR0dnhwcGNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA5NjYzNDYsImV4cCI6MjEwNjU0MjM0Nn0.diXojuSglO9Q26IbsYG8JsHHvyrbxnHsz9KtFnZnD7E';
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const AFFILIATE_PARTNERSHIP_IMAGES = [
+      'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/IMG-20261224-WA0049.jpg',
+      'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/file_00000000ec9c91f498a56d3d7cd636f9.png',
+      'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/file_0000000095b891f493860ceed02fd043.png'
+    ];
+
+    const WALLETS = {
+      'USDT TRC20': 'TNKNFATEk2vMZA7FAFs5cHPim9ZQxf4G8W',
+      'Bitcoin': '1AjyX3mQ54cSdcEWjAbE7mdZbAHG5tDmfY'
+    };
+
+    const TESLA_MODEL_3_SLIDES = [
+      {
+        badge: 'Slide 1 • Everyday RWD',
+        title: 'Tesla Model 3 Standard',
+        url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/tesla-model-3-2024.webp'
+      },
+      {
+        badge: 'Slide 2 • Long Range Luxury',
+        title: 'Tesla Model 3 Premium',
+        url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/2024-tesla-model-3-long-range-rwd-112-66feb72b5731d.jpg'
+      },
+      {
+        badge: 'Slide 3 • Track AWD',
+        title: 'Tesla Model 3 Performance',
+        url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/2022-tesla-model-3-5.jpg'
+      }
+    ];
+
+    const SPONSOR_HUBS = {
+      binance: {
+        id: 'binance',
+        name: 'Binance',
+        badge: 'Liquidity & Clearing Sponsor',
+        subtitle: 'Institutional Order-Book Routing & Multi-Chain Settlement',
+        cardClass: 'sponsor-card-binance',
+        accentText: 'text-amber-300',
+        accentBg: 'bg-amber-400 hover:bg-amber-300 text-black',
+        cardImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/7e48e50fb2b514eb0f4e937f139511f0.jpg',
+        fallbackImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/362b8584cd9016d7d3b6046bd66938f8.jpg',
+        writeup: 'Growthmax coordinates liquidity routing and reserve verification alongside institutional Binance corridors to keep yield executions fast, transparent, and low-slippage across major pairs.',
+        terms: [
+          'Minimum partner-linked allocation: $250 equivalent',
+          'Settlement window: T+0 automated ledger reconciliation',
+          'Lock-up flexibility: Tiered 14-day to 62-day cycles'
+        ],
+        benefits: [
+          'Deep order-book execution for yield strategies',
+          'Priority VIP fee-rebate alignment on eligible tiers',
+          'Real-time balance visibility inside Growthmax'
+        ],
+        specs: [
+          'Multi-rail support: TRC20, ERC20, BEP20 & BTC',
+          'Automated arbitrage & funding-rate hedging',
+          'Cold-storage custody segregation'
+        ],
+        advantages: [
+          'Reduced slippage during volatile market swings',
+          'Faster withdrawal queue verification'
+        ],
+        bonuses: [
+          'Up to 8% rebate boost on Pro/Expert deposits',
+          'Fee-waiver voucher on first $2,500+ allocation'
+        ],
+        depositPlan: { name: 'Binance Partner Yield', min: 250, max: 250000, profit: '28%', duration: '30 Days' },
+        slides: [
+          { tab: '1. Liquidity Engine', tag: 'Slide 1 • Order Routing', caption: 'Binance Institutional Liquidity Corridor', desc: 'High-depth spot & futures execution paired with Growthmax yield vaults.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/7e48e50fb2b514eb0f4e937f139511f0.jpg' },
+          { tab: '2. Reserve Proof', tag: 'Slide 2 • Custody', caption: 'Multi-Signature Settlement Architecture', desc: 'Segmented cold-storage verification and automated audit trails.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/7e48e50fb2b514eb0f4e937f139511f0.jpg' },
+          { tab: '3. VIP Tiers', tag: 'Slide 3 • Rewards', caption: 'Partner Fee Rebates & Yield Boosts', desc: 'Unlock enhanced compounding multipliers for active Growthmax members.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/7e48e50fb2b514eb0f4e937f139511f0.jpg' }
+        ],
+        testimonials: [
+          { author: 'Daniel K.', quote: 'Binance-backed liquidity corridors on Growthmax kept my settlements fast and low-slippage across every cycle.' },
+          { author: 'Tunde O.', quote: 'Routing my TRC20 and BEP20 deposits through the Binance partner hub made reconciliation effortless.' },
+          { author: 'Hannah R.', quote: 'Clear terms, fast payouts, and the Binance fee-rebate bonus stacked right onto my yield plan.' }
+        ]
+      },
+      bybit: {
+        id: 'bybit',
+        name: 'Bybit',
+        badge: 'Derivatives & Yield Sponsor',
+        subtitle: 'Delta-Neutral Hedging & High-Frequency Execution',
+        cardClass: 'sponsor-card-bybit',
+        accentText: 'text-orange-300',
+        accentBg: 'bg-orange-400 hover:bg-orange-300 text-black',
+        cardImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/bybit.webp',
+        fallbackImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/b6cb6650b06100efea3af580ba76d40e.jpg',
+        writeup: 'Bybit powers delta-neutral hedging sleeves and structured yield strategies within Growthmax, helping protect principal during sharp drawdowns while capturing funding-rate upside.',
+        terms: [
+          'Minimum partner-linked allocation: $500 equivalent',
+          'Risk model: Automated margin & volatility caps',
+          'Reporting: Daily ROI & equity curve snapshots'
+        ],
+        benefits: [
+          'Structured upside across sideways & bull markets',
+          'Dedicated VIP desk escalation for large tranches',
+          'Seamless conversion into Growthmax gift card liquidity'
+        ],
+        specs: [
+          'Unified trading account telemetry',
+          'Sub-millisecond matching engine compatibility',
+          'Automated stop-loss & drawdown guards'
+        ],
+        advantages: [
+          'Balanced yield stability vs. pure spot holding',
+          'Transparent performance tiers'
+        ],
+        bonuses: [
+          '$150 welcome credit match on $2,000+ tranche',
+          'Priority copy-vault allocation access'
+        ],
+        depositPlan: { name: 'Bybit Hedged Yield', min: 500, max: 500000, profit: '35%', duration: '30 Days' },
+        slides: [
+          { tab: '1. Hedging Vault', tag: 'Slide 1 • Delta-Neutral', caption: 'Bybit Structured Yield Architecture', desc: 'Engineered to smooth returns across high-volatility crypto sessions.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/bybit.webp' },
+          { tab: '2. Analytics', tag: 'Slide 2 • Telemetry', caption: 'Live Risk & Margin Monitoring', desc: 'Continuous exposure checks before profits post to your dashboard.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/bybit.webp' },
+          { tab: '3. VIP Perks', tag: 'Slide 3 • Allocation', caption: 'Exclusive Partner Bonus Pools', desc: 'Extra reward multipliers for high-volume Growthmax investors.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/bybit.webp' }
+        ],
+        testimonials: [
+          { author: 'Chinedu A.', quote: 'The Bybit delta-neutral hedging vault on Growthmax kept my returns steady even during sharp market pullbacks.' },
+          { author: 'Sofia M.', quote: 'Live risk telemetry and clean ROI snapshots make tracking the Bybit sleeve stress-free.' },
+          { author: 'Liam W.', quote: 'Priority VIP support and structured funding yields made this my go-to partner hub.' }
+        ]
+      },
+      trustwallet: {
+        id: 'trustwallet',
+        name: 'Trust Wallet',
+        badge: 'Self-Custody & Web3 Sponsor',
+        subtitle: 'Non-Custodial Wallet Bridge & Multi-Chain Security',
+        cardClass: 'sponsor-card-trustwallet',
+        accentText: 'text-sky-300',
+        accentBg: 'bg-sky-500 hover:bg-sky-400 text-white',
+        cardImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/e62a7ab68fddaa68d37a28469ad7fdfe.jpg',
+        fallbackImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/904ad87202c99cb06af489d0382460bc.jpg',
+        writeup: 'Trust Wallet anchors self-custody convenience for Growthmax users—simplifying TRC20, ERC20, and BTC deposits, hardware-backed signing hygiene, and rapid on-chain verification.',
+        terms: [
+          'Minimum partner-linked allocation: $50 equivalent',
+          'Custody rule: User retains full seed-phrase control',
+          'Verification: Instant TxID / hash confirmation'
+        ],
+        benefits: [
+          'Direct mobile wallet-to-Growthmax funding flow',
+          'Zero middleman friction on supported chains',
+          'Built-in phishing & contract-approval warnings'
+        ],
+        specs: [
+          '100+ supported blockchain networks',
+          'Biometric & encrypted local key storage',
+          'QR & deep-link deposit compatibility'
+        ],
+        advantages: [
+          'Fastest onboarding for everyday mobile investors',
+          'Strong personal security posture'
+        ],
+        bonuses: [
+          'Gas-rebate credit on verified TRC20/BEP20 deposits',
+          'Early access to Web3 gift card drops'
+        ],
+        depositPlan: { name: 'Trust Wallet Web3 Plan', min: 50, max: 100000, profit: '18%', duration: '14 Days' },
+        slides: [
+          { tab: '1. Self-Custody', tag: 'Slide 1 • Keys & Security', caption: 'Trust Wallet Mobile Vault Integration', desc: 'Sign deposits directly from your device with encrypted key protection.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/e62a7ab68fddaa68d37a28469ad7fdfe.jpg' },
+          { tab: '2. Multi-Chain', tag: 'Slide 2 • Networks', caption: 'Seamless Cross-Chain Transfers', desc: 'Route USDT, BTC, and stable liquidity without juggling clunky bridges.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/e62a7ab68fddaa68d37a28469ad7fdfe.jpg' },
+          { tab: '3. Gas Rewards', tag: 'Slide 3 • Perks', caption: 'Partner Rebates & Instant Cashout', desc: 'Turn earned yields into wallet balances or instant vouchers.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/e62a7ab68fddaa68d37a28469ad7fdfe.jpg' }
+        ],
+        testimonials: [
+          { author: 'Amina B.', quote: 'Signing deposits from Trust Wallet into Growthmax is seamless, and the gas-rebate credit covers my transfer fees.' },
+          { author: 'Victor E.', quote: 'Keeping self-custody habits while checking TxID confirmations on Growthmax gives me total peace of mind.' },
+          { author: 'Rachel D.', quote: 'Best combo for beginners who want multi-chain wallet convenience plus yield.' }
+        ]
+      },
+      elon: {
+        id: 'elon',
+        name: 'Elon Musk',
+        badge: 'SpaceX • Tesla • Integrations & Design',
+        subtitle: 'Aerospace Telemetry, EV Mobility Showcase & Futuristic UI',
+        cardClass: 'sponsor-card-elon',
+        accentText: 'text-red-300',
+        accentBg: 'bg-red-600 hover:bg-red-500 text-white',
+        cardImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/tesla-model-3-2024.webp',
+        fallbackImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/2024-tesla-model-3-long-range-rwd-112-66feb72b5731d.jpg',
+        writeup: 'Inspired by SpaceX orbital engineering, Tesla EV performance, and minimalist industrial design, this flagship showcase hub pairs high-tier Growthmax allocations with our Tesla Model 3 reward track.',
+        terms: [
+          'Minimum partner-linked allocation: $5,000 Top Investor tier',
+          'Cycle: 98H / 62 Days verified investor track',
+          'Allocation review: Subject to eligibility & compliance checks'
+        ],
+        benefits: [
+          'Direct entry into the Top Investor Tesla Model 3 Hub',
+          'Priority executive onboarding & portfolio review',
+          'Cross-asset exposure across crypto & real estate'
+        ],
+        specs: [
+          'SpaceX-grade telemetry & uptime design language',
+          'Tesla Model 3 lineup benchmarks (RWD / AWD / Performance)',
+          'API-ready portfolio & alert integrations'
+        ],
+        advantages: [
+          'Flagship prestige & high-tier compounding cap',
+          'Unified EV & wealth-milestone showcase'
+        ],
+        bonuses: [
+          'Tesla Model 3 showcase & allocation eligibility',
+          'VIP bonus multiplier on first $10,000+ deposit'
+        ],
+        depositPlan: { name: 'Top Investor (Elon / Tesla Track)', min: 5000, max: 1000000, profit: '42%', duration: '98H / 62 Days' },
+        slides: [
+          { tab: '1. SpaceX Tech', tag: 'Slide 1 • SpaceX', caption: 'Orbital Telemetry & Precision Engineering', desc: 'High-reliability systems thinking applied to Growthmax risk & uptime design.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/tesla-model-3-2024.webp' },
+          { tab: '2. Tesla EV', tag: 'Slide 2 • Tesla', caption: 'Model 3 Performance & Long-Range Showcase', desc: 'Flagship EV mobility tied to our Top Investor milestone hub.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/2024-tesla-model-3-long-range-rwd-112-66feb72b5731d.jpg' },
+          { tab: '3. Design & API', tag: 'Slide 3 • Integrations & Design', caption: 'Minimalist Cockpit UI & Automated Feeds', desc: 'Low-friction dark-mode interfaces with real-time portfolio integrations.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/2022-tesla-model-3-5.jpg' }
+        ],
+        testimonials: [
+          { author: 'Grace N.', quote: 'The SpaceX, Tesla, and cockpit UI showcase on Growthmax makes tracking my Top Investor tier feel unmatched.' },
+          { author: 'Samuel T.', quote: 'Having the Model 3 benchmarks and API integration notes right beside the 4th plan is super clean.' },
+          { author: 'Devon C.', quote: 'Sharpest dark-mode hub on the platform—everything from ROI alerts to the EV track works seamlessly.' }
+        ]
+      },
+      amazon: {
+        id: 'amazon',
+        name: 'Amazon',
+        badge: 'Commerce, Cloud & Voucher Sponsor',
+        subtitle: 'AWS-Grade Infrastructure & Instant Gift Card Fulfillment',
+        cardClass: 'sponsor-card-amazon',
+        accentText: 'text-[#FF9900]',
+        accentBg: 'bg-[#FF9900] hover:bg-[#ffad33] text-[#131921]',
+        cardImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/d02001ad2ccf42d82f41f8b4e9b2da0c.jpg',
+        fallbackImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/a82c0799-c3d9-4580-94a0-34c875a0d4fa.png',
+        writeup: 'Styled after Amazon\'s signature dark-slate header and #FF9900 smile accent, this hub highlights cloud-scale logistics synergy and instant Amazon voucher redemption straight from Growthmax balances.',
+        terms: [
+          'Minimum partner-linked allocation: $100 equivalent',
+          'Voucher denominations: $25 to $500 USD digital codes',
+          'Redemption: Deducted from verified Growthmax balance'
+        ],
+        benefits: [
+          'Turn yield profits into global shopping power',
+          'Logistics-backed real estate alignment',
+          'Fast digital voucher logging in Dashboard history'
+        ],
+        specs: [
+          'Distributed cloud-style settlement queues',
+          'Multi-region e-card code formatting',
+          'Instant balance-check validation'
+        ],
+        advantages: [
+          'Zero bank-wire delay for everyday purchases',
+          'Pairs naturally with Apex Prime Logistics exposure'
+        ],
+        bonuses: [
+          '5% bonus credit voucher on $1,000+ gift card bundles',
+          'Holiday Prime-style reward boost for active members'
+        ],
+        depositPlan: { name: 'Amazon Commerce Yield', min: 100, max: 250000, profit: '22%', duration: '21 Days' },
+        slides: [
+          { tab: '1. Prime Storefront', tag: 'Slide 1 • Amazon Style', caption: 'Global E-Commerce & Voucher Hub', desc: 'Convert Growthmax earnings into instant Amazon digital gift cards.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/d02001ad2ccf42d82f41f8b4e9b2da0c.jpg' },
+          { tab: '2. AWS Cloud', tag: 'Slide 2 • Infrastructure', caption: 'High-Availability Settlement Pipelines', desc: 'Resilient order routing and automated ledger confirmation.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/d02001ad2ccf42d82f41f8b4e9b2da0c.jpg' },
+          { tab: '3. Fulfillment', tag: 'Slide 3 • Logistics', caption: 'Automated Distribution & Rewards', desc: 'Connected with commercial logistics yields and bonus vouchers.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/d02001ad2ccf42d82f41f8b4e9b2da0c.jpg' }
+        ],
+        testimonials: [
+          { author: 'Oluchi P.', quote: 'Redeeming Amazon vouchers and bonus bundle credits straight from my Growthmax balance is effortless.' },
+          { author: 'Kevin H.', quote: 'The AWS-inspired order logging and logistics tie-in make gift card cashouts feel reliable.' },
+          { author: 'Nadia S.', quote: 'Love the Amazon partner hub—easy to compare voucher tiers and bonus terms.' }
+        ]
+      }
+    };
+
+    let currentUser = null;
+    let authMode = 'login';
+    let activePlan = null;
+    let currentGiftCardTitle = '';
+    let currentSlide = 0;
+    let teslaSlideIndex = 0;
+    let pendingTopInvestorPlan = null;
+    let pendingIPhone18Plan = null;
+    let iphone18FeatureIndex = 0;
+    let activeSponsorKey = 'binance';
+    let sponsorSlideIndex = 0;
+    let affiliateTimers = [];
+    let lastScrollY = window.scrollY;
+    let scrollDirection = 'down';
+    let preloaderDismissed = false;
+
+    function setPreloaderStatus(text) {
+      const el = document.getElementById('preloader-status');
+      if (el) el.textContent = text;
+    }
+
+    function hideGrowthmaxPreloader() {
+      if (preloaderDismissed) return;
+      preloaderDismissed = true;
+      const preloader = document.getElementById('growthmax-preloader');
+      if (!preloader) return;
+      preloader.classList.add('is-hidden');
+      setTimeout(() => { preloader.remove(); }, 500);
+    }
+
+    /* Safety fallback so preloader never hangs on slow networks or external scripts */
+    setTimeout(hideGrowthmaxPreloader, 4500);
+    window.addEventListener('load', () => {
+      setPreloaderStatus('Ready');
+      setTimeout(hideGrowthmaxPreloader, 220);
+    });
+
+    lucide.createIcons();
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      scrollDirection = y >= lastScrollY ? 'down' : 'up';
+      lastScrollY = y;
+    }, { passive: true });
+
+    /* Bidirectional Auto-Reanimating Scroll Observer for All Hubs & Slide Elements */
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const el = entry.target;
+        if (entry.isIntersecting) {
+          el.classList.remove('scroll-from-top');
+          requestAnimationFrame(() => el.classList.add('is-visible'));
+        } else {
+          el.classList.remove('is-visible');
+          el.classList.toggle('scroll-from-top', scrollDirection === 'up');
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => scrollObserver.observe(el));
+
+    /* Growthmax Affiliate Partnership — Bidirectional Auto-Slide (No Button Needed) */
+    function applyAffiliateImages() {
+      AFFILIATE_PARTNERSHIP_IMAGES.slice(0, 3).forEach((url, idx) => {
+        const img = document.getElementById(`affiliate-img-${idx}`);
+        if (img && url) img.src = url;
+      });
+    }
+
+    function runAffiliateSlideUpSequence(fromTop = false) {
+      affiliateTimers.forEach(t => clearTimeout(t));
+      affiliateTimers = [];
+      const cards = Array.from(document.querySelectorAll('[data-affiliate-slot]'));
+      cards.forEach(card => {
+        card.classList.remove('is-slid');
+        card.classList.toggle('scroll-from-top', fromTop);
+      });
+      cards.forEach((card, idx) => {
+        const timer = setTimeout(() => {
+          card.classList.remove('scroll-from-top');
+          card.classList.add('is-slid');
+        }, 140 + idx * 360);
+        affiliateTimers.push(timer);
+      });
+    }
+
+    function resetAffiliateSlideState(fromTop = false) {
+      affiliateTimers.forEach(t => clearTimeout(t));
+      affiliateTimers = [];
+      const cards = Array.from(document.querySelectorAll('[data-affiliate-slot]'));
+      cards.forEach(card => {
+        card.classList.remove('is-slid');
+        card.classList.toggle('scroll-from-top', fromTop);
+      });
+    }
+
+    function initAffiliateObserver() {
+      const container = document.getElementById('affiliate-partnership');
+      if (!container) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            runAffiliateSlideUpSequence(scrollDirection === 'up');
+          } else {
+            resetAffiliateSlideState(scrollDirection === 'up');
+          }
+        });
+      }, { threshold: 0.12 });
+      obs.observe(container);
+    }
+
+    /* Apple iPhone 18 Pro Max Interactive Feature Toggle */
+    const IPHONE18_FEATURES = [
+      {
+        badge: '3rd Plan Exclusive • Click Phone',
+        state: 'Feature 1 / 2',
+        title: 'Current USD Price: $1,199 USD',
+        desc: 'Users can get the Apple iPhone 18 Pro Max FREE by depositing into the 3rd Plan (Pro / Expert: 35% ROI • $2,000 – $4,999). Click again to view allocation & delivery rules.'
+      },
+      {
+        badge: 'FREE Reward Unlocked on 3rd Plan',
+        state: 'Feature 2 / 2',
+        title: 'FREE with 3rd Plan Deposit ($2,000+)',
+        desc: 'Activate Pro / Expert (72H / 30 Days) to earn 35% ROI plus a FREE Apple iPhone 18 Pro Max hardware allocation verified in your investor dashboard.'
+      }
+    ];
+
+    function renderIPhone18Feature() {
+      const f = IPHONE18_FEATURES[iphone18FeatureIndex] || IPHONE18_FEATURES[0];
+      const badge = document.getElementById('iphone18-feature-badge');
+      const state = document.getElementById('iphone18-feature-state');
+      const title = document.getElementById('iphone18-feature-title');
+      const desc = document.getElementById('iphone18-feature-desc');
+      if (badge) badge.textContent = f.badge;
+      if (state) state.textContent = f.state;
+      if (title) title.textContent = f.title;
+      if (desc) desc.innerHTML = f.desc;
+    }
+
+    function toggleIPhone18Feature() {
+      iphone18FeatureIndex = (iphone18FeatureIndex + 1) % IPHONE18_FEATURES.length;
+      renderIPhone18Feature();
+    }
+
+    function openIPhone18Hub(name, min, max, profit, duration) {
+      pendingIPhone18Plan = { name, min, max, profit, duration };
+      const modal = document.getElementById('iphone18-hub-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeIPhone18HubModal() {
+      const modal = document.getElementById('iphone18-hub-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function proceedFromIPhone18HubToDeposit() {
+      const plan = pendingIPhone18Plan || { name: 'Pro/Expert', min: 2000, max: 4999, profit: '35%', duration: '72H / 30 Days' };
+      closeIPhone18HubModal();
+      openDepositModalWithPlan(plan.name, plan.min, plan.max, plan.profit, plan.duration);
+    }
+
+    function renderSponsorColumns() {
+      const grid = document.getElementById('sponsors-grid');
+      if (!grid) return;
+
+      const order = ['binance', 'bybit', 'trustwallet', 'elon', 'amazon'];
+      grid.innerHTML = order.map(key => {
+        const s = SPONSOR_HUBS[key];
+        const isAmazon = key === 'amazon';
+        const headerBar = isAmazon
+          ? `<div class="px-3 py-1.5 bg-[#131921] border-b border-[#FF9900]/40 flex items-center justify-between text-[10px] font-bold">
+               <span class="text-white tracking-wide">amazon<span class="text-[#FF9900]">.partner</span></span>
+               <span class="text-[#FF9900] uppercase">Smile Rewards</span>
+             </div>`
+          : '';
+
+        return `
+          <article class="rounded-2xl border overflow-hidden flex flex-col justify-between hover-zoom-3d ${s.cardClass}">
+            <div>
+              ${headerBar}
+              <div class="relative h-44 w-full bg-black overflow-hidden border-b border-white/10">
+                <img
+                  src="${s.cardImage}"
+                  alt="${s.name} Sponsor Cover"
+                  onerror="this.onerror=null;this.src='${s.fallbackImage}';"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-4 flex flex-col justify-end">
+                  <span class="text-[10px] font-black uppercase tracking-wider ${s.accentText}">${s.badge}</span>
+                  <h3 class="text-xl font-black text-white">${s.name}</h3>
+                </div>
+              </div>
+
+              <div class="p-5 space-y-4 text-xs">
+                <p class="text-gray-300 leading-relaxed">${s.writeup}</p>
+
+                <div class="p-3 rounded-xl bg-black/50 border border-white/10 space-y-1">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Key Terms &amp; Bonus</span>
+                  <p class="text-white font-semibold">${s.terms[0]}</p>
+                  <p class="${s.accentText} font-semibold">${s.bonuses[0]}</p>
+                </div>
+
+                <div class="space-y-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Testimonials</span>
+                  ${s.testimonials.map(t => `
+                    <div class="p-2.5 rounded-xl bg-black/40 border border-white/10">
+                      <p class="text-gray-200 italic leading-snug">"${t.quote}"</p>
+                      <p class="text-[10px] text-gray-400 font-bold mt-1">— ${t.author}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 pt-0">
+              <button
+                onclick="openSponsorHub('${s.id}')"
+                class="w-full py-3 rounded-xl font-black text-xs transition flex items-center justify-center gap-2 ${s.accentBg}"
+              >
+                <span>View ${s.name} Hub, Terms &amp; 3 Slides</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSponsorSlide() {
+      const sponsor = SPONSOR_HUBS[activeSponsorKey];
+      if (!sponsor) return;
+      const slides = sponsor.slides.slice(0, 3);
+      const slide = slides[sponsorSlideIndex] || slides[0];
+
+      const img = document.getElementById('sponsor-slide-img');
+      const tag = document.getElementById('sponsor-slide-tag');
+      const caption = document.getElementById('sponsor-slide-caption');
+      const desc = document.getElementById('sponsor-slide-desc');
+      const counter = document.getElementById('sponsor-slide-counter');
+
+      if (img) {
+        img.src = slide.url;
+        img.alt = slide.caption;
+        img.onerror = function () { this.onerror = null; this.src = sponsor.fallbackImage; };
+      }
+      if (tag) tag.textContent = slide.tag;
+      if (caption) caption.textContent = slide.caption;
+      if (desc) desc.textContent = slide.desc;
+      if (counter) counter.textContent = `${sponsorSlideIndex + 1} / 3`;
+
+      for (let i = 0; i < 3; i++) {
+        const tab = document.getElementById(`sponsor-tab-${i}`);
+        if (!tab) continue;
+        tab.textContent = slides[i]?.tab || `Slide ${i + 1}`;
+        tab.className = i === sponsorSlideIndex
+          ? `py-2 px-3 rounded-xl font-bold border transition truncate ${sponsor.accentBg} border-white/30`
+          : 'py-2 px-3 rounded-xl font-bold bg-black/60 text-gray-300 border-white/10 hover:border-white/30 transition truncate';
+      }
+    }
+
+    function openSponsorHub(key) {
+      const sponsor = SPONSOR_HUBS[key];
+      if (!sponsor) return;
+      activeSponsorKey = key;
+      sponsorSlideIndex = 0;
+
+      const card = document.getElementById('sponsor-modal-card');
+      if (card) card.className = `rounded-3xl border p-6 max-w-3xl w-full shadow-2xl space-y-5 relative max-h-[92vh] overflow-y-auto ${sponsor.cardClass}`;
+
+      document.getElementById('sponsor-modal-badge').textContent = sponsor.badge;
+      document.getElementById('sponsor-modal-title').textContent = `${sponsor.name} Partnership Hub`;
+      document.getElementById('sponsor-modal-subtitle').textContent = sponsor.subtitle;
+      document.getElementById('sponsor-modal-writeup').textContent = sponsor.writeup;
+
+      const fillList = (id, items) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = items.map(item => `<li>${item}</li>`).join('');
+      };
+      fillList('sponsor-modal-terms', sponsor.terms);
+      fillList('sponsor-modal-benefits', sponsor.benefits);
+      fillList('sponsor-modal-specs', sponsor.specs);
+      fillList('sponsor-modal-advantages', sponsor.advantages);
+      fillList('sponsor-modal-bonuses', sponsor.bonuses);
+
+      const tBox = document.getElementById('sponsor-modal-testimonials');
+      if (tBox) {
+        tBox.innerHTML = sponsor.testimonials.map(t => `
+          <div class="p-3 rounded-xl bg-black/60 border border-white/10 space-y-1">
+            <p class="text-gray-200 italic leading-relaxed">"${t.quote}"</p>
+            <p class="text-[10px] font-bold ${sponsor.accentText}">— ${t.author}</p>
+          </div>
+        `).join('');
+      }
+
+      const cta = document.getElementById('sponsor-modal-cta');
+      if (cta) {
+        cta.className = `sm:w-2/3 py-3 rounded-xl text-xs font-black transition ${sponsor.accentBg}`;
+        cta.textContent = `Activate ${sponsor.name} Plan (${sponsor.depositPlan.profit} / ${sponsor.depositPlan.duration})`;
+      }
+
+      renderSponsorSlide();
+
+      const modal = document.getElementById('sponsor-hub-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeSponsorHubModal() {
+      const modal = document.getElementById('sponsor-hub-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setSponsorSlide(index) { sponsorSlideIndex = Math.max(0, Math.min(2, index)); renderSponsorSlide(); }
+    function nextSponsorSlide() { sponsorSlideIndex = (sponsorSlideIndex + 1) % 3; renderSponsorSlide(); }
+    function prevSponsorSlide() { sponsorSlideIndex = (sponsorSlideIndex - 1 + 3) % 3; renderSponsorSlide(); }
+
+    function proceedFromSponsorHub() {
+      const sponsor = SPONSOR_HUBS[activeSponsorKey];
+      closeSponsorHubModal();
+      if (!sponsor) return;
+      const p = sponsor.depositPlan;
+      openDepositModalWithPlan(p.name, p.min, p.max, p.profit, p.duration);
+    }
+
+    function toggleMobileMenu(open) {
+      const drawer = document.getElementById('mobile-menu-drawer');
+      const overlay = document.getElementById('mobile-menu-overlay');
+      if (!drawer || !overlay) return;
+      drawer.classList.toggle('active', Boolean(open));
+      overlay.classList.toggle('active', Boolean(open));
+    }
+
+    function setSlide(index) {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.slide-dot');
+      if (!slides.length) return;
+      currentSlide = index;
+      slides.forEach((slide, i) => { slide.style.opacity = (i === currentSlide) ? '1' : '0'; });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('bg-red-600', i === currentSlide);
+        dot.classList.toggle('bg-white/40', i !== currentSlide);
+      });
+    }
+    function nextSlide() { const slides = document.querySelectorAll('.hero-slide'); if (slides.length) setSlide((currentSlide + 1) % slides.length); }
+    function prevSlide() { const slides = document.querySelectorAll('.hero-slide'); if (slides.length) setSlide((currentSlide - 1 + slides.length) % slides.length); }
+    setInterval(nextSlide, 5000);
+
+    function renderTeslaSlide() {
+      const slides = TESLA_MODEL_3_SLIDES.slice(0, 3);
+      const slide = slides[teslaSlideIndex] || slides[0];
+      if (!slide) return;
+      const img = document.getElementById('tesla-slide-img');
+      const badge = document.getElementById('tesla-slide-badge');
+      const title = document.getElementById('tesla-slide-title');
+      const counter = document.getElementById('tesla-slide-counter');
+      if (img) { img.src = slide.url; img.alt = slide.title; }
+      if (badge) badge.textContent = slide.badge;
+      if (title) title.textContent = slide.title;
+      if (counter) counter.textContent = `${teslaSlideIndex + 1} / ${slides.length}`;
+      for (let i = 0; i < 3; i++) {
+        const tab = document.getElementById(`tesla-tab-${i}`);
+        if (!tab) continue;
+        tab.className = i === teslaSlideIndex
+          ? 'py-2 px-3 rounded-xl font-bold bg-red-600 text-white border border-red-400/50 transition'
+          : 'py-2 px-3 rounded-xl font-bold bg-black/60 text-gray-300 border border-white/10 hover:border-red-500 transition';
+      }
+    }
+    function setTeslaSlide(index) { teslaSlideIndex = Math.max(0, Math.min(2, index)); renderTeslaSlide(); }
+    function nextTeslaSlide() { teslaSlideIndex = (teslaSlideIndex + 1) % 3; renderTeslaSlide(); }
+    function prevTeslaSlide() { teslaSlideIndex = (teslaSlideIndex - 1 + 3) % 3; renderTeslaSlide(); }
+    function openTopInvestorHub(name, min, max, profit, duration) {
+      pendingTopInvestorPlan = { name, min, max, profit, duration };
+      teslaSlideIndex = 0;
+      renderTeslaSlide();
+      const modal = document.getElementById('tesla-hub-modal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeTeslaHubModal() { const modal = document.getElementById('tesla-hub-modal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
+    function proceedFromTeslaHubToDeposit() {
+      const plan = pendingTopInvestorPlan || { name: 'Top Investor', min: 5000, max: 1000000, profit: '42%', duration: '98H / 62 Days' };
+      closeTeslaHubModal();
+      openDepositModalWithPlan(plan.name, plan.min, plan.max, plan.profit, plan.duration);
+    }
+
+    function openHowItWorksModal() { const m = document.getElementById('how-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeHowItWorksModal() { const m = document.getElementById('how-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    const samplePopups = [
+      { user: "Investor from London, UK", details: "Just deposited $2,500 in Pro Yield Plan" },
+      { user: "User from Frankfurt, GER", details: "Withdrew $1,200 ROI to USDT TRC20" },
+      { user: "Investor from Dubai, UAE", details: "Invested $5,000 in Aura Luxury Bay Resort" },
+      { user: "User from Toronto, CAN", details: "Purchased $500 Amazon Gift Card" }
+    ];
+    function triggerLivePopup() {
+      const pop = document.getElementById('live-popup-notification');
+      if (!pop) return;
+      const item = samplePopups[Math.floor(Math.random() * samplePopups.length)];
+      document.getElementById('popup-user').textContent = item.user;
+      document.getElementById('popup-details').textContent = item.details;
+      pop.classList.remove('translate-y-32', 'opacity-0'); pop.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(closeLivePopup, 5000);
+    }
+    function closeLivePopup() {
+      const pop = document.getElementById('live-popup-notification');
+      if (!pop) return;
+      pop.classList.remove('translate-y-0', 'opacity-100'); pop.classList.add('translate-y-32', 'opacity-0');
+    }
+    setInterval(triggerLivePopup, 14000);
+
+    function showSection(section) {
+      const landing = document.getElementById('landing-section');
+      const dashboard = document.getElementById('dashboard-section');
+      if (section === 'landing') {
+        landing.classList.remove('hidden'); dashboard.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (section === 'dashboard') {
+        if (!currentUser) return openAuthModal('login');
+        landing.classList.add('hidden'); dashboard.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        loadUserData(currentUser);
+      }
+    }
+
+    function switchDashTab(tab) {
+      ['overview', 'profile', 'referral'].forEach(t => document.getElementById(`dash-tab-${t}`).classList.add('hidden'));
+      document.getElementById(`dash-tab-${tab}`).classList.remove('hidden');
+    }
+
+    function scrollToHub(id) {
+      showSection('landing');
+      setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100);
+    }
+
+    function openAuthModal(mode = 'login') {
+      authMode = mode;
+      const modal = document.getElementById('auth-modal');
+      const msg = document.getElementById('auth-modal-msg');
+      if (msg) msg.textContent = '';
+      document.getElementById('auth-title').innerText = mode === 'register' ? "Create GROWTHMAX Account" : "Sign In to GROWTHMAX";
+      document.getElementById('auth-submit-btn').innerText = mode === 'register' ? "Register Account" : "Sign In";
+      document.getElementById('auth-toggle-text').innerText = mode === 'register' ? "Already have an account?" : "Don't have an account?";
+      document.getElementById('auth-toggle-btn').innerText = mode === 'register' ? "Sign In" : "Register Now";
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closeAuthModal() { const m = document.getElementById('auth-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function toggleAuthMode() { openAuthModal(authMode === 'login' ? 'register' : 'login'); }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value;
+      const password = document.getElementById('auth-password').value;
+      const msg = document.getElementById('auth-modal-msg');
+      msg.className = "text-xs text-red-400 text-center";
+      msg.textContent = "Processing authentication...";
+
+      if (authMode === 'register') {
+        const refParam = new URLSearchParams(window.location.search).get('ref') || null;
+        const { data, error } = await supabaseClient.auth.signUp({ email, password });
+        if (error) msg.textContent = error.message;
+        else if (data.user) {
+          const userRefCode = 'REF-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+          await supabaseClient.from('profiles').upsert([{ id: data.user.id, email, balance: 0.00, ref_balance: 0.00, ref_code: userRefCode, referred_by: refParam }]);
+          closeAuthModal(); loadUserData(data.user); showSection('dashboard');
+        }
+      } else {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) msg.textContent = error.message;
+        else if (data.user) { closeAuthModal(); loadUserData(data.user); showSection('dashboard'); }
+      }
+    }
+
+    async function loadUserData(user) {
+      if (!user) return;
+      currentUser = user;
+      const authContainer = document.getElementById('auth-buttons-container');
+      if (authContainer) {
+        authContainer.innerHTML = `<button onclick="showSection('dashboard')" class="px-4 py-2 text-xs font-bold text-white bg-red-950/60 border border-red-500/40 rounded-xl hover:border-red-400 transition flex items-center space-x-1"><i data-lucide="user" class="w-3.5 h-3.5 text-red-400"></i><span>${user.email.split('@')[0]}</span></button>`;
+        lucide.createIcons();
+      }
+      document.getElementById('user-email-display').textContent = user.email;
+      document.getElementById('profile-email').value = user.email;
+      const { data } = await supabaseClient.from('profiles').select('*').eq('id', user.id).single();
+      if (data) {
+        document.getElementById('user-balance').textContent = '$' + parseFloat(data.balance || 0).toFixed(2);
+        document.getElementById('user-ref-balance').textContent = '$' + parseFloat(data.ref_balance || 0).toFixed(2);
+        document.getElementById('profile-username').value = data.username || '';
+        document.getElementById('ref-link-input').value = `${window.location.origin}${window.location.pathname}?ref=${data.ref_code || ''}`;
+      }
+      loadDepositHistory(user.id);
+      loadGiftCardHistory(user.id);
+      loadReferralsList(user.id);
+    }
+
+    async function updateProfileUsername() {
+      if (!currentUser) return;
+      const usernameInput = document.getElementById('profile-username').value.trim();
+      const status = document.getElementById('username-status');
+      if (!usernameInput) { status.className = "text-xs text-red-400"; status.textContent = "Please enter a valid username."; return; }
+      status.className = "text-xs text-red-400 font-bold"; status.textContent = "Updating username...";
+      const { data: profile } = await supabaseClient.from('profiles').select('last_username_update, username').eq('id', currentUser.id).single();
+      if (profile?.username === usernameInput) { status.className = "text-xs text-white font-bold"; status.textContent = "Username is already set to this value."; return; }
+      if (profile?.last_username_update) {
+        const diffHours = (Date.now() - new Date(profile.last_username_update).getTime()) / (1000 * 60 * 60);
+        if (diffHours < 72) { status.textContent = `Username can only be updated once every 72 hours. Try again in ${Math.ceil(72 - diffHours)} hours.`; return; }
+      }
+      const { data: existingUser } = await supabaseClient.from('profiles').select('id').eq('username', usernameInput).neq('id', currentUser.id).maybeSingle();
+      if (existingUser) { status.textContent = "Username is already taken. Please choose another."; return; }
+      const { error } = await supabaseClient.from('profiles').update({ username: usernameInput, last_username_update: new Date().toISOString() }).eq('id', currentUser.id);
+      if (error) status.textContent = error.message;
+      else { status.className = "text-xs text-white font-bold"; status.textContent = "Username updated successfully!"; }
+    }
+
+    async function loadReferralsList(userId) {
+      const container = document.getElementById('referrals-list');
+      const { data: profile } = await supabaseClient.from('profiles').select('ref_code').eq('id', userId).single();
+      if (profile?.ref_code) {
+        const { data: referrals } = await supabaseClient.from('profiles').select('email, created_at').eq('referred_by', profile.ref_code);
+        if (referrals && referrals.length > 0) {
+          container.innerHTML = referrals.map(r => `<div class="p-3 bg-black border border-white/10 rounded-xl flex justify-between"><span class="font-mono text-red-300">${r.email}</span><span class="text-gray-400 text-[10px]">${new Date(r.created_at).toLocaleDateString()}</span></div>`).join('');
+          return;
+        }
+      }
+      container.innerHTML = `<p class="text-gray-400">No referred users registered under your link yet.</p>`;
+    }
+
+    async function loadDepositHistory(userId) {
+      const { data } = await supabaseClient.from('deposits').select('*').eq('user_id', userId).order('created_at', { ascending: false });
+      const container = document.getElementById('deposit-history');
+      if (data && data.length > 0) {
+        container.innerHTML = data.map(d => `<div class="p-2.5 bg-black border border-white/10 rounded-xl flex justify-between text-xs"><span>$${parseFloat(d.amount).toFixed(2)} (${d.plan_name || 'Deposit'})</span><span class="uppercase font-bold ${d.status === 'approved' ? 'text-red-400' : 'text-yellow-400'}">${d.status}</span></div>`).join('');
+      } else container.innerHTML = `<p class="text-gray-400">No deposits found.</p>`;
+    }
+
+    async function loadGiftCardHistory(userId) {
+      const { data } = await supabaseClient.from('giftcard_orders').select('*').eq('user_id', userId).order('created_at', { ascending: false });
+      const container = document.getElementById('giftcard-history');
+      if (data && data.length > 0) {
+        container.innerHTML = data.map(g => `<div class="p-2.5 bg-black border border-white/10 rounded-xl flex justify-between text-xs"><span>${g.card_title} ($${parseFloat(g.amount).toFixed(2)})</span><span class="font-mono text-purple-300">${g.voucher_code}</span></div>`).join('');
+      } else container.innerHTML = `<p class="text-gray-400">No gift card orders logged.</p>`;
+    }
+
+    function openGiftCardCheckout(title) {
+      if (!currentUser) return openAuthModal('login');
+      currentGiftCardTitle = title;
+      document.getElementById('gc-selected-title').value = title;
+      document.getElementById('gc-modal-msg').textContent = '';
+      document.getElementById('giftcard-modal').classList.remove('hidden'); document.getElementById('giftcard-modal').classList.add('flex');
+    }
+    function closeGiftCardModal() { document.getElementById('giftcard-modal').classList.add('hidden'); document.getElementById('giftcard-modal').classList.remove('flex'); }
+    async function processGiftCardPurchase() {
+      const amount = parseFloat(document.getElementById('gc-amount').value);
+      const msg = document.getElementById('gc-modal-msg');
+      const { data: profile } = await supabaseClient.from('profiles').select('balance').eq('id', currentUser.id).single();
+      const currentBal = parseFloat(profile?.balance || 0);
+      if (currentBal < amount) { msg.className = "text-xs text-red-400 font-bold"; msg.textContent = `Insufficient balance ($${currentBal.toFixed(2)} available).`; return; }
+      const voucherCode = 'GC-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+      await supabaseClient.from('profiles').update({ balance: currentBal - amount }).eq('id', currentUser.id);
+      await supabaseClient.from('giftcard_orders').insert([{ user_id: currentUser.id, user_email: currentUser.email, card_title: currentGiftCardTitle, amount, voucher_code: voucherCode, status: 'completed' }]);
+      msg.className = "text-xs text-white font-bold"; msg.textContent = `Voucher Code: ${voucherCode}`;
+      setTimeout(() => { closeGiftCardModal(); loadUserData(currentUser); }, 2000);
+    }
+
+    function investRealEstate(propertyName, minVal) { openDepositModalWithPlan(`Real Estate: ${propertyName}`, minVal, 50000, '12.5%', '12 Months'); }
+    function openDepositModal() { if (!currentUser) return openAuthModal('login'); const m = document.getElementById('deposit-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function openDepositModalWithPlan(name, min, max, profit, duration) { openDepositModal(); selectPlan(name, min, max, profit, duration); }
+    function closeDepositModal() { const m = document.getElementById('deposit-modal'); m.classList.add('hidden'); m.classList.remove('flex'); backToStep1(); }
+    function selectPlan(name, min, max, profit, duration) {
+      activePlan = { name, min, max, profit, duration };
+      document.getElementById('selected-plan-title').textContent = `${name} (${profit} / ${duration})`;
+      document.getElementById('deposit-amount').value = min;
+      document.getElementById('deposit-step-1').classList.add('hidden'); document.getElementById('deposit-step-2').classList.remove('hidden');
+      updateWalletDisplay();
+    }
+    function backToStep1() { document.getElementById('deposit-step-1').classList.remove('hidden'); document.getElementById('deposit-step-2').classList.add('hidden'); document.getElementById('deposit-msg').textContent = ''; }
+    function updateWalletDisplay() { document.getElementById('wallet-address-display').textContent = WALLETS[document.getElementById('payment-method').value]; }
+    async function submitDeposit() {
+      const amount = parseFloat(document.getElementById('deposit-amount').value);
+      const method = document.getElementById('payment-method').value;
+      const hash = document.getElementById('txn-hash').value;
+      const msg = document.getElementById('deposit-msg');
+      if (!amount || amount < activePlan.min) { msg.className = "text-xs text-red-400 font-bold"; msg.textContent = `Minimum amount for this plan is $${activePlan.min}`; return; }
+      const { error } = await supabaseClient.from('deposits').insert([{ user_id: currentUser.id, user_email: currentUser.email, plan_name: activePlan.name, amount, payment_method: method, txn_hash: hash || 'Pending Verification', status: 'pending' }]);
+      if (error) { msg.className = "text-xs text-red-400 font-bold"; msg.textContent = error.message; }
+      else { msg.className = "text-xs text-white font-bold"; msg.textContent = "Deposit Submitted Successfully!"; setTimeout(() => { closeDepositModal(); loadUserData(currentUser); }, 1500); }
+    }
+
+    async function submitWithdrawal() {
+      const amount = parseFloat(document.getElementById('withdraw-amount').value);
+      const address = document.getElementById('withdraw-address').value.trim();
+      const msg = document.getElementById('withdraw-msg');
+      if (!amount || amount < 10 || !address) { msg.className = "text-xs text-red-400"; msg.textContent = 'Enter valid withdrawal details (Minimum $10).'; return; }
+      const { data: profile } = await supabaseClient.from('profiles').select('balance').eq('id', currentUser.id).single();
+      if (parseFloat(profile?.balance || 0) < amount) { msg.className = "text-xs text-red-400"; msg.textContent = 'Insufficient account balance.'; return; }
+      const { error } = await supabaseClient.from('withdrawals').insert([{ user_id: currentUser.id, user_email: currentUser.email, amount, wallet_address: address, status: 'pending' }]);
+      if (error) { msg.className = "text-xs text-red-400"; msg.textContent = error.message; }
+      else { msg.className = "text-xs text-white font-bold"; msg.textContent = 'Withdrawal request submitted successfully!'; document.getElementById('withdraw-amount').value = ''; document.getElementById('withdraw-address').value = ''; }
+    }
+
+    function openPromoModal() { handleClaimBonusClick(); }
+    async function handleClaimBonusClick() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (!session) { openAuthModal('login'); return; }
+      showSection('dashboard'); openBonusHubModal();
+    }
+    function openBonusHubModal() { document.getElementById('bonusHubModal')?.classList.remove('hidden'); }
+    function closeBonusHubModal() { document.getElementById('bonusHubModal')?.classList.add('hidden'); }
+    function selectBonusOption(tierType) {
+      closeBonusHubModal();
+      if (tierType === '500_bonus') openCasinoCounterModal();
+      else if (tierType === 'year_end') openAlertModal("🎄 Year End Promo Offer", "COMING SOON!", "Year End Promo Offer Is Around the corner, keep investing to gain access to this offer once it's out.");
+      else if (tierType === 'top_investor') openAlertModal("👑 Top Investor's Bonus", "Requirement Notice", "Your account threshold hasn't met the requirements for this offer, kindly invest in any of our dedicated plans to activate this feature, a minimum of $100 is preferable to start the activation process.");
+    }
+
+    function openCasinoCounterModal() {
+      const modal = document.getElementById('dynamicFeedbackModal');
+      const contentArea = document.getElementById('modalDynamicContent');
+      if (!modal || !contentArea) return;
+      contentArea.innerHTML = `<div class="relative overflow-hidden p-8 rounded-3xl bg-gradient-to-br from-gray-950 via-gray-900 to-red-950/60 border border-red-500/40 text-center shadow-2xl"><div class="relative z-10"><span class="px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-semibold uppercase tracking-wider">Processing Reward</span><h3 class="text-gray-300 text-sm mt-4 uppercase tracking-widest font-medium">Unlocking Bonus</h3><div id="casinoNumberDisplay" class="text-4xl sm:text-6xl font-black text-white tracking-wider my-6 font-mono">$1</div><p class="text-gray-400 text-xs">Synchronizing secure transactional ledger...</p></div></div>`;
+      modal.classList.remove('hidden');
+      let currentVal = 1, targetVal = 500;
+      const counterInterval = setInterval(() => {
+        currentVal += targetVal / 50;
+        if (currentVal >= targetVal) {
+          currentVal = targetVal; clearInterval(counterInterval);
+          setTimeout(() => {
+            contentArea.innerHTML = `<div class="relative overflow-hidden p-8 rounded-3xl bg-gradient-to-br from-gray-950 via-gray-900 to-red-950/60 border border-green-500/40 text-center shadow-2xl"><div class="w-16 h-16 bg-green-500/20 border border-green-500/40 rounded-full flex items-center justify-center mx-auto mb-4 text-green-400 text-2xl font-bold">✓</div><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-semibold uppercase tracking-wider">Claim Successful</span><h3 class="text-xl sm:text-2xl font-extrabold text-white mt-3">You have successfully claimed $500</h3><p class="text-gray-300 text-xs sm:text-sm mt-2 leading-relaxed">Your balance would be updated immediately. Thank you for choosing us!</p><button onclick="closeFeedbackModal()" class="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-red-500 text-white font-bold text-sm">Got It</button></div>`;
+          }, 500);
+        }
+        const display = document.getElementById('casinoNumberDisplay');
+        if (display) display.innerText = `$${Math.floor(currentVal)}`;
+      }, 60);
+    }
+
+    function openAlertModal(title, badge, message) {
+      const modal = document.getElementById('dynamicFeedbackModal');
+      const contentArea = document.getElementById('modalDynamicContent');
+      if (!modal || !contentArea) return;
+      contentArea.innerHTML = `<div class="relative overflow-hidden p-8 rounded-3xl bg-gradient-to-br from-gray-950 via-gray-900 to-red-950/60 border border-red-500/40 text-center shadow-2xl"><span class="px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-semibold uppercase tracking-wider">${badge}</span><h3 class="text-xl sm:text-2xl font-extrabold text-white mt-3">${title}</h3><p class="text-gray-300 text-xs sm:text-sm mt-3 leading-relaxed">${message}</p><button onclick="closeFeedbackModal()" class="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-red-500 text-white font-bold text-sm">Understood</button></div>`;
+      modal.classList.remove('hidden');
+    }
+    function closeFeedbackModal() { document.getElementById('dynamicFeedbackModal')?.classList.add('hidden'); }
+    function closeDynamicModal() { closeFeedbackModal(); }
+
+    async function loadDashboardBalances(userId) {
+      const { data: profile, error } = await supabaseClient.from('growthmax_profiles').select('investment_balance, recovered_funds').eq('id', userId).single();
+      if (error) return;
+      const recoveredDisplay = document.getElementById('recoveredBalanceDisplay');
+      if (recoveredDisplay) recoveredDisplay.textContent = `$${Number(profile?.recovered_funds || 0).toLocaleString()}`;
+    }
+
+    async function initiateAutoRecovery() {
+      const { data: { session }, error: sessionError } = await supabaseClient.auth.getSession();
+      if (!session || sessionError) { alert('Please sign in to access the Auto-Recovery Hub.'); openAuthModal('login'); return; }
+      const userId = session.user.id;
+      const { data: profile } = await supabaseClient.from('growthmax_profiles').select('investment_balance').eq('id', userId).single();
+      if (!profile || Number(profile.investment_balance || 0) <= 0) { alert('Notice: Active investor status required. Please make an investment with Growthmax Investment Company before opening a recovery file.'); return; }
+      openRecoverySimulationModal(userId);
+    }
+
+    function openRecoverySimulationModal(userId) {
+      const modal = document.getElementById('dynamicFeedbackModal');
+      const content = document.getElementById('modalDynamicContent');
+      if (!modal || !content) return;
+      content.innerHTML = `<div class="bg-gray-900 border border-blue-500/50 rounded-2xl p-6 text-center shadow-2xl"><h3 class="text-xl font-bold text-blue-400 mb-2">Asset Trace Active</h3><p id="recoveryStatusText" class="text-gray-300 text-sm mb-4">Initializing secure international tracking protocol...</p><div class="w-full bg-gray-800 rounded-full h-2.5 mb-4 overflow-hidden"><div id="recoveryProgressBar" class="bg-blue-500 h-2.5 w-1/4 transition-all duration-700"></div></div><div id="recoveryResultBox" class="hidden text-green-400 font-bold text-sm mb-4"></div><button onclick="closeDynamicModal()" id="closeRecoveryBtn" class="px-5 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-xl text-sm transition">Close</button></div>`;
+      modal.classList.remove('hidden');
+      setTimeout(() => { const t = document.getElementById('recoveryStatusText'), b = document.getElementById('recoveryProgressBar'); if (t) t.textContent = "Contacting partner agencies & generating auto-recovery file..."; if (b) b.style.width = "60%"; }, 1500);
+      setTimeout(() => { const t = document.getElementById('recoveryStatusText'), b = document.getElementById('recoveryProgressBar'); if (t) t.textContent = "Target entities located. Recovering funds..."; if (b) b.style.width = "90%"; }, 3000);
+      setTimeout(async () => {
+        const b = document.getElementById('recoveryProgressBar'), t = document.getElementById('recoveryStatusText'), box = document.getElementById('recoveryResultBox');
+        if (b) b.style.width = "100%";
+        const recoveredAmount = 2500;
+        await supabaseClient.from('growthmax_profiles').update({ recovered_funds: recoveredAmount, updated_at: new Date().toISOString() }).eq('id', userId);
+        if (t) t.classList.add('hidden');
+        if (box) { box.innerHTML = `Recovered & Credited: $${recoveredAmount.toLocaleString()}!`; box.classList.remove('hidden'); }
+        loadDashboardBalances(userId);
+      }, 4500);
+    }
+
+    function copyRefLink() {
+      const input = document.getElementById('ref-link-input');
+      input.select(); navigator.clipboard.writeText(input.value);
+      document.getElementById('copy-msg').textContent = "Referral link copied!";
+      setTimeout(() => document.getElementById('copy-msg').textContent = "", 3000);
+    }
+
+    async function signOutUser() { await supabaseClient.auth.signOut(); currentUser = null; window.location.reload(); }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      setPreloaderStatus('Loading hubs & partner feeds...');
+      applyAffiliateImages();
+      initAffiliateObserver();
+      renderSponsorColumns();
+      renderTeslaSlide();
+      renderIPhone18Feature();
+      try {
+        const { data: { user } } = await supabaseClient.auth.getUser();
+        if (user) await loadUserData(user);
+        supabaseClient.auth.onAuthStateChange((event, session) => { if (session?.user) loadUserData(session.user); });
+      } finally {
+        setPreloaderStatus('Ready');
+        setTimeout(hideGrowthmaxPreloader, 180);
+      }
+    });
+  </script>
+
+  <!-- Smartsupp Live Chat script -->
+  <script type="text/javascript">
+    var _smartsupp = _smartsupp || {};
+    _smartsupp.key = 'abb986693f93036339d3b0ded02ecf4b511c05fa';
+    window.smartsupp||(function(d) {
+      var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+      s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+      c.type='text/javascript';c.charset='utf-8';c.async=true;
+      c.src='https://www.smartsupp.com/loader.js?';s.parentNode.insertBefore(c,s);
+    })(document);
+  </script>
+  <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
 </body>
 </html>

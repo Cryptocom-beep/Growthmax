@@ -294,6 +294,19 @@
     .sponsor-card-trustwallet { background: linear-gradient(160deg, rgba(8, 22, 46, 0.96) 0%, rgba(6, 11, 24, 0.98) 100%); border-color: rgba(51, 117, 187, 0.45); }
     .sponsor-card-elon { background: linear-gradient(160deg, rgba(24, 8, 14, 0.96) 0%, rgba(7, 7, 10, 0.98) 100%); border-color: rgba(232, 33, 39, 0.45); }
     .sponsor-card-amazon { background: linear-gradient(160deg, rgba(35, 47, 62, 0.92) 0%, rgba(19, 26, 34, 0.98) 100%); border-color: rgba(255, 153, 0, 0.5); }
+
+    /* Dedicated London HQ Wide & Long Media Frames */
+    .london-hq-media-box {
+      width: 100%;
+      min-height: 460px;
+      height: 560px;
+      max-height: 75vh;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: #09050e;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
   </style>
 </head>
 <body class="text-gray-100 min-h-screen font-sans antialiased flex flex-col justify-between overflow-x-hidden relative">
@@ -353,7 +366,7 @@
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center space-x-6 text-xs font-semibold text-gray-200">
+      <nav class="hidden md:flex items-center space-x-5 text-xs font-semibold text-gray-200">
         <button onclick="showSection('landing')" class="hover:text-red-400 transition">Home</button>
         <button onclick="scrollToHub('about')" class="hover:text-red-400 transition">About Us</button>
         <button onclick="scrollToHub('executives')" class="hover:text-red-400 transition text-red-300 font-bold">Executive Board</button>
@@ -363,6 +376,7 @@
         <button onclick="scrollToHub('realestate')" class="hover:text-red-400 transition text-red-300 font-bold">Real Estate</button>
         <button onclick="scrollToHub('giftcards')" class="hover:text-red-400 transition text-white font-bold">Gift Cards</button>
         <button onclick="scrollToHub('faq')" class="hover:text-red-400 transition">FAQ</button>
+        <button onclick="scrollToHub('london-hq')" class="hover:text-red-400 transition text-red-300 font-bold">London HQ</button>
         <button onclick="openHowItWorksModal()" class="hover:text-red-400 transition flex items-center space-x-1 text-red-300">
           <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
           <span>How It Works</span>
@@ -442,6 +456,10 @@
       <button onclick="scrollToHub('faq'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800/60 hover:text-white transition">
         <i data-lucide="help-circle" class="w-5 h-5 text-cyan-400"></i>
         <span class="font-medium">FAQ</span>
+      </button>
+      <button onclick="scrollToHub('london-hq'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-red-300 hover:bg-gray-800/60 hover:text-white transition">
+        <i data-lucide="map-pin" class="w-5 h-5 text-red-400"></i>
+        <span class="font-medium">London HQ</span>
       </button>
       <button onclick="showSection('dashboard'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800/60 hover:text-white transition">
         <i data-lucide="layout-dashboard" class="w-5 h-5 text-indigo-400"></i>
@@ -1016,6 +1034,107 @@
       </div>
     </section>
 
+    <!-- DEDICATED LONDON HQ & HERITAGE SPACE (AFTER FAQ) -->
+    <section id="london-hq" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 reveal-on-scroll">
+      <div class="glass-card-3d rounded-3xl border border-red-500/35 p-8 sm:p-12 lg:p-14 shadow-2xl space-y-10">
+        <!-- Header & 5-Year Origin Badges -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/10 pb-8">
+          <div class="space-y-2 max-w-4xl">
+            <span class="text-xs font-black uppercase tracking-widest text-red-400">London Headquarters • 5-Year Heritage &amp; Origin</span>
+            <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+              Canary Wharf, London — HQ &amp; Origin of Growthmax Investment Company
+            </h2>
+            <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+              For <strong class="text-white">5 years (2021–2026)</strong>, <strong class="text-red-300">Growthmax Investment Company</strong> has been headquartered in <strong class="text-white">Canary Wharf, London, United Kingdom</strong>—the town-scale financial district where our corporate architecture, institutional partnerships, and multi-asset operations originated.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <span class="px-4 py-2 rounded-xl bg-red-600/20 border border-red-500/40 text-red-200 text-xs font-black uppercase tracking-wider">
+              Est. 2021 • 5 Years
+            </span>
+            <span class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-black uppercase tracking-wider">
+              London, UK
+            </span>
+          </div>
+        </div>
+
+        <!-- Wide & Long Media Spaces (Image + Video) -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+          <figure class="space-y-3">
+            <div class="london-hq-media-box relative">
+              <img
+                src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/1feffb7650de15d22c6a08905fc4ab6b.jpg"
+                alt="Canary Wharf, London — Growthmax Investment Company Headquarters"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-5 flex items-end justify-between gap-4">
+                <div>
+                  <span class="text-[10px] font-black uppercase tracking-widest text-red-400">Town Architecture</span>
+                  <figcaption class="text-sm sm:text-base font-bold text-white">Canary Wharf District, London E14</figcaption>
+                </div>
+                <span class="text-[11px] font-mono text-gray-300 shrink-0">HQ Origin</span>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="space-y-3">
+            <div class="london-hq-media-box relative">
+              <video
+                src="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/4b74acd3-27cc-448a-838b-957e34aaacd0.mp4"
+                poster="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/1feffb7650de15d22c6a08905fc4ab6b.jpg"
+                autoplay
+                loop
+                muted
+                playsinline
+                controls
+                preload="metadata"
+                class="w-full h-full object-cover"
+              ></video>
+              <div class="absolute inset-x-0 top-0 pointer-events-none bg-gradient-to-b from-black/75 to-transparent p-4 flex items-center justify-between">
+                <span class="text-[10px] font-black uppercase tracking-widest text-red-300">London HQ Motion Reel</span>
+                <span class="text-[10px] font-mono text-gray-200 bg-black/50 px-2.5 py-0.5 rounded-full">5 Years in London</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <!-- Heritage & 5-Year Origin Narrative -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
+          <div class="lg:col-span-8 space-y-5 text-sm text-gray-300 leading-relaxed">
+            <h3 class="text-2xl font-black text-white">Heritage of Canary Wharf, London &amp; Our 5-Year Foundation</h3>
+            <p>
+              Set along the River Thames in East London's Isle of Dogs, <strong class="text-white">Canary Wharf</strong> carries a distinctive maritime and commercial heritage. Originally shaped by the West India Docks—built at the turn of the 19th century to handle global trade, sugar, timber, and commodity flows entering Britain—the district evolved over the late 20th and early 21st centuries into one of <strong class="text-red-300">London's</strong> premier financial and corporate towns.
+            </p>
+            <p>
+              That legacy of cross-border settlement, glass-and-steel towers, and high-density connectivity is the exact environment where <strong class="text-white">Growthmax Investment Company</strong> was established <strong class="text-white">5 years ago</strong>. Operating from this <strong class="text-red-300">London headquarters</strong> anchored our early quantitative yield research, institutional compliance standards, and commercial real estate acquisition desk before expanding our digital investor portal globally.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 rounded-2xl bg-black/65 border border-white/10 p-6 space-y-4 text-xs">
+            <h4 class="text-sm font-black uppercase tracking-wider text-red-400">Corporate Record</h4>
+            <div class="space-y-3 divide-y divide-white/10">
+              <div class="pt-2 first:pt-0 flex justify-between gap-3">
+                <span class="text-gray-400">Entity</span>
+                <span class="text-white font-bold text-right">Growthmax Investment Company</span>
+              </div>
+              <div class="pt-3 flex justify-between gap-3">
+                <span class="text-gray-400">Town &amp; City</span>
+                <span class="text-white font-bold text-right">Canary Wharf, London</span>
+              </div>
+              <div class="pt-3 flex justify-between gap-3">
+                <span class="text-gray-400">Tenure</span>
+                <span class="text-red-300 font-bold text-right">5 Years (2021–2026)</span>
+              </div>
+              <div class="pt-3 flex justify-between gap-3">
+                <span class="text-gray-400">Role</span>
+                <span class="text-white font-bold text-right">Global HQ &amp; Origin</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Privacy Policy Section -->
     <section id="privacy" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pt-8 reveal-on-scroll">
       <div class="glass-card-3d p-8 rounded-2xl border border-white/10 space-y-4 text-xs text-gray-300 leading-relaxed">
@@ -1574,6 +1693,7 @@
           <button onclick="scrollToHub('partnerships')" class="hover:text-white">Partners</button>
           <button onclick="scrollToHub('realestate')" class="hover:text-white">Real Estate</button>
           <button onclick="scrollToHub('faq')" class="hover:text-white">FAQ</button>
+          <button onclick="scrollToHub('london-hq')" class="hover:text-white">London HQ</button>
           <button onclick="scrollToHub('privacy')" class="hover:text-white">Privacy Policy</button>
           <button onclick="alert('Risk Disclaimer: Cryptocurrency investments and commercial real estate fractional trading carry inherent market risk. Always invest within your risk tolerance limits.')" class="hover:text-white">Risk Disclaimer</button>
         </div>

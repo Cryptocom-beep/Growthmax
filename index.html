@@ -5,24 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Growthmax - Cryptocurrency Yield & Real Estate Hub</title>
 
-  <!-- SEO, Open Graph (WhatsApp / Facebook) & Twitter Preview Tags -->
+  <!-- Social & Link Preview Metadata -->
   <meta name="description" content="Maximize returns with multi-chain yield arbitrage, commercial real estate portfolios, and instant global gift card checkout directly from earnings.">
-  <link rel="canonical" href="https://cryptocom-beep.github.io/Growthmax/">
-
-  <meta property="og:site_name" content="Growthmax">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://cryptocom-beep.github.io/Growthmax/">
   <meta property="og:title" content="Growthmax - Cryptocurrency Yield & Real Estate Hub">
   <meta property="og:description" content="Maximize returns with multi-chain yield arbitrage, commercial real estate portfolios, and instant global gift card checkout directly from earnings.">
   <meta property="og:image" content="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/file_0000000097209210aae0998d257d452d.png">
   <meta property="og:image:secure_url" content="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/file_0000000097209210aae0998d257d452d.png">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Growthmax Investment Platform banner">
-
+  <meta property="og:image:alt" content="Growthmax Cryptocurrency Yield and Real Estate Hub Preview">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Growthmax - Cryptocurrency Yield & Real Estate Hub">
   <meta name="twitter:description" content="Maximize returns with multi-chain yield arbitrage, commercial real estate portfolios, and instant global gift card checkout directly from earnings.">
   <meta name="twitter:image" content="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/file_0000000097209210aae0998d257d452d.png">
+  <link rel="icon" type="image/png" href="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/file_0000000097209210aae0998d257d452d.png">
+  <link rel="apple-touch-icon" href="https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/file_0000000097209210aae0998d257d452d.png">
 
   <!-- Tailwind CSS, Supabase JS, Lucide Icons & Animate.css -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -2237,6 +2234,7 @@
       setTimeout(() => { preloader.remove(); }, 500);
     }
 
+    /* Safety fallback so preloader never hangs on slow networks or external scripts */
     setTimeout(hideGrowthmaxPreloader, 4500);
     window.addEventListener('load', () => {
       setPreloaderStatus('Ready');
@@ -2251,6 +2249,7 @@
       lastScrollY = y;
     }, { passive: true });
 
+    /* Bidirectional Auto-Reanimating Scroll Observer for All Hubs & Slide Elements */
     const scrollObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         const el = entry.target;
@@ -2265,6 +2264,7 @@
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal-on-scroll').forEach(el => scrollObserver.observe(el));
 
+    /* Growthmax Affiliate Partnership — Bidirectional Auto-Slide (No Button Needed) */
     function applyAffiliateImages() {
       AFFILIATE_PARTNERSHIP_IMAGES.slice(0, 3).forEach((url, idx) => {
         const img = document.getElementById(`affiliate-img-${idx}`);
@@ -2314,6 +2314,7 @@
       obs.observe(container);
     }
 
+    /* Apple iPhone 18 Pro Max Interactive Feature Toggle */
     const IPHONE18_FEATURES = [
       {
         badge: '3rd Plan Exclusive • Click Phone',

@@ -120,6 +120,30 @@
       transform: translateY(0);
     }
 
+    /* One-click copy wrapper for JSON / code blocks */
+    .gm-code-wrap {
+      position: relative;
+    }
+    .gm-copy-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      z-index: 5;
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.5rem;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(220, 38, 38, 0.25);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .gm-copy-btn:hover {
+      background: rgba(220, 38, 38, 0.55);
+      color: #ffffff;
+    }
+
     /* Google Translate Dropdown Override */
     #google_translate_element select {
       background-color: #111827 !important;
@@ -487,6 +511,7 @@
         <button onclick="scrollToHub('giftcards')" class="hover:text-red-400 transition text-white font-bold">Gift Cards</button>
         <button onclick="scrollToHub('faq')" class="hover:text-red-400 transition">FAQ</button>
         <button onclick="scrollToHub('london-hq')" class="hover:text-red-400 transition text-red-300 font-bold">London HQ</button>
+        <button onclick="openBonusHubModal()" class="hover:text-amber-300 transition text-amber-300 font-bold">Bonus Hub</button>
         <button onclick="openHowItWorksModal()" class="hover:text-red-400 transition flex items-center space-x-1 text-red-300">
           <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
           <span>How It Works</span>
@@ -559,6 +584,9 @@
       </button>
       <button onclick="scrollToHub('london-hq'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-red-300 hover:bg-gray-800/60 hover:text-white transition">
         <i data-lucide="map-pin" class="w-5 h-5 text-red-400"></i><span class="font-medium">London HQ</span>
+      </button>
+      <button onclick="openBonusHubModal(); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-amber-300 hover:bg-gray-800/60 hover:text-white transition">
+        <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i><span class="font-medium">Bonus Hub</span>
       </button>
       <button onclick="showSection('dashboard'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800/60 hover:text-white transition">
         <i data-lucide="layout-dashboard" class="w-5 h-5 text-indigo-400"></i><span class="font-medium">Dashboard</span>
@@ -1084,6 +1112,7 @@
         <button id="dash-btn-overview" onclick="switchDashTab('overview')" class="px-3 py-1.5 rounded-xl bg-red-600/30 text-white border border-red-500/40 font-bold">Overview</button>
         <button id="dash-btn-profile" onclick="switchDashTab('profile')" class="px-3 py-1.5 rounded-xl bg-black/60 text-gray-300 hover:text-white font-bold border border-white/10">Profile Hub</button>
         <button id="dash-btn-referral" onclick="switchDashTab('referral')" class="px-3 py-1.5 rounded-xl bg-purple-950/60 text-purple-200 border border-purple-500/40 font-bold">Referral Hub</button>
+        <button onclick="openBonusHubModal()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-200 border border-amber-400/40 font-bold">Bonus Hub</button>
         <button onclick="signOutUser()" class="px-3 py-1.5 bg-red-950/80 border border-red-500/40 text-red-300 rounded-xl font-bold hover:bg-red-600 hover:text-white transition">Log Out</button>
       </div>
     </div>
@@ -1824,6 +1853,29 @@
       }
     }
 
+    function enhanceCodeAndJsonCopyButtons(root = document) {
+      root.querySelectorAll('pre').forEach((pre) => {
+        if (pre.dataset.gmCopyReady === '1') return;
+        pre.dataset.gmCopyReady = '1';
+        const wrap = document.createElement('div');
+        wrap.className = 'gm-code-wrap';
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gm-copy-btn';
+        btn.textContent = 'Copy';
+        btn.addEventListener('click', async () => {
+          const raw = (pre.innerText || pre.textContent || '').trim();
+          await gmCopyText(raw, 'Code / JSON');
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
     function copyDepositWallet() {
       const addr = document.getElementById('wallet-address-display')?.textContent?.trim() || '';
       gmCopyText(addr, 'Wallet address');
@@ -2395,24 +2447,140 @@
       else if (tierType === 'top_investor') openAlertModal("👑 Top Investor's Bonus", "Requirement Notice", "Your account threshold hasn't met the requirements for this offer, kindly invest in any of our dedicated plans to activate this feature, a minimum of $100 is preferable to start the activation process.");
     }
 
-    function openCasinoCounterModal() {
+    function openAlreadyClaimedBonusHub(balance = null) {
       const modal = document.getElementById('dynamicFeedbackModal');
       const contentArea = document.getElementById('modalDynamicContent');
       if (!modal || !contentArea) return;
-      contentArea.innerHTML = `<div class="relative overflow-hidden p-8 rounded-3xl bg-gradient-to-br from-gray-950 via-gray-900 to-red-950/60 border border-red-500/40 text-center shadow-2xl"><div class="relative z-10"><span class="px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-semibold uppercase tracking-wider">Processing Reward</span><h3 class="text-gray-300 text-sm mt-4 uppercase tracking-widest font-medium">Unlocking Bonus</h3><div id="casinoNumberDisplay" class="text-4xl sm:text-6xl font-black text-white tracking-wider my-6 font-mono">$1</div><p class="text-gray-400 text-xs">Synchronizing secure transactional ledger...</p></div></div>`;
+
+      const balText = balance !== null && !Number.isNaN(Number(balance))
+        ? `$${Number(balance).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+        : null;
+
+      contentArea.innerHTML = `
+        <div class="relative overflow-hidden p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-gray-950 via-gray-900 to-red-950/60 border border-amber-400/45 text-center shadow-2xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+            Bonus Hub • One-Time Limit
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black text-white">$500 Bonus Already Claimed</h3>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            Your profile shows this one-time <strong class="text-white">$500 welcome bonus</strong> has already been credited.
+            Invest in our <strong class="text-red-300">Yield Plans</strong> to earn compounding returns and unlock more benefits.
+          </p>
+          ${balText ? `
+            <div class="px-4 py-2.5 rounded-2xl bg-black/60 border border-white/10 text-xs text-gray-300 flex items-center justify-between">
+              <span>Current Balance</span>
+              <span class="font-mono font-black text-emerald-300">${balText}</span>
+            </div>
+          ` : ''}
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <button
+              type="button"
+              onclick="closeFeedbackModal(); scrollToHub('services');"
+              class="flex-1 py-3 px-4 rounded-xl btn-3d-red text-white font-bold text-xs sm:text-sm"
+            >
+              Explore Yield Plans
+            </button>
+            <button
+              type="button"
+              onclick="closeFeedbackModal()"
+              class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-gray-200 font-bold text-xs sm:text-sm"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      `;
       modal.classList.remove('hidden');
-      let currentVal = 1, targetVal = 500;
-      const counterInterval = setInterval(() => {
-        currentVal += targetVal / 50;
-        if (currentVal >= targetVal) {
-          currentVal = targetVal; clearInterval(counterInterval);
-          setTimeout(() => {
-            contentArea.innerHTML = `<div class="relative overflow-hidden p-8 rounded-3xl bg-gradient-to-br from-gray-950 via-gray-900 to-red-950/60 border border-green-500/40 text-center shadow-2xl"><div class="w-16 h-16 bg-green-500/20 border border-green-500/40 rounded-full flex items-center justify-center mx-auto mb-4 text-green-400 text-2xl font-bold">✓</div><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-semibold uppercase tracking-wider">Claim Successful</span><h3 class="text-xl sm:text-2xl font-extrabold text-white mt-3">You have successfully claimed $500</h3><p class="text-gray-300 text-xs sm:text-sm mt-2 leading-relaxed">Your balance would be updated immediately. Thank you for choosing us!</p><button onclick="closeFeedbackModal()" class="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-red-500 text-white font-bold text-sm">Got It</button></div>`;
-          }, 500);
-        }
-        const display = document.getElementById('casinoNumberDisplay');
-        if (display) display.innerText = `$${Math.floor(currentVal)}`;
-      }, 60);
+    }
+
+    async function openCasinoCounterModal() {
+      const modal = document.getElementById('dynamicFeedbackModal');
+      const contentArea = document.getElementById('modalDynamicContent');
+      if (!modal || !contentArea) return;
+
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (!session?.user) {
+        openAuthModal('login');
+        return;
+      }
+      currentUser = session.user;
+
+      // Fast profile pre-check (RPC still enforces the atomic lock)
+      const { data: existingProfile } = await supabaseClient
+        .from('profiles')
+        .select('balance, welcome_bonus_claimed')
+        .eq('id', currentUser.id)
+        .maybeSingle();
+
+      if (existingProfile?.welcome_bonus_claimed) {
+        openAlreadyClaimedBonusHub(existingProfile.balance);
+        return;
+      }
+
+      contentArea.innerHTML = `
+        <div class="relative overflow-hidden p-8 rounded-3xl bg-gradient-to-br from-gray-950 via-gray-900 to-red-950/60 border border-red-500/40 text-center shadow-2xl">
+          <span class="px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-semibold uppercase tracking-wider">Instant Credit</span>
+          <h3 class="text-gray-300 text-sm mt-4 uppercase tracking-widest font-medium">Unlocking Bonus</h3>
+          <div id="casinoNumberDisplay" class="text-4xl sm:text-6xl font-black text-white tracking-wider my-6 font-mono">$1</div>
+          <p class="text-gray-400 text-xs">Crediting $500 directly to your Growthmax profile...</p>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+
+      const rpcPromise = supabaseClient.rpc('claim_welcome_bonus_500');
+
+      let currentVal = 1;
+      const targetVal = 500;
+      await new Promise((resolve) => {
+        const timer = setInterval(() => {
+          currentVal += targetVal / 25;
+          const el = document.getElementById('casinoNumberDisplay');
+          if (currentVal >= targetVal) {
+            if (el) el.textContent = '$500';
+            clearInterval(timer);
+            resolve();
+          } else if (el) {
+            el.textContent = `$${Math.floor(currentVal)}`;
+          }
+        }, 35);
+      });
+
+      const { data: result, error } = await rpcPromise;
+
+      if (error) {
+        openAlertModal('Claim Unavailable', 'Notice', error.message || 'Could not verify bonus eligibility.');
+        return;
+      }
+
+      if (!result?.ok && result?.code === 'ALREADY_CLAIMED') {
+        openAlreadyClaimedBonusHub(result.balance);
+        return;
+      }
+
+      if (!result?.ok) {
+        openAlertModal('Claim Notice', 'Info', result?.message || 'Unable to credit bonus right now.');
+        return;
+      }
+
+      const newBalance = Number(result.balance ?? 0);
+      const balEl = document.getElementById('user-balance');
+      if (balEl) balEl.textContent = '$' + newBalance.toFixed(2);
+      showToast('$500 welcome bonus credited to your profile');
+
+      contentArea.innerHTML = `
+        <div class="relative overflow-hidden p-8 rounded-3xl bg-gradient-to-br from-gray-950 via-gray-900 to-red-950/60 border border-emerald-500/45 text-center shadow-2xl space-y-3">
+          <div class="w-14 h-14 bg-emerald-500/20 border border-emerald-400/40 rounded-full flex items-center justify-center mx-auto text-emerald-300 text-2xl font-bold">✓</div>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold uppercase tracking-wider">Credited Automatically</span>
+          <h3 class="text-xl sm:text-2xl font-black text-white">$500 Added to Your Profile</h3>
+          <p class="text-gray-300 text-xs sm:text-sm">New balance: <strong class="text-emerald-300 font-mono">$${newBalance.toFixed(2)}</strong>. Ready to compound in a Yield Plan?</p>
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-3">
+            <button type="button" onclick="closeFeedbackModal(); scrollToHub('services');" class="flex-1 py-3 rounded-xl btn-3d-red text-white font-bold text-xs sm:text-sm">View Yield Plans</button>
+            <button type="button" onclick="closeFeedbackModal(); loadUserData(currentUser, true);" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs sm:text-sm">Dashboard</button>
+          </div>
+        </div>
+      `;
+
+      loadUserData(currentUser, true);
     }
 
     function openAlertModal(title, badge, message) {
@@ -2486,7 +2654,8 @@
 
     window.__GROWTHMAX_DEBUG__ = {
       getState: () => ({ currentUser: currentUser?.email || null, activePlan, activeSponsorKey, iphone18FeatureIndex }),
-      copy: gmCopyText
+      copy: gmCopyText,
+      enhanceCodeAndJsonCopyButtons
     };
 
     window.addEventListener('DOMContentLoaded', async () => {
@@ -2498,6 +2667,7 @@
       renderSponsorColumns();
       renderTeslaSlide();
       renderIPhone18Feature();
+      enhanceCodeAndJsonCopyButtons();
       try {
         const { data: { user } } = await supabaseClient.auth.getUser();
         if (user) await loadUserData(user, true);

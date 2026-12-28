@@ -553,18 +553,40 @@
 
         async function fetchBonusClaims() {
             const tbody = document.getElementById('bonus-claims-body');
-            const { data, error } = await client.from('bonus_claims').select('*').order('claimed_at', { ascending: false });
-            if (error) { tbody.innerHTML = `<tr><td colspan="5" class="text-error-cell">${esc(error.message)}</td></tr>`; return; }
-            document.getElementById('stat-bonus').textContent = (data || []).filter(b => (b.status || 'pending').toLowerCase() === 'pending').length;
-            tbody.innerHTML = (data || []).length ? data.map(b => `<tr>
-                <td>${esc(b.user_email || b.user_id)}</td>
-                <td>${esc(b.bonus_type || '$500 Instant Bonus')}</td>
-                <td class="amount-gold">$${Number(b.amount || 500).toFixed(2)}</td>
-                <td class="status-${esc((b.status || 'pending').toLowerCase())}">${esc(b.status || 'pending')}</td>
-                <td>${(b.status || 'pending').toLowerCase() === 'pending'
-                    ? `<button class="btn btn-approve" onclick="approveBonusClaim('${esc(b.id)}','${esc(b.user_id)}',${Number(b.amount || 500)})">Approve</button>`
-                    : '—'}</td>
-            </tr>`).join('') : `<tr><td colspan="5" class="text-muted-cell">No claims.</td></tr>`;
+            let { data, error } = await client
+                .from('bonus_claims')
+                .select('*')
+                .order('claimed_at', { ascending: false });
+
+            if (error && String(error.message || '').includes('claimed_at')) {
+                ({ data, error } = await client
+                    .from('bonus_claims')
+                    .select('*')
+                    .order('created_at', { ascending: false }));
+            }
+            if (error && String(error.message || '').includes('created_at')) {
+                ({ data, error } = await client.from('bonus_claims').select('*'));
+            }
+
+            if (error) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-error-cell">${esc(error.message)}</td></tr>`;
+                return;
+            }
+
+            document.getElementById('stat-bonus').textContent =
+                (data || []).filter(b => (b.status || 'pending').toLowerCase() === 'pending').length;
+
+            tbody.innerHTML = (data || []).length
+                ? data.map(b => `<tr>
+                    <td>${esc(b.user_email || b.user_id)}</td>
+                    <td>${esc(b.bonus_type || '$500 Instant Bonus')}</td>
+                    <td class="amount-gold">$${Number(b.amount || 500).toFixed(2)}</td>
+                    <td class="status-${esc((b.status || 'pending').toLowerCase())}">${esc(b.status || 'pending')}</td>
+                    <td>${(b.status || 'pending').toLowerCase() === 'pending'
+                        ? `<button class="btn btn-approve" onclick="approveBonusClaim('${esc(b.id)}','${esc(b.user_id)}',${Number(b.amount || 500)})">Approve</button>`
+                        : '—'}</td>
+                </tr>`).join('')
+                : `<tr><td colspan="5" class="text-muted-cell">No claims.</td></tr>`;
         }
 
         async function approveDirectBonus() {
@@ -585,6 +607,14 @@
             const { data: profile } = await client.from('profiles').select('balance').eq('id', userId).single();
             const balRes = await updateVerified('profiles', userId, { balance: Number(profile?.balance || 0) + Number(amount || 0) });
             if (!balRes.ok) return showToast(balRes.error, true);
+
+            const { data: rpcData, error: rpcError } = await client.rpc('admin_approve_bonus_claim', { p_claim_id: claimId });
+            if (!rpcError && rpcData?.ok) {
+                showToast('Bonus approved');
+                loadAll();
+                return;
+            }
+
             const claimRes = await updateVerified('bonus_claims', claimId, { status: 'approved' });
             if (!claimRes.ok) return showToast(claimRes.error, true);
             showToast('Bonus approved');

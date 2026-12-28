@@ -18,75 +18,47 @@
             --accent-blue: #1f6feb;
             --gold: #d29922;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background-color: var(--bg-color); color: var(--text-main); padding: 20px; }
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background-color: var(--bg-color);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 12px 0 15px;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 20px;
-        }
+        header { position: sticky; top: 0; z-index: 50; background-color: var(--bg-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 0 15px; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; }
         h1 { font-size: 1.3rem; color: #ffffff; }
-
         .status-badge { background-color: rgba(35, 134, 54, 0.15); color: #3fb950; border: 1px solid #238636; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
         .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 20px; }
         .metric-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; }
         .metric-card p { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
         .metric-card h3 { font-size: 1.35rem; color: #ffffff; }
-
         .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
         .tab-btn { background: var(--card-bg); color: var(--text-muted); border: 1px solid var(--border-color); padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.84rem; }
         .tab-btn.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
-
         .dashboard-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
         .control-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; overflow-x: auto; }
         .card-header-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
         .control-card h2 { font-size: 1.08rem; color: #ffffff; }
         .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
         table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.84rem; }
         th, td { padding: 10px; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
         th { background-color: #171d29; color: var(--text-muted); white-space: nowrap; }
         tr:hover { background-color: #18202e; }
-
         code { background: #171d29; padding: 2px 6px; border-radius: 4px; color: #79c0ff; font-family: monospace; font-size: 0.78rem; cursor: pointer; }
-
         .btn { padding: 6px 10px; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 0.75rem; margin-right: 4px; margin-bottom: 2px; }
         .btn-approve { background-color: var(--accent-green); color: #fff; }
-        .btn-approve:hover { background-color: var(--accent-green-hover); }
         .btn-decline { background-color: var(--accent-red); color: #fff; }
         .btn-primary { background-color: var(--accent-blue); color: #fff; }
         .btn-secondary { background-color: #212635; color: var(--text-main); }
         .btn-gold { background-color: #9e6a03; color: #fff; }
-
         .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
         .pill-admin { background: rgba(210, 153, 34, 0.2); color: #e3b341; border: 1px solid #d29922; }
         .pill-moderator { background: rgba(31, 111, 235, 0.2); color: #79c0ff; border: 1px solid #1f6feb; }
         .pill-user { background: rgba(139, 148, 158, 0.15); color: #c9d1d9; border: 1px solid #30363d; }
-
         .status-pending { color: var(--gold); font-weight: 600; }
         .status-approved, .status-active, .status-completed { color: #3fb950; font-weight: 600; }
         .status-declined, .status-suspended, .status-banned { color: #f85149; font-weight: 600; }
-
         .creator-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; background: #0d1117; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); }
-        input, select, textarea { background: #0b0e14; border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 10px; border-radius: 6px; font-size: 0.85rem; width: 100%; }
-
+        input, select { background: #0b0e14; border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 10px; border-radius: 6px; font-size: 0.85rem; width: 100%; }
         .text-muted-cell { text-align: center; color: var(--text-muted); padding: 16px; }
         .text-error-cell { text-align: center; color: #f85149; padding: 16px; }
         .amount-green { font-weight: 700; color: #3fb950; }
         .amount-gold { font-weight: 700; color: #e3b341; }
-        .section-note { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px; }
-
-        /* Modal */
         .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
         .modal-backdrop.open { display: flex; }
         .modal { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; width: 100%; max-width: 520px; padding: 20px; max-height: 90vh; overflow-y: auto; }
@@ -97,18 +69,16 @@
         .perm-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; }
         .perm-item input { width: auto; }
         .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-
-        .toast { position: fixed; bottom: 20px; right: 20px; background: #1f6feb; color: #fff; padding: 10px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; display: none; z-index: 200; }
+        .toast { position: fixed; bottom: 20px; right: 20px; background: #1f6feb; color: #fff; padding: 10px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; display: none; z-index: 200; max-width: 90vw; }
         .toast.show { display: block; }
     </style>
 </head>
 <body>
-
     <header>
         <h1>Growthmax Command Centre</h1>
-        <div>
+        <div class="toolbar">
             <span class="status-badge" id="conn-badge">● Connected</span>
-            <button class="btn btn-secondary" onclick="loadAll()" style="margin-left:8px;">🔄 Refresh All</button>
+            <button class="btn btn-secondary" onclick="loadAll()">🔄 Refresh All</button>
         </div>
     </header>
 
@@ -124,273 +94,133 @@
     </div>
 
     <div class="nav-tabs">
-        <button class="tab-btn active" data-tab="all" onclick="switchTab('all', this)">All Sections</button>
-        <button class="tab-btn" data-tab="bonuses" onclick="switchTab('bonuses', this)">💰 $500 Bonus &amp; Promos</button>
-        <button class="tab-btn" data-tab="users" onclick="switchTab('users', this)">👥 Users &amp; Permissions</button>
-        <button class="tab-btn" data-tab="deposits" onclick="switchTab('deposits', this)">💳 Deposits</button>
-        <button class="tab-btn" data-tab="withdrawals" onclick="switchTab('withdrawals', this)">💸 Withdrawals</button>
-        <button class="tab-btn" data-tab="recovery" onclick="switchTab('recovery', this)">🛡️ Auto-Recovery</button>
-        <button class="tab-btn" data-tab="re" onclick="switchTab('re', this)">🏢 Real Estate</button>
-        <button class="tab-btn" data-tab="gc" onclick="switchTab('gc', this)">🎁 Gift Cards</button>
-        <button class="tab-btn" data-tab="tx" onclick="switchTab('tx', this)">📊 Transactions</button>
+        <button class="tab-btn active" onclick="switchTab('all', this)">All Sections</button>
+        <button class="tab-btn" onclick="switchTab('bonuses', this)">💰 $500 Bonus</button>
+        <button class="tab-btn" onclick="switchTab('users', this)">👥 Users</button>
+        <button class="tab-btn" onclick="switchTab('deposits', this)">💳 Deposits</button>
+        <button class="tab-btn" onclick="switchTab('withdrawals', this)">💸 Withdrawals</button>
+        <button class="tab-btn" onclick="switchTab('recovery', this)">🛡️ Auto-Recovery</button>
+        <button class="tab-btn" onclick="switchTab('re', this)">🏢 Real Estate</button>
+        <button class="tab-btn" onclick="switchTab('gc', this)">🎁 Gift Cards</button>
+        <button class="tab-btn" onclick="switchTab('tx', this)">📊 Transactions</button>
     </div>
 
     <div class="dashboard-grid">
-        <!-- $500 INSTANT BONUS & PROMOS -->
         <section class="control-card" data-section="bonuses">
             <div class="card-header-flex">
                 <h2>💰 $500 Instant Bonus &amp; Promo Approvals</h2>
-                <div class="toolbar">
-                    <button class="btn btn-secondary" onclick="exportToCSV('bonus_claims')">📥 Export Bonus Claims CSV</button>
-                </div>
+                <button class="btn btn-secondary" onclick="exportToCSV('bonus_claims')">📥 Export CSV</button>
             </div>
-            <p class="section-note">Approve a user's $500 instant bonus directly into their <code>profiles.balance</code>, or manage pending claims from the <code>bonus_claims</code> table.</p>
-            <div class="creator-form" style="margin-bottom:16px;">
-                <select id="bonus-user-select">
-                    <option value="">Select user to credit bonus...</option>
-                </select>
+            <div class="creator-form" style="margin-bottom:14px;">
+                <select id="bonus-user-select"><option value="">Select user...</option></select>
                 <select id="bonus-type-select">
                     <option value="$500 Instant Bonus">$500 Instant Bonus</option>
                     <option value="Year End Promo Offer">Year End Promo Offer</option>
                     <option value="Top Investor's Bonus">Top Investor's Bonus</option>
-                    <option value="Referral Reward">Referral Reward</option>
                 </select>
-                <input type="number" step="0.01" id="bonus-amount-input" value="500" placeholder="Bonus Amount ($)">
-                <button class="btn btn-approve" onclick="approveDirectBonus()">✓ Approve &amp; Credit Bonus</button>
+                <input type="number" step="0.01" id="bonus-amount-input" value="500">
+                <button class="btn btn-approve" onclick="approveDirectBonus()">✓ Approve &amp; Credit</button>
             </div>
             <table>
-                <thead>
-                    <tr>
-                        <th>User / Email</th>
-                        <th>Bonus Tier</th>
-                        <th>Amount</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="bonus-claims-body">
-                    <tr><td colspan="5" class="text-muted-cell">Checking bonus claims...</td></tr>
-                </tbody>
+                <thead><tr><th>User / Email</th><th>Tier</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="bonus-claims-body"><tr><td colspan="5" class="text-muted-cell">Loading...</td></tr></tbody>
             </table>
         </section>
 
-        <!-- USERS & PERMISSIONS -->
         <section class="control-card" data-section="users">
             <div class="card-header-flex">
                 <h2>👥 Users &amp; Permissions Directory</h2>
                 <div class="toolbar">
-                    <input type="text" id="user-search" placeholder="Search email, name, ID..." oninput="renderUsers()" style="width:210px;">
-                    <select id="user-role-filter" onchange="renderUsers()" style="width:130px;">
-                        <option value="all">All Roles</option>
-                        <option value="admin">Admin</option>
-                        <option value="moderator">Moderator</option>
-                        <option value="user">User</option>
-                    </select>
-                    <select id="user-status-filter" onchange="renderUsers()" style="width:130px;">
-                        <option value="all">All Statuses</option>
-                        <option value="pending">Pending</option>
-                        <option value="active">Active</option>
-                        <option value="suspended">Suspended</option>
-                    </select>
+                    <input type="text" id="user-search" placeholder="Search email, username, ID..." oninput="renderUsers()" style="width:200px;">
                     <button class="btn btn-secondary" onclick="exportToCSV('profiles')">📥 Export CSV</button>
                 </div>
             </div>
             <table>
-                <thead>
-                    <tr>
-                        <th>User ID</th>
-                        <th>User</th>
-                        <th>Role</th>
-                        <th>Permissions</th>
-                        <th>Balance</th>
-                        <th>Ref Balance</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="users-body"><tr><td colspan="8" class="text-muted-cell">Checking profiles...</td></tr></tbody>
+                <thead><tr><th>User ID</th><th>User</th><th>Role</th><th>Permissions</th><th>Balance</th><th>Ref</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="users-body"><tr><td colspan="8" class="text-muted-cell">Loading...</td></tr></tbody>
             </table>
         </section>
 
-        <!-- DEPOSITS -->
         <section class="control-card" data-section="deposits">
             <div class="card-header-flex">
                 <h2>💳 Deposits Control Centre</h2>
                 <button class="btn btn-secondary" onclick="exportToCSV('deposits')">📥 Export CSV</button>
             </div>
-            <p class="section-note">Approving a pending deposit marks it <code>approved</code> and automatically credits the user's <code>profiles.balance</code>.</p>
             <table>
-                <thead>
-                    <tr>
-                        <th>User / Email</th>
-                        <th>Plan</th>
-                        <th>Amount</th>
-                        <th>Method</th>
-                        <th>Tx Hash</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="admin-deposits-table-body">
-                    <tr><td colspan="7" class="text-muted-cell">Loading deposits...</td></tr>
-                </tbody>
+                <thead><tr><th>User / Email</th><th>Plan</th><th>Amount</th><th>Method</th><th>Tx Hash</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="admin-deposits-table-body"><tr><td colspan="7" class="text-muted-cell">Loading...</td></tr></tbody>
             </table>
         </section>
 
-        <!-- WITHDRAWALS -->
         <section class="control-card" data-section="withdrawals">
             <div class="card-header-flex">
                 <h2>💸 Withdrawals Control Centre</h2>
                 <button class="btn btn-secondary" onclick="exportToCSV('withdrawals')">📥 Export CSV</button>
             </div>
             <table>
-                <thead>
-                    <tr>
-                        <th>User / Email</th>
-                        <th>Amount</th>
-                        <th>Wallet Address</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="withdrawals-body">
-                    <tr><td colspan="5" class="text-muted-cell">Loading withdrawals...</td></tr>
-                </tbody>
+                <thead><tr><th>User / Email</th><th>Amount</th><th>Wallet Address</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="withdrawals-body"><tr><td colspan="5" class="text-muted-cell">Loading...</td></tr></tbody>
             </table>
         </section>
 
-        <!-- AUTO-RECOVERY -->
         <section class="control-card" data-section="recovery">
-            <div class="card-header-flex">
-                <h2>🛡️ Lost Funds Auto-Recovery Centre (<code>growthmax_profiles</code>)</h2>
-                <button class="btn btn-secondary" onclick="exportToCSV('growthmax_profiles')">📥 Export CSV</button>
-            </div>
+            <div class="card-header-flex"><h2>🛡️ Auto-Recovery</h2></div>
             <table>
-                <thead>
-                    <tr>
-                        <th>User ID</th>
-                        <th>Investment Balance</th>
-                        <th>Recovered Funds</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="recovery-body">
-                    <tr><td colspan="4" class="text-muted-cell">Loading recovery records...</td></tr>
-                </tbody>
+                <thead><tr><th>User ID</th><th>Investment Balance</th><th>Recovered Funds</th><th>Action</th></tr></thead>
+                <tbody id="recovery-body"><tr><td colspan="4" class="text-muted-cell">Loading...</td></tr></tbody>
             </table>
         </section>
 
-        <!-- REAL ESTATE -->
         <section class="control-card" data-section="re">
-            <div class="card-header-flex">
-                <h2>🏢 Real Estate Control Centre</h2>
-                <button class="btn btn-secondary" onclick="exportToCSV('real_estate_investments')">📥 Export CSV</button>
-            </div>
+            <div class="card-header-flex"><h2>🏢 Real Estate</h2></div>
             <table>
                 <thead><tr><th>User ID</th><th>Property</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
-                <tbody id="re-body"><tr><td colspan="5">Checking database...</td></tr></tbody>
+                <tbody id="re-body"><tr><td colspan="5" class="text-muted-cell">Loading...</td></tr></tbody>
             </table>
         </section>
 
-        <!-- GIFT CARD ORDERS (INDEX PAGE) -->
         <section class="control-card" data-section="gc">
-            <div class="card-header-flex">
-                <h2>🎁 Gift Card Orders (<code>giftcard_orders</code>)</h2>
-                <button class="btn btn-secondary" onclick="exportToCSV('giftcard_orders')">📥 Export CSV</button>
-            </div>
+            <div class="card-header-flex"><h2>🎁 Gift Card Orders</h2></div>
             <table>
-                <thead><tr><th>User / Email</th><th>Card Title</th><th>Voucher Code</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
-                <tbody id="gc-orders-body"><tr><td colspan="6" class="text-muted-cell">Checking gift card orders...</td></tr></tbody>
+                <thead><tr><th>User / Email</th><th>Card</th><th>Code</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="gc-orders-body"><tr><td colspan="6" class="text-muted-cell">Loading...</td></tr></tbody>
             </table>
         </section>
 
-        <!-- GIFT CARD SUBMISSIONS (LEGACY) -->
-        <section class="control-card" data-section="gc">
-            <div class="card-header-flex">
-                <h2>🎁 Gift Card Submissions (<code>gift_card_submissions</code>)</h2>
-                <button class="btn btn-secondary" onclick="exportToCSV('gift_card_submissions')">📥 Export CSV</button>
-            </div>
-            <table>
-                <thead><tr><th>User ID</th><th>Type</th><th>Code</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
-                <tbody id="gc-body"><tr><td colspan="6" class="text-muted-cell">Checking database...</td></tr></tbody>
-            </table>
-        </section>
-
-        <!-- TRANSACTIONS -->
         <section class="control-card" data-section="tx">
-            <div class="card-header-flex">
-                <h2>📊 Transactions Control Centre</h2>
-                <button class="btn btn-secondary" onclick="exportToCSV('transactions')">📥 Export CSV</button>
-            </div>
+            <div class="card-header-flex"><h2>📊 Transactions</h2></div>
             <table>
                 <thead><tr><th>User ID</th><th>Type</th><th>Amount</th><th>Method</th><th>Status</th><th>Action</th></tr></thead>
-                <tbody id="tx-body"><tr><td colspan="6" class="text-muted-cell">Checking database...</td></tr></tbody>
+                <tbody id="tx-body"><tr><td colspan="6" class="text-muted-cell">Loading...</td></tr></tbody>
             </table>
-        </section>
-
-        <!-- QUICK RECORD INSERTER -->
-        <section class="control-card" data-section="all">
-            <h2>⚡ Quick Test Record Inserter</h2>
-            <div class="creator-form">
-                <select id="ins-table">
-                    <option value="deposits">Deposit</option>
-                    <option value="withdrawals">Withdrawal</option>
-                    <option value="real_estate_investments">Real Estate Investment</option>
-                    <option value="gift_card_submissions">Gift Card Submission</option>
-                    <option value="transactions">Transaction</option>
-                </select>
-                <input type="text" id="ins-user-id" placeholder="User ID / Name">
-                <input type="text" id="ins-title" placeholder="Title / Plan / Method">
-                <input type="number" id="ins-amount" placeholder="Amount ($)">
-                <button class="btn btn-approve" onclick="insertRecord()">+ Create Entry</button>
-            </div>
         </section>
     </div>
 
-    <!-- EDIT USER / PERMISSIONS MODAL -->
+    <!-- USER MODAL -->
     <div class="modal-backdrop" id="user-modal">
         <div class="modal">
             <h3>Edit User, Balance &amp; Permissions</h3>
             <input type="hidden" id="edit-user-id">
-            <div class="form-group">
-                <label>Full Name / Username</label>
-                <input type="text" id="edit-user-name">
-            </div>
-            <div class="form-group">
-                <label>Email</label>
-                <input type="email" id="edit-user-email">
-            </div>
+            <div class="form-group"><label>Username</label><input type="text" id="edit-user-username"></div>
+            <div class="form-group"><label>Full Name</label><input type="text" id="edit-user-name"></div>
+            <div class="form-group"><label>Email</label><input type="email" id="edit-user-email"></div>
             <div class="form-group">
                 <label>Role</label>
-                <select id="edit-user-role">
-                    <option value="user">user</option>
-                    <option value="moderator">moderator</option>
-                    <option value="admin">admin</option>
-                </select>
+                <select id="edit-user-role"><option value="user">user</option><option value="moderator">moderator</option><option value="admin">admin</option></select>
             </div>
             <div class="form-group">
                 <label>Account Status</label>
-                <select id="edit-user-status">
-                    <option value="pending">pending</option>
-                    <option value="active">active</option>
-                    <option value="suspended">suspended</option>
-                </select>
+                <select id="edit-user-status"><option value="pending">pending</option><option value="active">active</option><option value="suspended">suspended</option></select>
             </div>
-            <div class="form-group">
-                <label>Balance ($)</label>
-                <input type="number" step="0.01" id="edit-user-balance">
-            </div>
-            <div class="form-group">
-                <label>Referral Balance ($)</label>
-                <input type="number" step="0.01" id="edit-user-ref-balance">
-            </div>
+            <div class="form-group"><label>Balance ($)</label><input type="number" step="0.01" id="edit-user-balance"></div>
+            <div class="form-group"><label>Referral Balance ($)</label><input type="number" step="0.01" id="edit-user-ref-balance"></div>
             <div class="form-group">
                 <label>Feature Permissions</label>
                 <div class="perms-grid">
                     <label class="perm-item"><input type="checkbox" id="perm-deposit"> Can Deposit</label>
                     <label class="perm-item"><input type="checkbox" id="perm-withdraw"> Can Withdraw</label>
-                    <label class="perm-item"><input type="checkbox" id="perm-re"> Real Estate Access</label>
-                    <label class="perm-item"><input type="checkbox" id="perm-gc"> Gift Card Access</label>
+                    <label class="perm-item"><input type="checkbox" id="perm-re"> Real Estate</label>
+                    <label class="perm-item"><input type="checkbox" id="perm-gc"> Gift Cards</label>
                 </div>
             </div>
             <div class="modal-actions">
@@ -400,16 +230,13 @@
         </div>
     </div>
 
-    <!-- EDIT RECORD MODAL -->
+    <!-- RECORD MODAL -->
     <div class="modal-backdrop" id="record-modal">
         <div class="modal">
             <h3>Edit Record</h3>
             <input type="hidden" id="edit-rec-table">
             <input type="hidden" id="edit-rec-id">
-            <div class="form-group">
-                <label>Amount ($)</label>
-                <input type="number" step="0.01" id="edit-rec-amount">
-            </div>
+            <div class="form-group"><label>Amount ($)</label><input type="number" step="0.01" id="edit-rec-amount"></div>
             <div class="form-group">
                 <label>Status</label>
                 <select id="edit-rec-status">
@@ -417,14 +244,7 @@
                     <option value="approved">approved</option>
                     <option value="completed">completed</option>
                     <option value="declined">declined</option>
-                    <option value="Pending">Pending</option>
-                    <option value="Approved">Approved</option>
-                    <option value="Declined">Declined</option>
                 </select>
-            </div>
-            <div class="form-group">
-                <label>Title / Type / Method / Wallet (optional)</label>
-                <input type="text" id="edit-rec-label">
             </div>
             <div class="modal-actions">
                 <button class="btn btn-secondary" onclick="closeModal('record-modal')">Cancel</button>
@@ -438,596 +258,270 @@
     <script>
         const SUPABASE_URL = 'https://psbokzosswthttvxppcf.supabase.co';
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBzYm9rem9zc3d0aHR0dnhwcGNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA5NjYzNDYsImV4cCI6MjEwNjU0MjM0Nn0.diXojuSglO9Q26IbsYG8JsHHvyrbxnHsz9KtFnZnD7E';
-
         const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        const CACHE = {
-            users: [],
-            bonuses: [],
-            re: [],
-            deposits: [],
-            withdrawals: [],
-            recovery: [],
-            gcOrders: [],
-            gc: [],
-            tx: []
-        };
+        const CACHE = { users: [], deposits: [], withdrawals: [], recovery: [], re: [], gcOrders: [], tx: [] };
 
         function esc(str) {
-            return String(str ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+            return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
-
         function showToast(msg, isError = false) {
             const el = document.getElementById('toast');
             el.textContent = msg;
             el.style.background = isError ? '#da3633' : '#238636';
             el.classList.add('show');
             clearTimeout(el._t);
-            el._t = setTimeout(() => el.classList.remove('show'), 2800);
+            el._t = setTimeout(() => el.classList.remove('show'), 3500);
         }
-
-        function copyText(val) {
-            navigator.clipboard?.writeText(String(val));
-            showToast('Copied to clipboard');
-        }
-
+        function copyText(val) { navigator.clipboard?.writeText(String(val)); showToast('Copied'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
         function switchTab(tab, btn) {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
-
             document.querySelectorAll('[data-section]').forEach(sec => {
-                const key = sec.getAttribute('data-section');
-                sec.style.display = (tab === 'all' || key === tab) ? '' : 'none';
+                sec.style.display = (tab === 'all' || sec.getAttribute('data-section') === tab) ? '' : 'none';
             });
         }
 
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('open');
+        async function updateVerified(table, id, payload) {
+            const { data, error } = await client.from(table).update(payload).eq('id', id).select();
+            if (error) return { ok: false, error: error.message };
+            if (!data || !data.length) return { ok: false, error: '0 rows updated (check ID or Supabase RLS policy).' };
+            return { ok: true, row: data[0] };
         }
 
         window.onload = () => loadAll();
-
         function loadAll() {
-            fetchUsers();
-            fetchBonusClaims();
-            fetchAdminDeposits();
-            fetchWithdrawals();
-            fetchRecoveryProfiles();
-            fetchRealEstate();
-            fetchGiftCardOrders();
-            fetchGiftCards();
-            fetchTransactions();
+            fetchUsers(); fetchBonusClaims(); fetchAdminDeposits(); fetchWithdrawals();
+            fetchRecoveryProfiles(); fetchRealEstate(); fetchGiftCardOrders(); fetchTransactions();
         }
 
-        // ---------------- $500 INSTANT BONUS & PROMOS ----------------
         function populateBonusUserSelect() {
             const sel = document.getElementById('bonus-user-select');
             if (!sel) return;
-            const current = sel.value;
-            sel.innerHTML = `<option value="">Select user to credit bonus...</option>` +
-                CACHE.users.map(u => {
-                    const label = `${u.email || u.username || u.id} (Bal: $${Number(u.balance ?? 0).toFixed(2)})`;
-                    return `<option value="${esc(u.id)}">${esc(label)}</option>`;
-                }).join('');
-            if (current) sel.value = current;
+            sel.innerHTML = `<option value="">Select user...</option>` + CACHE.users.map(u =>
+                `<option value="${esc(u.id)}">${esc(u.email || u.username || u.id)} ($${Number(u.balance ?? 0).toFixed(2)})</option>`
+            ).join('');
         }
 
         async function fetchBonusClaims() {
             const tbody = document.getElementById('bonus-claims-body');
             const { data, error } = await client.from('bonus_claims').select('*').order('created_at', { ascending: false });
-
-            if (error) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-muted-cell">Table <code>bonus_claims</code> not created yet (${esc(error.message)}). You can still credit the $500 Instant Bonus directly above.</td></tr>`;
-                document.getElementById('stat-bonus').textContent = '0';
-                return;
-            }
-            CACHE.bonuses = data || [];
-            document.getElementById('stat-bonus').textContent = CACHE.bonuses.filter(b => (b.status || '').toLowerCase() === 'pending').length;
-
-            if (!CACHE.bonuses.length) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-muted-cell">No bonus claims logged yet.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = CACHE.bonuses.map(b => {
-                const st = (b.status || 'pending').toLowerCase();
-                return `<tr>
-                    <td>
-                        <div><strong>${esc(b.user_email || 'Unknown')}</strong></div>
-                        <code onclick="copyText('${esc(b.user_id)}')">${esc(String(b.user_id || '').slice(0, 8))}...</code>
-                    </td>
-                    <td>${esc(b.bonus_type || '$500 Instant Bonus')}</td>
-                    <td class="amount-gold">$${Number(b.amount || 500).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                    <td class="status-${esc(st)}">${esc(b.status || 'pending')}</td>
-                    <td>
-                        ${st === 'pending' ? `
-                            <button class="btn btn-approve" onclick="approveBonusClaim('${esc(b.id)}', '${esc(b.user_id)}', ${Number(b.amount || 500)})">Approve &amp; Credit</button>
-                            <button class="btn btn-decline" onclick="updateStatus('bonus_claims', '${esc(b.id)}', 'declined', fetchBonusClaims)">Decline</button>
-                        ` : `<span style="color:var(--text-muted);font-size:0.78rem;">Processed</span>`}
-                    </td>
-                </tr>`;
-            }).join('');
+            if (error) { tbody.innerHTML = `<tr><td colspan="5" class="text-error-cell">${esc(error.message)}</td></tr>`; return; }
+            document.getElementById('stat-bonus').textContent = (data || []).filter(b => (b.status || '').toLowerCase() === 'pending').length;
+            tbody.innerHTML = (data || []).length ? data.map(b => `<tr>
+                <td>${esc(b.user_email || b.user_id)}</td>
+                <td>${esc(b.bonus_type || '$500 Instant Bonus')}</td>
+                <td class="amount-gold">$${Number(b.amount || 500).toFixed(2)}</td>
+                <td class="status-${esc((b.status || 'pending').toLowerCase())}">${esc(b.status || 'pending')}</td>
+                <td>${(b.status || 'pending').toLowerCase() === 'pending'
+                    ? `<button class="btn btn-approve" onclick="approveBonusClaim('${esc(b.id)}','${esc(b.user_id)}',${Number(b.amount || 500)})">Approve</button>`
+                    : '—'}</td>
+            </tr>`).join('') : `<tr><td colspan="5" class="text-muted-cell">No claims.</td></tr>`;
         }
 
         async function approveDirectBonus() {
             const userId = document.getElementById('bonus-user-select').value;
             const bonusType = document.getElementById('bonus-type-select').value;
             const amount = parseFloat(document.getElementById('bonus-amount-input').value) || 0;
-
-            if (!userId) return showToast('Select a user first.', true);
-            if (amount <= 0) return showToast('Enter a valid bonus amount.', true);
-
-            const { data: profile, error: fetchErr } = await client.from('profiles').select('balance, email').eq('id', userId).single();
-            if (fetchErr) return showToast('User fetch failed: ' + fetchErr.message, true);
-
-            const newBalance = Number(profile?.balance || 0) + amount;
-            const { error: updErr } = await client.from('profiles').update({ balance: newBalance }).eq('id', userId);
-            if (updErr) return showToast('Credit failed: ' + updErr.message, true);
-
-            await client.from('bonus_claims').insert([{
-                user_id: userId,
-                user_email: profile?.email || null,
-                bonus_type: bonusType,
-                amount,
-                status: 'approved'
-            }]);
-
-            showToast(`Approved $${amount.toFixed(2)} (${bonusType})!`);
-            fetchUsers();
-            fetchBonusClaims();
+            if (!userId || amount <= 0) return showToast('Select user and valid amount.', true);
+            const { data: profile, error: e1 } = await client.from('profiles').select('balance, email').eq('id', userId).single();
+            if (e1) return showToast(e1.message, true);
+            const res = await updateVerified('profiles', userId, { balance: Number(profile.balance || 0) + amount });
+            if (!res.ok) return showToast('Credit failed: ' + res.error, true);
+            await client.from('bonus_claims').insert([{ user_id: userId, user_email: profile.email, bonus_type: bonusType, amount, status: 'approved' }]);
+            showToast(`Credited $${amount.toFixed(2)}`);
+            loadAll();
         }
 
         async function approveBonusClaim(claimId, userId, amount) {
-            const { data: profile, error: fetchErr } = await client.from('profiles').select('balance').eq('id', userId).single();
-            if (fetchErr) return showToast('Profile error: ' + fetchErr.message, true);
-
-            const newBalance = Number(profile?.balance || 0) + Number(amount || 0);
-            const { error: balErr } = await client.from('profiles').update({ balance: newBalance }).eq('id', userId);
-            if (balErr) return showToast('Balance credit failed: ' + balErr.message, true);
-
-            const { error: claimErr } = await client.from('bonus_claims').update({ status: 'approved' }).eq('id', claimId);
-            if (claimErr) return showToast('Claim status update failed: ' + claimErr.message, true);
-
-            showToast(`Bonus $${Number(amount).toFixed(2)} approved & credited!`);
-            fetchUsers();
-            fetchBonusClaims();
+            const { data: profile } = await client.from('profiles').select('balance').eq('id', userId).single();
+            const balRes = await updateVerified('profiles', userId, { balance: Number(profile?.balance || 0) + Number(amount || 0) });
+            if (!balRes.ok) return showToast(balRes.error, true);
+            const claimRes = await updateVerified('bonus_claims', claimId, { status: 'approved' });
+            if (!claimRes.ok) return showToast(claimRes.error, true);
+            showToast('Bonus approved');
+            loadAll();
         }
 
-        // ---------------- USERS & PERMISSIONS ----------------
         async function fetchUsers() {
             const tbody = document.getElementById('users-body');
             const { data, error } = await client.from('profiles').select('*').order('created_at', { ascending: false });
-
-            if (error) {
-                tbody.innerHTML = `<tr><td colspan="8" class="text-error-cell">Error: ${esc(error.message)}</td></tr>`;
-                return;
-            }
-
+            if (error) { tbody.innerHTML = `<tr><td colspan="8" class="text-error-cell">${esc(error.message)}</td></tr>`; return; }
             CACHE.users = data || [];
             document.getElementById('stat-usr').textContent = CACHE.users.length;
-            const pendingCount = CACHE.users.filter(u => (u.status || u.account_status || '').toLowerCase() === 'pending' || u.is_approved === false).length;
-            document.getElementById('stat-usr-pending').textContent = pendingCount;
+            document.getElementById('stat-usr-pending').textContent = CACHE.users.filter(u => (u.status || '').toLowerCase() === 'pending').length;
             populateBonusUserSelect();
             renderUsers();
         }
 
         function getUserPerms(u) {
             const p = (u.permissions && typeof u.permissions === 'object') ? u.permissions : {};
-            return {
-                deposit: p.deposit ?? u.can_deposit ?? true,
-                withdraw: p.withdraw ?? u.can_withdraw ?? true,
-                real_estate: p.real_estate ?? u.can_real_estate ?? true,
-                gift_cards: p.gift_cards ?? u.can_gift_cards ?? true
-            };
+            return { deposit: p.deposit ?? true, withdraw: p.withdraw ?? true, real_estate: p.real_estate ?? true, gift_cards: p.gift_cards ?? true };
         }
 
         function renderUsers() {
-            const tbody = document.getElementById('users-body');
             const q = (document.getElementById('user-search')?.value || '').trim().toLowerCase();
-            const roleFilter = document.getElementById('user-role-filter')?.value || 'all';
-            const statusFilter = document.getElementById('user-status-filter')?.value || 'all';
-
-            const filtered = CACHE.users.filter(u => {
+            const list = CACHE.users.filter(u => !q || `${u.id} ${u.email} ${u.username} ${u.full_name}`.toLowerCase().includes(q));
+            const tbody = document.getElementById('users-body');
+            tbody.innerHTML = list.length ? list.map(u => {
                 const role = (u.role || 'user').toLowerCase();
-                const status = (u.status || (u.is_approved === false ? 'pending' : 'active')).toLowerCase();
-                const hay = `${u.id || ''} ${u.email || ''} ${u.full_name || ''} ${u.username || ''}`.toLowerCase();
-                return (!q || hay.includes(q))
-                    && (roleFilter === 'all' || role === roleFilter)
-                    && (statusFilter === 'all' || status === statusFilter);
-            });
-
-            if (!filtered.length) {
-                tbody.innerHTML = `<tr><td colspan="8" class="text-muted-cell">No matching users found.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = filtered.map(u => {
-                const role = (u.role || 'user').toLowerCase();
-                const status = (u.status || (u.is_approved === false ? 'pending' : 'active')).toLowerCase();
+                const status = (u.status || 'active').toLowerCase();
                 const perms = getUserPerms(u);
-                const permBadges = [
-                    perms.deposit ? 'Dep' : null,
-                    perms.withdraw ? 'Wdr' : null,
-                    perms.real_estate ? 'RE' : null,
-                    perms.gift_cards ? 'GC' : null
-                ].filter(Boolean).join(', ') || 'None';
-
-                const balance = Number(u.balance ?? u.wallet_balance ?? 0);
-                const refBalance = Number(u.ref_balance ?? 0);
-
+                const badges = [perms.deposit && 'Dep', perms.withdraw && 'Wdr', perms.real_estate && 'RE', perms.gift_cards && 'GC'].filter(Boolean).join(', ') || 'None';
                 return `<tr>
-                    <td><code onclick="copyText('${esc(u.id)}')" title="Click to copy">${esc(String(u.id || '').slice(0, 8))}...</code></td>
-                    <td>
-                        <div><strong>${esc(u.full_name || u.username || 'Unnamed User')}</strong></div>
-                        <div style="color:var(--text-muted);font-size:0.78rem;">${esc(u.email || 'No email')}</div>
-                    </td>
+                    <td><code onclick="copyText('${esc(u.id)}')">${esc(String(u.id).slice(0, 8))}...</code></td>
+                    <td><strong>${esc(u.username || u.full_name || 'User')}</strong><br><span style="color:var(--text-muted);font-size:0.76rem;">${esc(u.email || '')}</span></td>
                     <td><span class="pill pill-${esc(role)}">${esc(role)}</span></td>
-                    <td><span style="font-size:0.78rem;color:#c9d1d9;">${esc(permBadges)}</span></td>
-                    <td class="amount-green">$${balance.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                    <td style="color:#c9d1d9;">$${refBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+                    <td>${esc(badges)}</td>
+                    <td class="amount-green">$${Number(u.balance ?? 0).toFixed(2)}</td>
+                    <td>$${Number(u.ref_balance ?? 0).toFixed(2)}</td>
                     <td class="status-${esc(status)}">${esc(status)}</td>
                     <td>
                         <button class="btn btn-gold" onclick="quickBonus500('${esc(u.id)}')">+$500</button>
                         <button class="btn btn-primary" onclick="openUserModal('${esc(u.id)}')">Edit</button>
-                        ${status !== 'active'
-                            ? `<button class="btn btn-approve" onclick="quickUserStatus('${esc(u.id)}', 'active', true)">Approve</button>`
-                            : `<button class="btn btn-decline" onclick="quickUserStatus('${esc(u.id)}', 'suspended', false)">Suspend</button>`}
                     </td>
                 </tr>`;
-            }).join('');
+            }).join('') : `<tr><td colspan="8" class="text-muted-cell">No users.</td></tr>`;
         }
 
         async function quickBonus500(userId) {
-            const { data: profile, error: fetchErr } = await client.from('profiles').select('balance, email').eq('id', userId).single();
-            if (fetchErr) return showToast('Error: ' + fetchErr.message, true);
-            const newBal = Number(profile?.balance || 0) + 500;
-            const { error } = await client.from('profiles').update({ balance: newBal }).eq('id', userId);
-            if (error) return showToast('Error: ' + error.message, true);
-
-            await client.from('bonus_claims').insert([{
-                user_id: userId,
-                user_email: profile?.email || null,
-                bonus_type: '$500 Instant Bonus',
-                amount: 500,
-                status: 'approved'
-            }]);
-
-            showToast('$500 Instant Bonus credited!');
-            fetchUsers();
-            fetchBonusClaims();
+            const { data: p } = await client.from('profiles').select('balance, email').eq('id', userId).single();
+            const res = await updateVerified('profiles', userId, { balance: Number(p?.balance || 0) + 500 });
+            if (!res.ok) return showToast(res.error, true);
+            await client.from('bonus_claims').insert([{ user_id: userId, user_email: p?.email, bonus_type: '$500 Instant Bonus', amount: 500, status: 'approved' }]);
+            showToast('+$500 credited');
+            loadAll();
         }
 
-        function openUserModal(userId) {
-            const u = CACHE.users.find(x => String(x.id) === String(userId));
+        function openUserModal(id) {
+            const u = CACHE.users.find(x => String(x.id) === String(id));
             if (!u) return;
             const perms = getUserPerms(u);
-
             document.getElementById('edit-user-id').value = u.id;
-            document.getElementById('edit-user-name').value = u.full_name || u.username || '';
+            document.getElementById('edit-user-username').value = u.username || '';
+            document.getElementById('edit-user-name').value = u.full_name || '';
             document.getElementById('edit-user-email').value = u.email || '';
             document.getElementById('edit-user-role').value = (u.role || 'user').toLowerCase();
-            document.getElementById('edit-user-status').value = (u.status || (u.is_approved === false ? 'pending' : 'active')).toLowerCase();
-            document.getElementById('edit-user-balance').value = u.balance ?? u.wallet_balance ?? 0;
+            document.getElementById('edit-user-status').value = (u.status || 'active').toLowerCase();
+            document.getElementById('edit-user-balance').value = u.balance ?? 0;
             document.getElementById('edit-user-ref-balance').value = u.ref_balance ?? 0;
-
             document.getElementById('perm-deposit').checked = !!perms.deposit;
             document.getElementById('perm-withdraw').checked = !!perms.withdraw;
             document.getElementById('perm-re').checked = !!perms.real_estate;
             document.getElementById('perm-gc').checked = !!perms.gift_cards;
-
             document.getElementById('user-modal').classList.add('open');
         }
 
         async function saveUserModal() {
             const id = document.getElementById('edit-user-id').value;
-            const role = document.getElementById('edit-user-role').value;
-            const status = document.getElementById('edit-user-status').value;
-            const balance = parseFloat(document.getElementById('edit-user-balance').value) || 0;
-            const ref_balance = parseFloat(document.getElementById('edit-user-ref-balance').value) || 0;
-
-            const permissions = {
-                deposit: document.getElementById('perm-deposit').checked,
-                withdraw: document.getElementById('perm-withdraw').checked,
-                real_estate: document.getElementById('perm-re').checked,
-                gift_cards: document.getElementById('perm-gc').checked
-            };
-
             const payload = {
-                full_name: document.getElementById('edit-user-name').value.trim(),
-                email: document.getElementById('edit-user-email').value.trim(),
-                role,
-                status,
-                is_approved: status === 'active',
-                balance,
-                ref_balance,
-                permissions
+                username: document.getElementById('edit-user-username').value.trim() || null,
+                full_name: document.getElementById('edit-user-name').value.trim() || null,
+                email: document.getElementById('edit-user-email').value.trim() || null,
+                role: document.getElementById('edit-user-role').value,
+                status: document.getElementById('edit-user-status').value,
+                balance: parseFloat(document.getElementById('edit-user-balance').value) || 0,
+                ref_balance: parseFloat(document.getElementById('edit-user-ref-balance').value) || 0,
+                permissions: {
+                    deposit: document.getElementById('perm-deposit').checked,
+                    withdraw: document.getElementById('perm-withdraw').checked,
+                    real_estate: document.getElementById('perm-re').checked,
+                    gift_cards: document.getElementById('perm-gc').checked
+                }
             };
-
-            const { error } = await client.from('profiles').update(payload).eq('id', id);
-            if (error) return showToast('Update failed: ' + error.message, true);
+            const res = await updateVerified('profiles', id, payload);
+            if (!res.ok) return showToast('Update failed: ' + res.error, true);
             closeModal('user-modal');
-            showToast('User & permissions updated');
+            showToast('User saved');
             fetchUsers();
         }
 
-        async function quickUserStatus(id, status, isApproved) {
-            const { error } = await client.from('profiles').update({ status, is_approved: isApproved }).eq('id', id);
-            if (error) return showToast('Error: ' + error.message, true);
-            showToast(`User marked as ${status}`);
-            fetchUsers();
-        }
-
-        // ---------------- DEPOSITS ----------------
         async function fetchAdminDeposits() {
-            const tbody = document.getElementById('admin-deposits-table-body');
             const { data, error } = await client.from('deposits').select('*').order('created_at', { ascending: false });
-            if (error) {
-                tbody.innerHTML = `<tr><td colspan="7" class="text-error-cell">Error: ${esc(error.message)}</td></tr>`;
-                return;
-            }
+            const tbody = document.getElementById('admin-deposits-table-body');
+            if (error) { tbody.innerHTML = `<tr><td colspan="7" class="text-error-cell">${esc(error.message)}</td></tr>`; return; }
             CACHE.deposits = data || [];
             document.getElementById('stat-dep-pending').textContent = CACHE.deposits.filter(d => (d.status || '').toLowerCase() === 'pending').length;
-
-            if (!CACHE.deposits.length) {
-                tbody.innerHTML = `<tr><td colspan="7" class="text-muted-cell">No records found.</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = CACHE.deposits.map(dep => {
+            tbody.innerHTML = CACHE.deposits.length ? CACHE.deposits.map(dep => {
                 const st = (dep.status || 'pending').toLowerCase();
                 return `<tr>
-                    <td>
-                        <div><strong>${esc(dep.user_email || 'N/A')}</strong></div>
-                        <code onclick="copyText('${esc(dep.user_id)}')">${esc(String(dep.user_id || 'N/A').slice(0, 8))}...</code>
-                    </td>
+                    <td>${esc(dep.user_email || dep.user_id)}</td>
                     <td>${esc(dep.plan_name || 'Deposit')}</td>
-                    <td class="amount-green">$${Number(dep.amount || 0).toLocaleString()}</td>
+                    <td class="amount-green">$${Number(dep.amount || 0).toFixed(2)}</td>
                     <td>${esc(dep.payment_method || 'Crypto')}</td>
-                    <td><code onclick="copyText('${esc(dep.txn_hash || '')}')">${esc(String(dep.txn_hash || 'Pending').slice(0, 12))}...</code></td>
-                    <td class="status-${esc(st)}">${esc(dep.status || 'pending')}</td>
+                    <td><code>${esc(String(dep.txn_hash || 'Pending').slice(0, 12))}</code></td>
+                    <td class="status-${esc(st)}">${esc(st)}</td>
                     <td>
-                        <button class="btn btn-primary" onclick="openRecordModal('deposits', '${esc(dep.id)}')">Edit</button>
+                        <button class="btn btn-primary" onclick="openRecordModal('deposits','${esc(dep.id)}')">Edit</button>
                         ${st === 'pending' ? `
-                            <button class="btn btn-approve" onclick="approveDepositAndCredit('${esc(dep.id)}', '${esc(dep.user_id)}', ${Number(dep.amount || 0)})">Approve + Credit</button>
-                            <button class="btn btn-decline" onclick="updateStatus('deposits', '${esc(dep.id)}', 'declined', fetchAdminDeposits)">Decline</button>
+                            <button class="btn btn-approve" onclick="approveDepositAndCredit('${esc(dep.id)}','${esc(dep.user_id)}',${Number(dep.amount || 0)})">Approve + Credit</button>
+                            <button class="btn btn-decline" onclick="setRowStatus('deposits','${esc(dep.id)}','declined')">Decline</button>
                         ` : ''}
                     </td>
                 </tr>`;
-            }).join('');
+            }).join('') : `<tr><td colspan="7" class="text-muted-cell">No deposits.</td></tr>`;
         }
 
         async function approveDepositAndCredit(depId, userId, amount) {
-            const { error: depErr } = await client.from('deposits').update({ status: 'approved' }).eq('id', depId);
-            if (depErr) return showToast('Deposit update failed: ' + depErr.message, true);
-
-            const { data: profile } = await client.from('profiles').select('balance').eq('id', userId).single();
-            const newBal = Number(profile?.balance || 0) + Number(amount || 0);
-            const { error: balErr } = await client.from('profiles').update({ balance: newBal }).eq('id', userId);
-            if (balErr) return showToast('Approved, but balance credit failed: ' + balErr.message, true);
-
-            showToast(`Deposit approved & $${Number(amount).toFixed(2)} credited!`);
-            fetchAdminDeposits();
-            fetchUsers();
+            const depRes = await updateVerified('deposits', depId, { status: 'approved' });
+            if (!depRes.ok) return showToast('Deposit update failed: ' + depRes.error, true);
+            const { data: p } = await client.from('profiles').select('balance').eq('id', userId).single();
+            const balRes = await updateVerified('profiles', userId, { balance: Number(p?.balance || 0) + Number(amount || 0) });
+            if (!balRes.ok) return showToast('Approved, balance failed: ' + balRes.error, true);
+            showToast('Deposit approved & credited');
+            loadAll();
         }
 
-        // ---------------- WITHDRAWALS ----------------
         async function fetchWithdrawals() {
-            const tbody = document.getElementById('withdrawals-body');
             const { data, error } = await client.from('withdrawals').select('*').order('created_at', { ascending: false });
-            if (error) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-error-cell">Error: ${esc(error.message)}</td></tr>`;
-                return;
-            }
+            const tbody = document.getElementById('withdrawals-body');
+            if (error) { tbody.innerHTML = `<tr><td colspan="5" class="text-error-cell">${esc(error.message)}</td></tr>`; return; }
             CACHE.withdrawals = data || [];
             document.getElementById('stat-wdr-pending').textContent = CACHE.withdrawals.filter(w => (w.status || '').toLowerCase() === 'pending').length;
-
-            if (!CACHE.withdrawals.length) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-muted-cell">No withdrawal requests found.</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = CACHE.withdrawals.map(w => {
+            tbody.innerHTML = CACHE.withdrawals.length ? CACHE.withdrawals.map(w => {
                 const st = (w.status || 'pending').toLowerCase();
                 return `<tr>
+                    <td>${esc(w.user_email || w.user_id)}</td>
+                    <td class="amount-green">$${Number(w.amount || 0).toFixed(2)}</td>
+                    <td><code>${esc(w.wallet_address || 'N/A')}</code></td>
+                    <td class="status-${esc(st)}">${esc(st)}</td>
                     <td>
-                        <div><strong>${esc(w.user_email || 'N/A')}</strong></div>
-                        <code onclick="copyText('${esc(w.user_id)}')">${esc(String(w.user_id || '').slice(0, 8))}...</code>
-                    </td>
-                    <td class="amount-green">$${Number(w.amount || 0).toLocaleString()}</td>
-                    <td><code onclick="copyText('${esc(w.wallet_address || '')}')">${esc(w.wallet_address || 'N/A')}</code></td>
-                    <td class="status-${esc(st)}">${esc(w.status || 'pending')}</td>
-                    <td>
-                        <button class="btn btn-primary" onclick="openRecordModal('withdrawals', '${esc(w.id)}')">Edit</button>
+                        <button class="btn btn-primary" onclick="openRecordModal('withdrawals','${esc(w.id)}')">Edit</button>
                         ${st === 'pending' ? `
-                            <button class="btn btn-approve" onclick="approveWithdrawalAndDeduct('${esc(w.id)}', '${esc(w.user_id)}', ${Number(w.amount || 0)})">Approve + Deduct</button>
-                            <button class="btn btn-decline" onclick="updateStatus('withdrawals', '${esc(w.id)}', 'declined', fetchWithdrawals)">Decline</button>
+                            <button class="btn btn-approve" onclick="approveWithdrawalAndDeduct('${esc(w.id)}','${esc(w.user_id)}',${Number(w.amount || 0)})">Approve + Deduct</button>
+                            <button class="btn btn-decline" onclick="setRowStatus('withdrawals','${esc(w.id)}','declined')">Decline</button>
                         ` : ''}
                     </td>
                 </tr>`;
-            }).join('');
+            }).join('') : `<tr><td colspan="5" class="text-muted-cell">No withdrawals.</td></tr>`;
         }
 
         async function approveWithdrawalAndDeduct(wId, userId, amount) {
-            const { data: profile } = await client.from('profiles').select('balance').eq('id', userId).single();
-            const newBal = Math.max(0, Number(profile?.balance || 0) - Number(amount || 0));
-            await client.from('profiles').update({ balance: newBal }).eq('id', userId);
-            const { error } = await client.from('withdrawals').update({ status: 'approved' }).eq('id', wId);
-            if (error) return showToast('Error: ' + error.message, true);
-            showToast(`Withdrawal approved & $${Number(amount).toFixed(2)} deducted`);
-            fetchWithdrawals();
-            fetchUsers();
+            const { data: p } = await client.from('profiles').select('balance').eq('id', userId).single();
+            const balRes = await updateVerified('profiles', userId, { balance: Math.max(0, Number(p?.balance || 0) - Number(amount || 0)) });
+            if (!balRes.ok) return showToast('Balance deduct failed: ' + balRes.error, true);
+            const wRes = await updateVerified('withdrawals', wId, { status: 'approved' });
+            if (!wRes.ok) return showToast('Withdrawal update failed: ' + wRes.error, true);
+            showToast('Withdrawal approved & deducted');
+            loadAll();
         }
 
-        // ---------------- AUTO-RECOVERY ----------------
-        async function fetchRecoveryProfiles() {
-            const tbody = document.getElementById('recovery-body');
-            const { data, error } = await client.from('growthmax_profiles').select('*');
-            if (error || !data || !data.length) {
-                tbody.innerHTML = `<tr><td colspan="4" class="text-muted-cell">${error ? esc(error.message) : 'No recovery profiles found.'}</td></tr>`;
-                return;
-            }
-            CACHE.recovery = data;
-            tbody.innerHTML = data.map(r => `<tr>
-                <td><code onclick="copyText('${esc(r.id)}')">${esc(r.id)}</code></td>
-                <td>$${Number(r.investment_balance || 0).toLocaleString()}</td>
-                <td class="amount-green">$${Number(r.recovered_funds || 0).toLocaleString()}</td>
-                <td>
-                    <button class="btn btn-approve" onclick="approveRecoveryFunds('${esc(r.id)}', ${Number(r.recovered_funds || 0)})">Approve / Edit Funds</button>
-                </td>
-            </tr>`).join('');
+        async function setRowStatus(table, id, status) {
+            const res = await updateVerified(table, id, { status });
+            if (!res.ok) return showToast('Status update failed: ' + res.error, true);
+            showToast(`Marked as ${status}`);
+            loadAll();
         }
 
-        async function approveRecoveryFunds(id, currentAmount) {
-            const val = prompt('Enter approved recovered funds amount ($):', currentAmount);
-            if (val === null) return;
-            const amount = parseFloat(val);
-            if (Number.isNaN(amount)) return showToast('Invalid amount.', true);
-            const { error } = await client.from('growthmax_profiles').update({ recovered_funds: amount, updated_at: new Date().toISOString() }).eq('id', id);
-            if (error) return showToast('Error: ' + error.message, true);
-            showToast('Recovery funds updated');
-            fetchRecoveryProfiles();
-        }
-
-        // ---------------- REAL ESTATE ----------------
-        async function fetchRealEstate() {
-            const tbody = document.getElementById('re-body');
-            const { data, error } = await client.from('real_estate_investments').select('*').order('created_at', { ascending: false });
-            if (error || !data || !data.length) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-muted-cell">${error ? esc(error.message) : 'No records found.'}</td></tr>`;
-                document.getElementById('stat-re').textContent = '$0.00';
-                return;
-            }
-            CACHE.re = data;
-            let total = 0;
-            tbody.innerHTML = data.map(row => {
-                total += Number(row.amount) || 0;
-                const st = (row.status || 'pending').toLowerCase();
-                return `<tr>
-                    <td><code onclick="copyText('${esc(row.user_id)}')">${esc(row.user_id || 'N/A')}</code></td>
-                    <td>${esc(row.property_title || 'N/A')}</td>
-                    <td>$${Number(row.amount || 0).toLocaleString()}</td>
-                    <td class="status-${esc(st)}">${esc(row.status || 'Pending')}</td>
-                    <td>
-                        <button class="btn btn-primary" onclick="openRecordModal('real_estate_investments', '${esc(row.id)}')">Edit</button>
-                        ${st === 'pending' ? `
-                            <button class="btn btn-approve" onclick="updateStatus('real_estate_investments', '${esc(row.id)}', 'Approved', fetchRealEstate)">Approve</button>
-                            <button class="btn btn-decline" onclick="updateStatus('real_estate_investments', '${esc(row.id)}', 'Declined', fetchRealEstate)">Decline</button>
-                        ` : ''}
-                    </td>
-                </tr>`;
-            }).join('');
-            document.getElementById('stat-re').textContent = `$${total.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-        }
-
-        // ---------------- GIFT CARD ORDERS (INDEX PAGE) ----------------
-        async function fetchGiftCardOrders() {
-            const tbody = document.getElementById('gc-orders-body');
-            const { data, error } = await client.from('giftcard_orders').select('*').order('created_at', { ascending: false });
-            if (error || !data || !data.length) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-muted-cell">${error ? esc(error.message) : 'No gift card orders found.'}</td></tr>`;
-                return;
-            }
-            CACHE.gcOrders = data;
-            document.getElementById('stat-gc').textContent = (CACHE.gcOrders.length + CACHE.gc.length);
-            tbody.innerHTML = data.map(row => {
-                const st = (row.status || 'pending').toLowerCase();
-                return `<tr>
-                    <td>
-                        <div><strong>${esc(row.user_email || 'N/A')}</strong></div>
-                        <code onclick="copyText('${esc(row.user_id)}')">${esc(String(row.user_id || '').slice(0, 8))}...</code>
-                    </td>
-                    <td>${esc(row.card_title || 'N/A')}</td>
-                    <td><code onclick="copyText('${esc(row.voucher_code || '')}')">${esc(row.voucher_code || 'N/A')}</code></td>
-                    <td>$${Number(row.amount || 0).toLocaleString()}</td>
-                    <td class="status-${esc(st)}">${esc(row.status || 'completed')}</td>
-                    <td>
-                        <button class="btn btn-approve" onclick="updateStatus('giftcard_orders', '${esc(row.id)}', 'completed', fetchGiftCardOrders)">Approve</button>
-                        <button class="btn btn-decline" onclick="updateStatus('giftcard_orders', '${esc(row.id)}', 'declined', fetchGiftCardOrders)">Decline</button>
-                    </td>
-                </tr>`;
-            }).join('');
-        }
-
-        // ---------------- GIFT CARD SUBMISSIONS ----------------
-        async function fetchGiftCards() {
-            const tbody = document.getElementById('gc-body');
-            const { data, error } = await client.from('gift_card_submissions').select('*').order('created_at', { ascending: false });
-            if (error || !data || !data.length) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-muted-cell">${error ? esc(error.message) : 'No records found.'}</td></tr>`;
-                return;
-            }
-            CACHE.gc = data;
-            document.getElementById('stat-gc').textContent = (CACHE.gcOrders.length + CACHE.gc.length);
-            tbody.innerHTML = data.map(row => {
-                const st = (row.status || 'pending').toLowerCase();
-                return `<tr>
-                    <td><code onclick="copyText('${esc(row.user_id)}')">${esc(row.user_id || 'N/A')}</code></td>
-                    <td>${esc(row.card_type || 'N/A')}</td>
-                    <td><code>${esc(row.card_code || 'N/A')}</code></td>
-                    <td>$${Number(row.amount || 0).toLocaleString()}</td>
-                    <td class="status-${esc(st)}">${esc(row.status || 'Pending')}</td>
-                    <td>
-                        <button class="btn btn-primary" onclick="openRecordModal('gift_card_submissions', '${esc(row.id)}')">Edit</button>
-                        ${st === 'pending' ? `
-                            <button class="btn btn-approve" onclick="updateStatus('gift_card_submissions', '${esc(row.id)}', 'Approved', fetchGiftCards)">Approve</button>
-                            <button class="btn btn-decline" onclick="updateStatus('gift_card_submissions', '${esc(row.id)}', 'Declined', fetchGiftCards)">Decline</button>
-                        ` : ''}
-                    </td>
-                </tr>`;
-            }).join('');
-        }
-
-        // ---------------- TRANSACTIONS ----------------
-        async function fetchTransactions() {
-            const tbody = document.getElementById('tx-body');
-            const { data, error } = await client.from('transactions').select('*').order('created_at', { ascending: false });
-            if (error || !data || !data.length) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-muted-cell">${error ? esc(error.message) : 'No records found.'}</td></tr>`;
-                document.getElementById('stat-tx').textContent = '$0.00';
-                return;
-            }
-            CACHE.tx = data;
-            let total = 0;
-            tbody.innerHTML = data.map(row => {
-                total += Number(row.amount) || 0;
-                const st = (row.status || 'pending').toLowerCase();
-                return `<tr>
-                    <td><code onclick="copyText('${esc(row.user_id)}')">${esc(row.user_id || 'N/A')}</code></td>
-                    <td>${esc(row.type || 'N/A')}</td>
-                    <td>$${Number(row.amount || 0).toLocaleString()}</td>
-                    <td>${esc(row.method || 'N/A')}</td>
-                    <td class="status-${esc(st)}">${esc(row.status || 'Pending')}</td>
-                    <td>
-                        <button class="btn btn-primary" onclick="openRecordModal('transactions', '${esc(row.id)}')">Edit</button>
-                        ${st === 'pending' ? `
-                            <button class="btn btn-approve" onclick="updateStatus('transactions', '${esc(row.id)}', 'Approved', fetchTransactions)">Approve</button>
-                            <button class="btn btn-decline" onclick="updateStatus('transactions', '${esc(row.id)}', 'Declined', fetchTransactions)">Decline</button>
-                        ` : ''}
-                    </td>
-                </tr>`;
-            }).join('');
-            document.getElementById('stat-tx').textContent = `$${total.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-        }
-
-        // ---------------- RECORD EDIT & STATUS ----------------
         function openRecordModal(table, id) {
-            const map = {
-                real_estate_investments: { list: CACHE.re, key: 'property_title' },
-                deposits: { list: CACHE.deposits, key: 'payment_method' },
-                withdrawals: { list: CACHE.withdrawals, key: 'wallet_address' },
-                gift_card_submissions: { list: CACHE.gc, key: 'card_type' },
-                transactions: { list: CACHE.tx, key: 'type' }
-            };
-            const rec = (map[table]?.list || []).find(r => String(r.id) === String(id));
+            const list = table === 'deposits' ? CACHE.deposits : table === 'withdrawals' ? CACHE.withdrawals : table === 'real_estate_investments' ? CACHE.re : CACHE.tx;
+            const rec = list.find(r => String(r.id) === String(id));
             if (!rec) return;
-
             document.getElementById('edit-rec-table').value = table;
             document.getElementById('edit-rec-id').value = rec.id;
             document.getElementById('edit-rec-amount').value = rec.amount ?? 0;
-            document.getElementById('edit-rec-status').value = rec.status || 'pending';
-            document.getElementById('edit-rec-label').value = rec[map[table].key] || '';
+            document.getElementById('edit-rec-status').value = (rec.status || 'pending').toLowerCase();
             document.getElementById('record-modal').classList.add('open');
         }
 
@@ -1036,48 +530,64 @@
             const id = document.getElementById('edit-rec-id').value;
             const amount = parseFloat(document.getElementById('edit-rec-amount').value);
             const status = document.getElementById('edit-rec-status').value;
-            const label = document.getElementById('edit-rec-label').value.trim();
-
             const payload = { status };
             if (!Number.isNaN(amount)) payload.amount = amount;
-            if (table === 'real_estate_investments') payload.property_title = label;
-            if (table === 'deposits') payload.payment_method = label;
-            if (table === 'withdrawals') payload.wallet_address = label;
-            if (table === 'gift_card_submissions') payload.card_type = label;
-            if (table === 'transactions') payload.type = label;
-
-            const { error } = await client.from(table).update(payload).eq('id', id);
-            if (error) return showToast('Save failed: ' + error.message, true);
-
+            const res = await updateVerified(table, id, payload);
+            if (!res.ok) return showToast('Save failed: ' + res.error, true);
             closeModal('record-modal');
             showToast('Record updated');
             loadAll();
         }
 
-        async function updateStatus(tableName, id, status, callback) {
-            const { error } = await client.from(tableName).update({ status }).eq('id', id);
-            if (!error) { showToast(`Marked as ${status}`); callback(); }
-            else showToast('Error: ' + error.message, true);
+        async function fetchRecoveryProfiles() {
+            const { data } = await client.from('growthmax_profiles').select('*');
+            CACHE.recovery = data || [];
+            document.getElementById('recovery-body').innerHTML = CACHE.recovery.length ? CACHE.recovery.map(r => `<tr>
+                <td><code>${esc(r.id)}</code></td>
+                <td>$${Number(r.investment_balance || 0).toFixed(2)}</td>
+                <td class="amount-green">$${Number(r.recovered_funds || 0).toFixed(2)}</td>
+                <td><button class="btn btn-approve" onclick="editRecovery('${esc(r.id)}',${Number(r.recovered_funds || 0)})">Edit</button></td>
+            </tr>`).join('') : `<tr><td colspan="4" class="text-muted-cell">No records.</td></tr>`;
         }
 
-        async function insertRecord() {
-            const tableName = document.getElementById('ins-table').value;
-            const userId = document.getElementById('ins-user-id').value || 'User_01';
-            const title = document.getElementById('ins-title').value || 'Default Title';
-            const amount = document.getElementById('ins-amount').value;
+        async function editRecovery(id, cur) {
+            const val = prompt('Recovered funds ($):', cur);
+            if (val === null) return;
+            const num = parseFloat(val);
+            if (Number.isNaN(num)) return showToast('Invalid number', true);
+            const res = await updateVerified('growthmax_profiles', id, { recovered_funds: num, updated_at: new Date().toISOString() });
+            if (!res.ok) return showToast(res.error, true);
+            showToast('Updated');
+            fetchRecoveryProfiles();
+        }
 
-            if (!amount) return showToast('Enter an amount.', true);
+        async function fetchRealEstate() {
+            const { data } = await client.from('real_estate_investments').select('*').order('created_at', { ascending: false });
+            CACHE.re = data || [];
+            let total = 0;
+            document.getElementById('re-body').innerHTML = CACHE.re.length ? CACHE.re.map(r => {
+                total += Number(r.amount || 0);
+                const st = (r.status || 'pending').toLowerCase();
+                return `<tr><td><code>${esc(r.user_id)}</code></td><td>${esc(r.property_title)}</td><td>$${Number(r.amount || 0).toFixed(2)}</td><td class="status-${esc(st)}">${esc(st)}</td><td><button class="btn btn-approve" onclick="setRowStatus('real_estate_investments','${esc(r.id)}','approved')">Approve</button></td></tr>`;
+            }).join('') : `<tr><td colspan="5" class="text-muted-cell">No records.</td></tr>`;
+            document.getElementById('stat-re').textContent = `$${total.toFixed(2)}`;
+        }
 
-            const payload = { user_id: userId, amount: parseFloat(amount), status: 'pending' };
-            if (tableName === 'deposits') payload.payment_method = title;
-            else if (tableName === 'withdrawals') payload.wallet_address = title;
-            else if (tableName === 'real_estate_investments') { payload.property_title = title; payload.status = 'Pending'; }
-            else if (tableName === 'gift_card_submissions') { payload.card_type = title; payload.card_code = 'GC-' + Math.floor(Math.random() * 100000); payload.status = 'Pending'; }
-            else if (tableName === 'transactions') { payload.type = title; payload.status = 'Pending'; }
+        async function fetchGiftCardOrders() {
+            const { data } = await client.from('giftcard_orders').select('*').order('created_at', { ascending: false });
+            CACHE.gcOrders = data || [];
+            document.getElementById('stat-gc').textContent = CACHE.gcOrders.length;
+            document.getElementById('gc-orders-body').innerHTML = CACHE.gcOrders.length ? CACHE.gcOrders.map(r => `<tr>
+                <td>${esc(r.user_email || r.user_id)}</td><td>${esc(r.card_title)}</td><td><code>${esc(r.voucher_code)}</code></td><td>$${Number(r.amount || 0).toFixed(2)}</td><td>${esc(r.status || 'completed')}</td><td>—</td>
+            </tr>`).join('') : `<tr><td colspan="6" class="text-muted-cell">No orders.</td></tr>`;
+        }
 
-            const { error } = await client.from(tableName).insert([payload]);
-            if (!error) { showToast('Entry created successfully!'); loadAll(); }
-            else showToast('Error inserting: ' + error.message, true);
+        async function fetchTransactions() {
+            const { data } = await client.from('transactions').select('*').order('created_at', { ascending: false });
+            CACHE.tx = data || [];
+            let total = 0;
+            document.getElementById('tx-body').innerHTML = CACHE.tx.length ? CACHE.tx.map(r => { total += Number(r.amount || 0); return `<tr><td><code>${esc(r.user_id)}</code></td><td>${esc(r.type)}</td><td>$${Number(r.amount || 0).toFixed(2)}</td><td>${esc(r.method)}</td><td>${esc(r.status)}</td><td>—</td></tr>`; }).join('') : `<tr><td colspan="6" class="text-muted-cell">No transactions.</td></tr>`;
+            document.getElementById('stat-tx').textContent = `$${total.toFixed(2)}`;
         }
 
         async function exportToCSV(tableName) {
@@ -1087,11 +597,7 @@
             const rows = data.map(r => Object.values(r).map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
             const blob = new Blob([headers + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${tableName}_export.csv`;
-            a.click();
-            URL.revokeObjectURL(url);
+            const a = document.createElement('a'); a.href = url; a.download = `${tableName}_export.csv`; a.click(); URL.revokeObjectURL(url);
         }
     </script>
 </body>

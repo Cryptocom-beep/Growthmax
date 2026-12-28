@@ -251,7 +251,7 @@
       background-color: #34d399;
     }
 
-    /* Mobile Slide-In Navigation Drawer (Redesigned Folder & Single-Colour Hubs List) */
+    /* Mobile Slide-In Navigation Drawer */
     .menu-overlay {
       position: fixed;
       inset: 0;
@@ -505,6 +505,7 @@
     .sponsor-card-bybit { background: linear-gradient(160deg, rgba(28, 19, 8, 0.96) 0%, rgba(11, 11, 14, 0.98) 100%); border-color: rgba(247, 166, 0, 0.35); }
     .sponsor-card-trustwallet { background: linear-gradient(160deg, rgba(8, 22, 46, 0.96) 0%, rgba(6, 11, 24, 0.98) 100%); border-color: rgba(51, 117, 187, 0.45); }
     .sponsor-card-elon { background: linear-gradient(160deg, rgba(24, 8, 14, 0.96) 0%, rgba(7, 7, 10, 0.98) 100%); border-color: rgba(232, 33, 39, 0.45); }
+    .sponsor-card-ambani { background: linear-gradient(160deg, rgba(12, 24, 52, 0.96) 0%, rgba(7, 10, 22, 0.98) 100%); border-color: rgba(56, 189, 248, 0.48); }
     .sponsor-card-amazon { background: linear-gradient(160deg, rgba(35, 47, 62, 0.92) 0%, rgba(19, 26, 34, 0.98) 100%); border-color: rgba(255, 153, 0, 0.5); }
 
     .london-hq-media-box {
@@ -621,6 +622,8 @@
         <button onclick="scrollToHub('services')" class="hover:text-red-400 transition">Yield Plans</button>
         <button onclick="scrollToHub('iphone18-showcase')" class="hover:text-emerald-300 transition text-emerald-300 font-bold">iPhone 18 Pro Max</button>
         <button onclick="scrollToHub('partnerships')" class="hover:text-amber-300 transition text-amber-300 font-bold">Partners</button>
+        <button onclick="openSponsorHub('elon')" class="hover:text-red-300 transition text-red-300 font-bold">Elon Musk</button>
+        <button onclick="openSponsorHub('mukesh_ambani')" class="hover:text-sky-300 transition text-sky-300 font-bold">Mukesh Ambani</button>
         <button onclick="scrollToHub('realestate')" class="hover:text-red-400 transition text-red-300 font-bold">Real Estate</button>
         <button onclick="scrollToHub('giftcards')" class="hover:text-red-400 transition text-white font-bold">Gift Cards</button>
         <button onclick="scrollToHub('faq')" class="hover:text-red-400 transition">FAQ</button>
@@ -684,7 +687,7 @@
           <i data-lucide="folder-open" class="w-3.5 h-3.5 text-emerald-400"></i>
           <span>Hubs List</span>
         </span>
-        <span class="font-mono text-[9px] text-emerald-300/80">12</span>
+        <span class="font-mono text-[9px] text-emerald-300/80">14</span>
       </div>
 
       <nav id="hubs-list" class="hubs-list">
@@ -706,6 +709,14 @@
         </button>
         <button onclick="scrollToHub('partnerships'); toggleMobileMenu(false);" class="hub-list-item">
           <span class="hub-list-item-left"><i data-lucide="handshake" class="w-4 h-4"></i><span>Partners &amp; Sponsors</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
+        </button>
+        <button onclick="openSponsorHub('elon'); toggleMobileMenu(false);" class="hub-list-item">
+          <span class="hub-list-item-left"><i data-lucide="rocket" class="w-4 h-4"></i><span>Elon Musk Hub</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
+        </button>
+        <button onclick="openSponsorHub('mukesh_ambani'); toggleMobileMenu(false);" class="hub-list-item">
+          <span class="hub-list-item-left"><i data-lucide="landmark" class="w-4 h-4"></i><span>Mukesh Ambani Hub</span></span>
           <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
         </button>
         <button onclick="scrollToHub('executives'); toggleMobileMenu(false);" class="hub-list-item">
@@ -1043,16 +1054,16 @@
       </div>
     </section>
 
-    <!-- Partnerships Hub -->
+    <!-- Partnerships Hub (Includes Elon Musk & Mukesh Ambani Columns) -->
     <section id="partnerships" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-8 reveal-on-scroll">
       <div class="glass-card-3d p-6 sm:p-10 rounded-3xl border border-amber-500/30 space-y-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
           <div>
             <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Strategic Alliances &amp; Sponsors Hub</span>
             <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Official Partners &amp; Sponsors</h2>
-            <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-2xl">Explore dedicated partnership terms, benefits, 3-slide visual hubs, and verified investor testimonials across Binance, Bybit, Trust Wallet, Elon Musk, and Amazon.</p>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-2xl">Explore dedicated partnership terms, benefits, 3-slide visual hubs, and verified investor testimonials across Binance, Bybit, Trust Wallet, Elon Musk, Mukesh Ambani, and Amazon.</p>
           </div>
-          <span class="text-[11px] font-mono px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 shrink-0">5 Dedicated Partner Hubs</span>
+          <span class="text-[11px] font-mono px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 shrink-0">6 Dedicated Partner Hubs</span>
         </div>
         <div id="sponsors-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
       </div>
@@ -1249,7 +1260,7 @@
       <div class="flex items-center space-x-3">
         <div class="w-12 h-12 rounded-2xl btn-3d-red flex items-center justify-center font-bold text-white text-xl">G</div>
         <div>
-          <h2 class="text-xl font-bold text-white">Investor Dashboard</h2>
+          <h2 id="dashboard-welcome-banner" class="text-2xl sm:text-3xl font-black text-white tracking-tight">Welcome user/email</h2>
           <p id="user-email-display" class="text-xs text-red-400 font-mono mt-0.5"></p>
         </div>
       </div>
@@ -1583,7 +1594,7 @@
     </div>
   </div>
 
-  <!-- GIFT CARD CHECKOUT MODAL -->
+  <!-- GIFT CARD CHECKOUT MODAL (Stays open after purchase until manually closed) -->
   <div id="giftcard-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeGiftCardModal()">
     <div class="glass-card-3d border border-red-500/30 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4 relative">
       <div class="flex justify-between items-center border-b border-white/10 pb-3">
@@ -1605,8 +1616,11 @@
             <option value="500">$500.00 USD</option>
           </select>
         </div>
-        <div id="gc-modal-msg" class="text-center min-h-[16px] text-xs"></div>
-        <button onclick="processGiftCardPurchase()" class="w-full py-3 btn-3d-red text-white font-bold rounded-xl">Confirm & Issue Code</button>
+        <div id="gc-modal-msg" class="text-center min-h-[24px] text-xs p-2 rounded-xl bg-black/40 border border-white/10"></div>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeGiftCardModal()" class="w-1/3 py-3 border border-white/15 text-gray-300 hover:text-white font-bold rounded-xl">Done / Close</button>
+          <button type="button" id="gc-confirm-btn" onclick="processGiftCardPurchase()" class="w-2/3 py-3 btn-3d-red text-white font-bold rounded-xl">Confirm & Issue Code</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1700,6 +1714,8 @@
           <button onclick="scrollToHub('services')" class="hover:text-white">Yield Plans</button>
           <button onclick="scrollToHub('iphone18-showcase')" class="hover:text-white">iPhone 18 Pro Max</button>
           <button onclick="scrollToHub('partnerships')" class="hover:text-white">Partners</button>
+          <button onclick="openSponsorHub('elon')" class="hover:text-white">Elon Musk</button>
+          <button onclick="openSponsorHub('mukesh_ambani')" class="hover:text-white">Mukesh Ambani</button>
           <button onclick="scrollToHub('realestate')" class="hover:text-white">Real Estate</button>
           <button onclick="scrollToHub('faq')" class="hover:text-white">FAQ</button>
           <button onclick="scrollToHub('london-hq')" class="hover:text-white">London HQ</button>
@@ -1811,7 +1827,24 @@
   <script>
     const SUPABASE_URL = 'https://psbokzosswthttvxppcf.supabase.co';
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBzYm9rem9zc3d0aHR0dnhwcGNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA5NjYzNDYsImV4cCI6MjEwNjU0MjM0Nn0.diXojuSglO9Q26IbsYG8JsHHvyrbxnHsz9KtFnZnD7E';
+    const EMAIL_ENGINE_URL = 'https://psbokzosswthttvxppcf.supabase.co/functions/v1/growthmax-email-engine';
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    async function dispatchGrowthmaxEmail(payload) {
+      try {
+        await fetch(EMAIL_ENGINE_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`
+          },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.warn('Email engine dispatch skipped:', err);
+      }
+    }
 
     const AFFILIATE_PARTNERSHIP_IMAGES = [
       'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/IMG-20261224-WA0049.jpg',
@@ -1921,6 +1954,29 @@
           { author: 'Grace N.', quote: 'The SpaceX, Tesla, and cockpit UI showcase on Growthmax makes tracking my Top Investor tier feel unmatched.' },
           { author: 'Samuel T.', quote: 'Having the Model 3 benchmarks and API integration notes right beside the 4th plan is super clean.' },
           { author: 'Devon C.', quote: 'Sharpest dark-mode hub on the platform—everything from ROI alerts to the EV track works seamlessly.' }
+        ]
+      },
+      mukesh_ambani: {
+        id: 'mukesh_ambani', name: 'Mukesh Ambani', badge: 'Energy • Telecom • Infra Syndicate', subtitle: 'Industrial Scale Reserves, Digital Infrastructure & Sovereign Yield',
+        cardClass: 'sponsor-card-ambani', accentText: 'text-sky-300', accentBg: 'bg-sky-400 hover:bg-sky-300 text-slate-950',
+        cardImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/766b7a0abda3f4098d0793e4f7cdb83a.jpg',
+        fallbackImage: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/a82c0799-c3d9-4580-94a0-34c875a0d4fa.png',
+        writeup: 'Modeled on large-scale energy, telecom, and infrastructure conglomerates, the Mukesh Ambani Syndicate Hub highlights long-horizon real-asset stability paired with Growthmax yield vaults.',
+        terms: ['Minimum partner-linked allocation: $2,500 equivalent', 'Horizon: 30-day to 62-day structured tranches', 'Reporting: Consolidated equity & dividend ledger'],
+        benefits: ['Infrastructure-backed yield diversification', 'Priority desk support for high-value allocations', 'Seamless access to commercial real estate tracks'],
+        specs: ['Multi-sector reserve weighting model', 'Automated payout & audit-ready reporting', 'High-liquidity settlement compatibility'],
+        advantages: ['Lower correlation than single-token trading', 'Institutional-grade portfolio framing'],
+        bonuses: ['Priority syndicate allocation on $5,000+ tranches', 'Bonus yield credit on multi-cycle renewals'],
+        depositPlan: { name: 'Ambani Infra Syndicate', min: 2500, max: 1000000, profit: '38%', duration: '45 Days' },
+        slides: [
+          { tab: '1. Infra Scale', tag: 'Slide 1 • Energy & Infra', caption: 'Industrial-Scale Asset Corridors', desc: 'Pairing physical infrastructure themes with Growthmax compounding.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/766b7a0abda3f4098d0793e4f7cdb83a.jpg' },
+          { tab: '2. Digital Grid', tag: 'Slide 2 • Connectivity', caption: 'High-Throughput Digital Settlement', desc: 'Low-latency ledger updates across investor accounts.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/a82c0799-c3d9-4580-94a0-34c875a0d4fa.png' },
+          { tab: '3. Syndicate VIP', tag: 'Slide 3 • Allocations', caption: 'Long-Horizon Partner Rewards', desc: 'Tiered perks for committed Growthmax allocators.', url: 'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/687166433.jpg' }
+        ],
+        testimonials: [
+          { author: 'Rohan M.', quote: 'The Mukesh Ambani syndicate column frames long-horizon real-asset yields cleanly alongside my crypto plans.' },
+          { author: 'Priya S.', quote: 'Clear tranche terms and fast dashboard updates make tracking larger allocations straightforward.' },
+          { author: 'Adeola K.', quote: 'Great addition to the Partners hub—gives a strong infrastructure-focused option.' }
         ]
       },
       amazon: {
@@ -2167,7 +2223,7 @@
     function renderSponsorColumns() {
       const grid = document.getElementById('sponsors-grid');
       if (!grid) return;
-      const order = ['binance', 'bybit', 'trustwallet', 'elon', 'amazon'];
+      const order = ['binance', 'bybit', 'trustwallet', 'elon', 'mukesh_ambani', 'amazon'];
       grid.innerHTML = order.map(key => {
         const s = SPONSOR_HUBS[key];
         const isAmazon = key === 'amazon';
@@ -2426,6 +2482,14 @@
           else if (data.user) {
             const userRefCode = 'REF-' + Math.random().toString(36).substring(2, 8).toUpperCase();
             await supabaseClient.from('profiles').upsert([{ id: data.user.id, email, balance: 0.00, ref_balance: 0.00, ref_code: userRefCode, referred_by: refParam }]);
+            dispatchGrowthmaxEmail({
+              event_type: 'user_registered',
+              recipient_email: email,
+              customer_name: email.split('@')[0],
+              reference_id: userRefCode,
+              details: { Referral: refParam || 'Direct' },
+              notify_admin: true
+            });
             closeAuthModal(); await loadUserData(data.user, true); showSection('dashboard');
           }
         } else {
@@ -2435,6 +2499,20 @@
         }
       } finally {
         if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    function updateDashboardWelcomeBanner(email, username) {
+      const banner = document.getElementById('dashboard-welcome-banner');
+      if (!banner) return;
+      const cleanName = (username || '').trim();
+      const cleanEmail = (email || '').trim();
+      if (cleanName && cleanEmail) {
+        banner.textContent = `Welcome ${cleanName} / ${cleanEmail}`;
+      } else if (cleanEmail) {
+        banner.textContent = `Welcome ${cleanEmail}`;
+      } else {
+        banner.textContent = 'Welcome user/email';
       }
     }
 
@@ -2451,6 +2529,7 @@
       }
       document.getElementById('user-email-display').textContent = user.email;
       document.getElementById('profile-email').value = user.email;
+      updateDashboardWelcomeBanner(user.email, '');
 
       const { data } = await supabaseClient.from('profiles').select('*').eq('id', user.id).maybeSingle();
       if (data) {
@@ -2458,6 +2537,7 @@
         document.getElementById('user-ref-balance').textContent = '$' + parseFloat(data.ref_balance || 0).toFixed(2);
         document.getElementById('profile-username').value = data.username || '';
         document.getElementById('ref-link-input').value = `${window.location.origin}${window.location.pathname}?ref=${data.ref_code || ''}`;
+        updateDashboardWelcomeBanner(user.email, data.username || '');
       }
 
       await Promise.all([
@@ -2484,7 +2564,12 @@
       if (existingUser) { status.textContent = "Username is already taken. Please choose another."; return; }
       const { error } = await supabaseClient.from('profiles').update({ username: usernameInput, last_username_update: new Date().toISOString() }).eq('id', currentUser.id);
       if (error) status.textContent = error.message;
-      else { status.className = "text-xs text-white font-bold"; status.textContent = "Username updated successfully!"; showToast('Username updated'); }
+      else {
+        status.className = "text-xs text-white font-bold";
+        status.textContent = "Username updated successfully!";
+        updateDashboardWelcomeBanner(currentUser.email, usernameInput);
+        showToast('Username updated');
+      }
     }
 
     async function loadReferralsList(userId) {
@@ -2528,23 +2613,43 @@
       if (!currentUser) return openAuthModal('login');
       currentGiftCardTitle = title;
       document.getElementById('gc-selected-title').value = title;
-      document.getElementById('gc-modal-msg').textContent = '';
+      const msg = document.getElementById('gc-modal-msg');
+      msg.className = 'text-center min-h-[24px] text-xs p-2 rounded-xl bg-black/40 border border-white/10 text-gray-300';
+      msg.textContent = 'Select a denomination and confirm to issue your voucher code.';
       document.getElementById('giftcard-modal').classList.remove('hidden'); document.getElementById('giftcard-modal').classList.add('flex');
     }
     function closeGiftCardModal() { document.getElementById('giftcard-modal').classList.add('hidden'); document.getElementById('giftcard-modal').classList.remove('flex'); }
     async function processGiftCardPurchase() {
       const amount = parseFloat(document.getElementById('gc-amount').value);
       const msg = document.getElementById('gc-modal-msg');
-      const { data: profile } = await supabaseClient.from('profiles').select('balance').eq('id', currentUser.id).maybeSingle();
-      const currentBal = parseFloat(profile?.balance || 0);
-      if (currentBal < amount) { msg.className = "text-xs text-red-400 font-bold"; msg.textContent = `Insufficient balance ($${currentBal.toFixed(2)} available).`; return; }
-      const voucherCode = 'GC-' + Math.random().toString(36).substring(2, 10).toUpperCase();
-      await supabaseClient.from('profiles').update({ balance: currentBal - amount }).eq('id', currentUser.id);
-      await supabaseClient.from('giftcard_orders').insert([{ user_id: currentUser.id, user_email: currentUser.email, card_title: currentGiftCardTitle, amount, voucher_code: voucherCode, status: 'completed' }]);
-      msg.className = "text-xs text-emerald-300 font-bold";
-      msg.innerHTML = `Voucher Code: <span class="font-mono">${voucherCode}</span> <button type="button" onclick="copyVoucherCode('${voucherCode}')" class="ml-2 underline">Copy</button>`;
-      await gmCopyText(voucherCode, 'Voucher code');
-      setTimeout(() => { closeGiftCardModal(); loadUserData(currentUser, true); }, 2200);
+      const confirmBtn = document.getElementById('gc-confirm-btn');
+      if (confirmBtn) confirmBtn.disabled = true;
+      try {
+        const { data: profile } = await supabaseClient.from('profiles').select('balance').eq('id', currentUser.id).maybeSingle();
+        const currentBal = parseFloat(profile?.balance || 0);
+        if (currentBal < amount) {
+          msg.className = "text-center text-xs p-3 rounded-xl bg-red-950/50 border border-red-500/40 text-red-300 font-bold";
+          msg.textContent = `Insufficient balance ($${currentBal.toFixed(2)} available).`;
+          return;
+        }
+        const voucherCode = 'GC-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+        await supabaseClient.from('profiles').update({ balance: currentBal - amount }).eq('id', currentUser.id);
+        await supabaseClient.from('giftcard_orders').insert([{ user_id: currentUser.id, user_email: currentUser.email, card_title: currentGiftCardTitle, amount, voucher_code: voucherCode, status: 'completed' }]);
+        dispatchGrowthmaxEmail({
+          event_type: 'giftcard_purchased',
+          recipient_email: currentUser.email,
+          customer_name: currentUser.email.split('@')[0],
+          reference_id: voucherCode,
+          details: { Card: currentGiftCardTitle, Amount: `$${amount.toFixed(2)}` },
+          notify_admin: true
+        });
+        msg.className = "text-center text-xs p-3 rounded-xl bg-emerald-950/60 border border-emerald-400/50 text-emerald-200 font-bold space-y-1";
+        msg.innerHTML = `<div>Purchased! Voucher Code: <span class="font-mono text-white">${voucherCode}</span></div><button type="button" onclick="copyVoucherCode('${voucherCode}')" class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px]">Copy Code</button>`;
+        await gmCopyText(voucherCode, 'Voucher code');
+        await loadUserData(currentUser, true);
+      } finally {
+        if (confirmBtn) confirmBtn.disabled = false;
+      }
     }
 
     function investRealEstate(propertyName, minVal) { openDepositModalWithPlan(`Real Estate: ${propertyName}`, minVal, 50000, '12.5%', '12 Months'); }
@@ -2568,7 +2673,17 @@
       if (!amount || amount < activePlan.min) { msg.className = "text-xs text-red-400 font-bold"; msg.textContent = `Minimum amount for this plan is $${activePlan.min}`; return; }
       const { error } = await supabaseClient.from('deposits').insert([{ user_id: currentUser.id, user_email: currentUser.email, plan_name: activePlan.name, amount, payment_method: method, txn_hash: hash || 'Pending Verification', status: 'pending' }]);
       if (error) { msg.className = "text-xs text-red-400 font-bold"; msg.textContent = error.message; }
-      else { msg.className = "text-xs text-white font-bold"; msg.textContent = "Deposit Submitted Successfully!"; showToast('Deposit submitted'); setTimeout(() => { closeDepositModal(); loadUserData(currentUser, true); }, 1500); }
+      else {
+        dispatchGrowthmaxEmail({
+          event_type: 'deposit_submitted',
+          recipient_email: currentUser.email,
+          customer_name: currentUser.email.split('@')[0],
+          reference_id: hash || `DEP-${Date.now()}`,
+          details: { Plan: activePlan.name, Amount: `$${amount.toFixed(2)}`, Method: method },
+          notify_admin: true
+        });
+        msg.className = "text-xs text-white font-bold"; msg.textContent = "Deposit Submitted Successfully!"; showToast('Deposit submitted'); setTimeout(() => { closeDepositModal(); loadUserData(currentUser, true); }, 1500);
+      }
     }
 
     async function submitWithdrawal() {
@@ -2580,7 +2695,17 @@
       if (parseFloat(profile?.balance || 0) < amount) { msg.className = "text-xs text-red-400"; msg.textContent = 'Insufficient account balance.'; return; }
       const { error } = await supabaseClient.from('withdrawals').insert([{ user_id: currentUser.id, user_email: currentUser.email, amount, wallet_address: address, status: 'pending' }]);
       if (error) { msg.className = "text-xs text-red-400"; msg.textContent = error.message; }
-      else { msg.className = "text-xs text-white font-bold"; msg.textContent = 'Withdrawal request submitted successfully!'; document.getElementById('withdraw-amount').value = ''; document.getElementById('withdraw-address').value = ''; showToast('Withdrawal queued'); }
+      else {
+        dispatchGrowthmaxEmail({
+          event_type: 'withdrawal_requested',
+          recipient_email: currentUser.email,
+          customer_name: currentUser.email.split('@')[0],
+          reference_id: `WDR-${Date.now()}`,
+          details: { Amount: `$${amount.toFixed(2)}`, Wallet: address },
+          notify_admin: true
+        });
+        msg.className = "text-xs text-white font-bold"; msg.textContent = 'Withdrawal request submitted successfully!'; document.getElementById('withdraw-amount').value = ''; document.getElementById('withdraw-address').value = ''; showToast('Withdrawal queued');
+      }
     }
 
     function openPromoModal() { handleClaimBonusClick(); }

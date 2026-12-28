@@ -3,98 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Growthmax Command Centre</title>
+    <title>Growthmax Command Centre — 2026 Crypto Operations</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <style>
         :root {
-            --bg-color: #0b0e14;
-            --card-bg: #131822;
-            --border-color: #212635;
+            --bg-color: #080b10;
+            --bg-elevated: #0e131c;
+            --card-bg: #121824;
+            --border-color: #222b3d;
             --text-main: #e6edf3;
             --text-muted: #8b949e;
             --accent-green: #238636;
             --accent-green-hover: #2ea043;
             --accent-red: #da3633;
             --accent-blue: #1f6feb;
+            --accent-cyan: #22d3ee;
             --gold: #d29922;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-main); padding: 20px; }
-        header { position: sticky; top: 0; z-index: 50; background-color: var(--bg-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 0 15px; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; }
-        h1 { font-size: 1.3rem; color: #ffffff; }
-        .status-badge { background-color: rgba(35, 134, 54, 0.15); color: #3fb950; border: 1px solid #238636; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
-        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 20px; }
-        .metric-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; }
-        .metric-card p { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
-        .metric-card h3 { font-size: 1.35rem; color: #ffffff; }
+        body { background-color: var(--bg-color); color: var(--text-main); padding: 18px; }
+        header {
+            position: sticky; top: 0; z-index: 60;
+            background: rgba(8, 11, 16, 0.92); backdrop-filter: blur(10px);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+            padding: 12px 0 14px; border-bottom: 1px solid var(--border-color); margin-bottom: 18px;
+        }
+        .brand-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        h1 { font-size: 1.25rem; color: #ffffff; letter-spacing: 0.02em; }
+        .sub-tag { font-size: 0.72rem; color: var(--accent-cyan); background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.3); padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+        .status-badge { background-color: rgba(35, 134, 54, 0.15); color: #3fb950; border: 1px solid #238636; padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+        .status-badge.warn { background-color: rgba(210, 153, 34, 0.15); color: #e3b341; border-color: #d29922; }
+        .status-badge.err { background-color: rgba(218, 54, 51, 0.15); color: #f85149; border-color: #da3633; }
+        .admin-chip {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            padding: 5px 10px; border-radius: 8px; font-size: 0.78rem; color: var(--text-main);
+        }
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 18px; }
+        .metric-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px; }
+        .metric-card p { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.04em; }
+        .metric-card h3 { font-size: 1.3rem; color: #ffffff; }
+        .metric-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
         .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-        .tab-btn { background: var(--card-bg); color: var(--text-muted); border: 1px solid var(--border-color); padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.84rem; }
+        .tab-btn { background: var(--card-bg); color: var(--text-muted); border: 1px solid var(--border-color); padding: 8px 13px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 0.82rem; }
         .tab-btn.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
-        .dashboard-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-        .control-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; overflow-x: auto; }
+        .dashboard-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+        .control-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; overflow-x: auto; }
         .card-header-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-        .control-card h2 { font-size: 1.08rem; color: #ffffff; }
+        .control-card h2 { font-size: 1.05rem; color: #ffffff; }
         .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.84rem; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.83rem; }
         th, td { padding: 10px; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
-        th { background-color: #171d29; color: var(--text-muted); white-space: nowrap; }
-        tr:hover { background-color: #18202e; }
-        code { background: #171d29; padding: 2px 6px; border-radius: 4px; color: #79c0ff; font-family: monospace; font-size: 0.78rem; cursor: pointer; }
-        .btn { padding: 6px 10px; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 0.75rem; margin-right: 4px; margin-bottom: 2px; }
+        th { background-color: #171e2d; color: var(--text-muted); white-space: nowrap; font-size: 0.75rem; text-transform: uppercase; }
+        tr:hover { background-color: #182132; }
+        code { background: #171e2d; padding: 2px 6px; border-radius: 4px; color: #79c0ff; font-family: monospace; font-size: 0.76rem; cursor: pointer; }
+        .btn { padding: 6px 10px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.75rem; margin-right: 4px; margin-bottom: 2px; }
         .btn-approve { background-color: var(--accent-green); color: #fff; }
+        .btn-approve:hover { background-color: var(--accent-green-hover); }
         .btn-decline { background-color: var(--accent-red); color: #fff; }
         .btn-primary { background-color: var(--accent-blue); color: #fff; }
-        .btn-secondary { background-color: #212635; color: var(--text-main); }
+        .btn-secondary { background-color: #21293a; color: var(--text-main); border: 1px solid #2e3950; }
         .btn-gold { background-color: #9e6a03; color: #fff; }
-        .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+        .btn-cyan { background-color: #0e7490; color: #fff; }
+        .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; }
         .pill-admin { background: rgba(210, 153, 34, 0.2); color: #e3b341; border: 1px solid #d29922; }
         .pill-moderator { background: rgba(31, 111, 235, 0.2); color: #79c0ff; border: 1px solid #1f6feb; }
         .pill-user { background: rgba(139, 148, 158, 0.15); color: #c9d1d9; border: 1px solid #30363d; }
-        .status-pending { color: var(--gold); font-weight: 600; }
-        .status-approved, .status-active, .status-completed { color: #3fb950; font-weight: 600; }
-        .status-declined, .status-suspended, .status-banned { color: #f85149; font-weight: 600; }
-        .creator-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; background: #0d1117; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); }
-        input, select { background: #0b0e14; border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 10px; border-radius: 6px; font-size: 0.85rem; width: 100%; }
+        .status-pending, .status-queued { color: var(--gold); font-weight: 600; }
+        .status-approved, .status-active, .status-completed, .status-sent { color: #3fb950; font-weight: 600; }
+        .status-declined, .status-suspended, .status-banned, .status-failed { color: #f85149; font-weight: 600; }
+        .creator-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; background: #0d1117; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); }
+        input, select, textarea { background: #0b0e14; border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 10px; border-radius: 6px; font-size: 0.84rem; width: 100%; }
         .text-muted-cell { text-align: center; color: var(--text-muted); padding: 16px; }
         .text-error-cell { text-align: center; color: #f85149; padding: 16px; }
         .amount-green { font-weight: 700; color: #3fb950; }
         .amount-gold { font-weight: 700; color: #e3b341; }
-        .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+        .feed-list { display: grid; gap: 8px; max-height: 260px; overflow-y: auto; }
+        .feed-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #0d1117; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 12px; font-size: 0.8rem; }
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); display: none; align-items: center; justify-content: center; z-index: 120; padding: 16px; }
         .modal-backdrop.open { display: flex; }
-        .modal { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; width: 100%; max-width: 520px; padding: 20px; max-height: 90vh; overflow-y: auto; }
-        .modal h3 { margin-bottom: 14px; font-size: 1.05rem; }
+        .modal { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; width: 100%; max-width: 540px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+        .modal h3 { margin-bottom: 14px; font-size: 1.08rem; }
         .form-group { margin-bottom: 12px; }
         .form-group label { display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px; }
         .perms-grid { display: grid; grid-template-columns: repeat(2, minmax(140px, 1fr)); gap: 8px; background: #0d1117; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); }
         .perm-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; }
         .perm-item input { width: auto; }
-        .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-        .toast { position: fixed; bottom: 20px; right: 20px; background: #1f6feb; color: #fff; padding: 10px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; display: none; z-index: 200; max-width: 90vw; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+        .toast { position: fixed; bottom: 20px; right: 20px; background: #1f6feb; color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; display: none; z-index: 200; max-width: 90vw; }
         .toast.show { display: block; }
+        .auth-gate-banner { background: rgba(210, 153, 34, 0.12); border: 1px solid rgba(210, 153, 34, 0.45); color: #f3d078; padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.84rem; }
+        .auth-gate-banner.show { display: flex; }
+        .kv-box { background: #0d1117; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; font-size: 0.82rem; display: grid; gap: 6px; }
+        .kv-row { display: flex; justify-content: space-between; gap: 12px; }
     </style>
 </head>
 <body>
     <header>
-        <h1>Growthmax Command Centre</h1>
+        <div class="brand-wrap">
+            <h1>Growthmax Command Centre</h1>
+            <span class="sub-tag">2026 OPS</span>
+            <span class="status-badge" id="conn-badge">● Realtime Ready</span>
+        </div>
         <div class="toolbar">
-            <span class="status-badge" id="conn-badge">● Connected</span>
-            <button class="btn btn-secondary" onclick="loadAll()">🔄 Refresh All</button>
+            <div class="admin-chip" id="admin-session-chip">
+                <span id="admin-session-label">Checking session...</span>
+            </div>
+            <button class="btn btn-secondary" onclick="openModal('admin-account-modal')">👤 Admin Hub</button>
+            <button class="btn btn-primary" id="auth-action-btn" onclick="openModal('auth-modal')">Sign In</button>
+            <button class="btn btn-secondary" onclick="loadAll()">🔄 Refresh</button>
         </div>
     </header>
 
+    <div class="auth-gate-banner" id="auth-gate-banner">
+        <span id="auth-gate-text">Sign in with your admin account (<strong>growthmax.official@gmail.com</strong>) to read/approve restricted tables under RLS.</span>
+        <button class="btn btn-gold" onclick="openModal('auth-modal')">Open Admin Sign In</button>
+    </div>
+
     <div class="metrics-grid">
-        <div class="metric-card"><p>Total Users</p><h3 id="stat-usr">0</h3></div>
-        <div class="metric-card"><p>Pending Users</p><h3 id="stat-usr-pending">0</h3></div>
-        <div class="metric-card"><p>Pending Deposits</p><h3 id="stat-dep-pending">0</h3></div>
-        <div class="metric-card"><p>Pending Withdrawals</p><h3 id="stat-wdr-pending">0</h3></div>
-        <div class="metric-card"><p>Bonus Claims</p><h3 id="stat-bonus">0</h3></div>
-        <div class="metric-card"><p>Gift Card Orders</p><h3 id="stat-gc">0</h3></div>
-        <div class="metric-card"><p>Real Estate Capital</p><h3 id="stat-re">$0.00</h3></div>
-        <div class="metric-card"><p>Transaction Volume</p><h3 id="stat-tx">$0.00</h3></div>
+        <div class="metric-card"><p>Total Users</p><h3 id="stat-usr">0</h3><div class="metric-sub">Pending: <span id="stat-usr-pending">0</span></div></div>
+        <div class="metric-card"><p>Treasury Balances</p><h3 id="stat-tvl">$0.00</h3><div class="metric-sub">Ref Pool: <span id="stat-ref-tvl">$0.00</span></div></div>
+        <div class="metric-card"><p>Pending Deposits</p><h3 id="stat-dep-pending">0</h3><div class="metric-sub">Volume: <span id="stat-dep-vol">$0.00</span></div></div>
+        <div class="metric-card"><p>Pending Withdrawals</p><h3 id="stat-wdr-pending">0</h3><div class="metric-sub">Queue: <span id="stat-wdr-vol">$0.00</span></div></div>
+        <div class="metric-card"><p>Bonus Claims</p><h3 id="stat-bonus">0</h3><div class="metric-sub">Pending Queue</div></div>
+        <div class="metric-card"><p>Gift Card Orders</p><h3 id="stat-gc">0</h3><div class="metric-sub">Issued Vouchers</div></div>
+        <div class="metric-card"><p>Real Estate Capital</p><h3 id="stat-re">$0.00</h3><div class="metric-sub">Active Stakes</div></div>
+        <div class="metric-card"><p>Transaction Volume</p><h3 id="stat-tx">$0.00</h3><div class="metric-sub">Ledger Total</div></div>
     </div>
 
     <div class="nav-tabs">
         <button class="tab-btn active" onclick="switchTab('all', this)">All Sections</button>
+        <button class="tab-btn" onclick="switchTab('feed', this)">⚡ Live Feed</button>
         <button class="tab-btn" onclick="switchTab('bonuses', this)">💰 $500 Bonus</button>
         <button class="tab-btn" onclick="switchTab('users', this)">👥 Users</button>
         <button class="tab-btn" onclick="switchTab('deposits', this)">💳 Deposits</button>
@@ -103,9 +142,23 @@
         <button class="tab-btn" onclick="switchTab('re', this)">🏢 Real Estate</button>
         <button class="tab-btn" onclick="switchTab('gc', this)">🎁 Gift Cards</button>
         <button class="tab-btn" onclick="switchTab('tx', this)">📊 Transactions</button>
+        <button class="tab-btn" onclick="switchTab('emails', this)">✉️ Email Engine</button>
     </div>
 
     <div class="dashboard-grid">
+        <section class="control-card" data-section="feed">
+            <div class="card-header-flex">
+                <h2>⚡ Realtime Command Feed &amp; Dispatch</h2>
+                <div class="toolbar">
+                    <button class="btn btn-cyan" onclick="openModal('email-dispatch-modal')">✉️ Send Manual Email</button>
+                    <button class="btn btn-secondary" onclick="clearLiveFeed()">Clear Feed</button>
+                </div>
+            </div>
+            <div class="feed-list" id="live-feed-list">
+                <div class="feed-item"><span>Listening for live Supabase postgres_changes events...</span><span class="pill pill-user">IDLE</span></div>
+            </div>
+        </section>
+
         <section class="control-card" data-section="bonuses">
             <div class="card-header-flex">
                 <h2>💰 $500 Instant Bonus &amp; Promo Approvals</h2>
@@ -131,7 +184,13 @@
             <div class="card-header-flex">
                 <h2>👥 Users &amp; Permissions Directory</h2>
                 <div class="toolbar">
-                    <input type="text" id="user-search" placeholder="Search email, username, ID..." oninput="renderUsers()" style="width:200px;">
+                    <input type="text" id="user-search" placeholder="Search email, username, ID..." oninput="renderUsers()" style="width:220px;">
+                    <select id="user-role-filter" onchange="renderUsers()" style="width:130px;">
+                        <option value="all">All Roles</option>
+                        <option value="admin">admin</option>
+                        <option value="moderator">moderator</option>
+                        <option value="user">user</option>
+                    </select>
                     <button class="btn btn-secondary" onclick="exportToCSV('profiles')">📥 Export CSV</button>
                 </div>
             </div>
@@ -144,7 +203,15 @@
         <section class="control-card" data-section="deposits">
             <div class="card-header-flex">
                 <h2>💳 Deposits Control Centre</h2>
-                <button class="btn btn-secondary" onclick="exportToCSV('deposits')">📥 Export CSV</button>
+                <div class="toolbar">
+                    <select id="dep-status-filter" onchange="renderDeposits()" style="width:140px;">
+                        <option value="all">All Statuses</option>
+                        <option value="pending">pending</option>
+                        <option value="approved">approved</option>
+                        <option value="declined">declined</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="exportToCSV('deposits')">📥 Export CSV</button>
+                </div>
             </div>
             <table>
                 <thead><tr><th>User / Email</th><th>Plan</th><th>Amount</th><th>Method</th><th>Tx Hash</th><th>Status</th><th>Action</th></tr></thead>
@@ -155,7 +222,15 @@
         <section class="control-card" data-section="withdrawals">
             <div class="card-header-flex">
                 <h2>💸 Withdrawals Control Centre</h2>
-                <button class="btn btn-secondary" onclick="exportToCSV('withdrawals')">📥 Export CSV</button>
+                <div class="toolbar">
+                    <select id="wdr-status-filter" onchange="renderWithdrawals()" style="width:140px;">
+                        <option value="all">All Statuses</option>
+                        <option value="pending">pending</option>
+                        <option value="approved">approved</option>
+                        <option value="declined">declined</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="exportToCSV('withdrawals')">📥 Export CSV</button>
+                </div>
             </div>
             <table>
                 <thead><tr><th>User / Email</th><th>Amount</th><th>Wallet Address</th><th>Status</th><th>Action</th></tr></thead>
@@ -194,6 +269,73 @@
                 <tbody id="tx-body"><tr><td colspan="6" class="text-muted-cell">Loading...</td></tr></tbody>
             </table>
         </section>
+
+        <section class="control-card" data-section="emails">
+            <div class="card-header-flex">
+                <h2>✉️ Email Engine Audit Logs</h2>
+                <button class="btn btn-secondary" onclick="exportToCSV('email_logs')">📥 Export CSV</button>
+            </div>
+            <table>
+                <thead><tr><th>Recipient</th><th>Event</th><th>Reference</th><th>Status</th><th>Time</th></tr></thead>
+                <tbody id="email-logs-body"><tr><td colspan="5" class="text-muted-cell">Loading...</td></tr></tbody>
+            </table>
+        </section>
+    </div>
+
+    <!-- AUTH MODAL -->
+    <div class="modal-backdrop" id="auth-modal">
+        <div class="modal">
+            <h3>Admin Sign In</h3>
+            <div class="form-group">
+                <label>Admin Email</label>
+                <input type="email" id="auth-email" value="growthmax.official@gmail.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="auth-password" placeholder="Enter Supabase password">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('auth-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="signInAdmin()">Sign In</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN ACCOUNT HUB MODAL -->
+    <div class="modal-backdrop" id="admin-account-modal">
+        <div class="modal">
+            <h3>Admin Account &amp; Session Hub</h3>
+            <div class="kv-box" id="admin-hub-details">
+                <div class="kv-row"><span>Status</span><span>Loading...</span></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('admin-account-modal')">Close</button>
+                <button class="btn btn-decline" onclick="signOutAdmin()">Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EMAIL DISPATCH MODAL -->
+    <div class="modal-backdrop" id="email-dispatch-modal">
+        <div class="modal">
+            <h3>Dispatch Growthmax Email</h3>
+            <div class="form-group"><label>Recipient Email</label><input type="email" id="mail-to" placeholder="investor@example.com"></div>
+            <div class="form-group">
+                <label>Event Type</label>
+                <select id="mail-event">
+                    <option value="deposit_approved">deposit_approved</option>
+                    <option value="withdrawal_approved">withdrawal_approved</option>
+                    <option value="bonus_credited">bonus_credited</option>
+                    <option value="admin_notice">admin_notice</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Reference ID</label><input type="text" id="mail-ref" placeholder="TX-2026-001"></div>
+            <div class="form-group"><label>Summary Note</label><textarea id="mail-note" rows="3" placeholder="Optional details..."></textarea></div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('email-dispatch-modal')">Cancel</button>
+                <button class="btn btn-cyan" onclick="sendManualEmail()">Send via Engine</button>
+            </div>
+        </div>
     </div>
 
     <!-- USER MODAL -->
@@ -258,9 +400,13 @@
     <script>
         const SUPABASE_URL = 'https://psbokzosswthttvxppcf.supabase.co';
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBzYm9rem9zc3d0aHR0dnhwcGNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA5NjYzNDYsImV4cCI6MjEwNjU0MjM0Nn0.diXojuSglO9Q26IbsYG8JsHHvyrbxnHsz9KtFnZnD7E';
+        const EMAIL_ENGINE_URL = `${SUPABASE_URL}/functions/v1/growthmax-email-engine`;
         const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        const CACHE = { users: [], deposits: [], withdrawals: [], recovery: [], re: [], gcOrders: [], tx: [] };
+        const CACHE = { users: [], deposits: [], withdrawals: [], recovery: [], re: [], gcOrders: [], tx: [], emails: [] };
+        let currentSessionUser = null;
+        let isAdminVerified = false;
+        let realtimeChannel = null;
 
         function esc(str) {
             return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -271,9 +417,10 @@
             el.style.background = isError ? '#da3633' : '#238636';
             el.classList.add('show');
             clearTimeout(el._t);
-            el._t = setTimeout(() => el.classList.remove('show'), 3500);
+            el._t = setTimeout(() => el.classList.remove('show'), 3600);
         }
         function copyText(val) { navigator.clipboard?.writeText(String(val)); showToast('Copied'); }
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
         function closeModal(id) { document.getElementById(id).classList.remove('open'); }
         function switchTab(tab, btn) {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -283,6 +430,81 @@
             });
         }
 
+        function pushFeed(title, badge = 'EVENT') {
+            const list = document.getElementById('live-feed-list');
+            if (!list) return;
+            const time = new Date().toLocaleTimeString();
+            const row = document.createElement('div');
+            row.className = 'feed-item';
+            row.innerHTML = `<span><strong>${esc(time)}</strong> — ${esc(title)}</span><span class="pill pill-moderator">${esc(badge)}</span>`;
+            list.prepend(row);
+            while (list.children.length > 30) list.removeChild(list.lastChild);
+        }
+        function clearLiveFeed() {
+            document.getElementById('live-feed-list').innerHTML = `<div class="feed-item"><span>Feed cleared.</span><span class="pill pill-user">READY</span></div>`;
+        }
+
+        async function refreshAuthState() {
+            const { data: { session } } = await client.auth.getSession();
+            currentSessionUser = session?.user || null;
+            isAdminVerified = false;
+
+            const chip = document.getElementById('admin-session-label');
+            const authBtn = document.getElementById('auth-action-btn');
+            const banner = document.getElementById('auth-gate-banner');
+            const badge = document.getElementById('conn-badge');
+            const hub = document.getElementById('admin-hub-details');
+
+            if (!currentSessionUser) {
+                chip.textContent = 'Signed out (anon)';
+                authBtn.textContent = 'Sign In';
+                banner.classList.add('show');
+                badge.textContent = '● Auth Required';
+                badge.className = 'status-badge warn';
+                hub.innerHTML = `<div class="kv-row"><span>Session</span><span>Not signed in</span></div>`;
+                return;
+            }
+
+            const { data: prof } = await client.from('profiles').select('email, username, role, status').eq('id', currentSessionUser.id).maybeSingle();
+            const role = (prof?.role || 'user').toLowerCase();
+            isAdminVerified = ['admin', 'superadmin', 'owner'].includes(role);
+
+            chip.innerHTML = `<strong>${esc(currentSessionUser.email)}</strong> <span class="pill pill-${esc(isAdminVerified ? 'admin' : 'user')}">${esc(role)}</span>`;
+            authBtn.textContent = 'Switch Account';
+            banner.classList.toggle('show', !isAdminVerified);
+            document.getElementById('auth-gate-text').innerHTML = `Signed in as <strong>${esc(currentSessionUser.email)}</strong> (role: <code>${esc(role)}</code>). Promote to <code>admin</code> in Supabase <code>profiles</code> for full write access.`;
+
+            badge.textContent = isAdminVerified ? '● Admin Connected' : '● Restricted Role';
+            badge.className = isAdminVerified ? 'status-badge' : 'status-badge warn';
+
+            hub.innerHTML = `
+                <div class="kv-row"><span>Email</span><strong>${esc(currentSessionUser.email)}</strong></div>
+                <div class="kv-row"><span>User ID</span><code>${esc(currentSessionUser.id)}</code></div>
+                <div class="kv-row"><span>Role</span><span class="pill pill-${esc(isAdminVerified ? 'admin' : 'user')}">${esc(role)}</span></div>
+                <div class="kv-row"><span>Status</span><span>${esc(prof?.status || 'active')}</span></div>
+            `;
+        }
+
+        async function signInAdmin() {
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-password').value;
+            if (!email || !password) return showToast('Enter email and password.', true);
+            const { error } = await client.auth.signInWithPassword({ email, password });
+            if (error) return showToast(error.message, true);
+            closeModal('auth-modal');
+            showToast('Signed in');
+            await refreshAuthState();
+            loadAll();
+        }
+
+        async function signOutAdmin() {
+            await client.auth.signOut();
+            closeModal('admin-account-modal');
+            showToast('Signed out');
+            await refreshAuthState();
+            loadAll();
+        }
+
         async function updateVerified(table, id, payload) {
             const { data, error } = await client.from(table).update(payload).eq('id', id).select();
             if (error) return { ok: false, error: error.message };
@@ -290,10 +512,35 @@
             return { ok: true, row: data[0] };
         }
 
-        window.onload = () => loadAll();
+        function initRealtime() {
+            if (realtimeChannel) client.removeChannel(realtimeChannel);
+            realtimeChannel = client.channel('growthmax-admin-live')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'deposits' }, p => { pushFeed(`Deposits ${p.eventType}`, 'DEPOSIT'); fetchAdminDeposits(); })
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'withdrawals' }, p => { pushFeed(`Withdrawals ${p.eventType}`, 'WITHDRAW'); fetchWithdrawals(); })
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'bonus_claims' }, p => { pushFeed(`Bonus ${p.eventType}`, 'BONUS'); fetchBonusClaims(); })
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'email_logs' }, p => { pushFeed(`Email log ${p.eventType}`, 'EMAIL'); fetchEmailLogs(); })
+                .subscribe();
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            await refreshAuthState();
+            initRealtime();
+            loadAll();
+            client.auth.onAuthStateChange(async () => {
+                await refreshAuthState();
+                loadAll();
+            });
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+            if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); document.getElementById('user-search')?.focus(); }
+            if ((e.key === 'r' || e.key === 'R') && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) loadAll();
+        });
+
         function loadAll() {
             fetchUsers(); fetchBonusClaims(); fetchAdminDeposits(); fetchWithdrawals();
-            fetchRecoveryProfiles(); fetchRealEstate(); fetchGiftCardOrders(); fetchTransactions();
+            fetchRecoveryProfiles(); fetchRealEstate(); fetchGiftCardOrders(); fetchTransactions(); fetchEmailLogs();
         }
 
         function populateBonusUserSelect() {
@@ -306,9 +553,9 @@
 
         async function fetchBonusClaims() {
             const tbody = document.getElementById('bonus-claims-body');
-            const { data, error } = await client.from('bonus_claims').select('*').order('created_at', { ascending: false });
+            const { data, error } = await client.from('bonus_claims').select('*').order('claimed_at', { ascending: false });
             if (error) { tbody.innerHTML = `<tr><td colspan="5" class="text-error-cell">${esc(error.message)}</td></tr>`; return; }
-            document.getElementById('stat-bonus').textContent = (data || []).filter(b => (b.status || '').toLowerCase() === 'pending').length;
+            document.getElementById('stat-bonus').textContent = (data || []).filter(b => (b.status || 'pending').toLowerCase() === 'pending').length;
             tbody.innerHTML = (data || []).length ? data.map(b => `<tr>
                 <td>${esc(b.user_email || b.user_id)}</td>
                 <td>${esc(b.bonus_type || '$500 Instant Bonus')}</td>
@@ -349,8 +596,12 @@
             const { data, error } = await client.from('profiles').select('*').order('created_at', { ascending: false });
             if (error) { tbody.innerHTML = `<tr><td colspan="8" class="text-error-cell">${esc(error.message)}</td></tr>`; return; }
             CACHE.users = data || [];
+            const tvl = CACHE.users.reduce((s, u) => s + Number(u.balance || 0), 0);
+            const refTvl = CACHE.users.reduce((s, u) => s + Number(u.ref_balance || 0), 0);
             document.getElementById('stat-usr').textContent = CACHE.users.length;
             document.getElementById('stat-usr-pending').textContent = CACHE.users.filter(u => (u.status || '').toLowerCase() === 'pending').length;
+            document.getElementById('stat-tvl').textContent = `$${tvl.toFixed(2)}`;
+            document.getElementById('stat-ref-tvl').textContent = `$${refTvl.toFixed(2)}`;
             populateBonusUserSelect();
             renderUsers();
         }
@@ -362,7 +613,12 @@
 
         function renderUsers() {
             const q = (document.getElementById('user-search')?.value || '').trim().toLowerCase();
-            const list = CACHE.users.filter(u => !q || `${u.id} ${u.email} ${u.username} ${u.full_name}`.toLowerCase().includes(q));
+            const roleFilter = document.getElementById('user-role-filter')?.value || 'all';
+            const list = CACHE.users.filter(u => {
+                const r = (u.role || 'user').toLowerCase();
+                if (roleFilter !== 'all' && r !== roleFilter) return false;
+                return !q || `${u.id} ${u.email} ${u.username} ${u.full_name}`.toLowerCase().includes(q);
+            });
             const tbody = document.getElementById('users-body');
             tbody.innerHTML = list.length ? list.map(u => {
                 const role = (u.role || 'user').toLowerCase();
@@ -410,7 +666,7 @@
             document.getElementById('perm-withdraw').checked = !!perms.withdraw;
             document.getElementById('perm-re').checked = !!perms.real_estate;
             document.getElementById('perm-gc').checked = !!perms.gift_cards;
-            document.getElementById('user-modal').classList.add('open');
+            openModal('user-modal');
         }
 
         async function saveUserModal() {
@@ -442,15 +698,25 @@
             const tbody = document.getElementById('admin-deposits-table-body');
             if (error) { tbody.innerHTML = `<tr><td colspan="7" class="text-error-cell">${esc(error.message)}</td></tr>`; return; }
             CACHE.deposits = data || [];
-            document.getElementById('stat-dep-pending').textContent = CACHE.deposits.filter(d => (d.status || '').toLowerCase() === 'pending').length;
-            tbody.innerHTML = CACHE.deposits.length ? CACHE.deposits.map(dep => {
+            const pending = CACHE.deposits.filter(d => (d.status || '').toLowerCase() === 'pending');
+            const vol = pending.reduce((s, d) => s + Number(d.amount || 0), 0);
+            document.getElementById('stat-dep-pending').textContent = pending.length;
+            document.getElementById('stat-dep-vol').textContent = `$${vol.toFixed(2)}`;
+            renderDeposits();
+        }
+
+        function renderDeposits() {
+            const filter = document.getElementById('dep-status-filter')?.value || 'all';
+            const list = CACHE.deposits.filter(d => filter === 'all' || (d.status || 'pending').toLowerCase() === filter);
+            const tbody = document.getElementById('admin-deposits-table-body');
+            tbody.innerHTML = list.length ? list.map(dep => {
                 const st = (dep.status || 'pending').toLowerCase();
                 return `<tr>
                     <td>${esc(dep.user_email || dep.user_id)}</td>
                     <td>${esc(dep.plan_name || 'Deposit')}</td>
                     <td class="amount-green">$${Number(dep.amount || 0).toFixed(2)}</td>
                     <td>${esc(dep.payment_method || 'Crypto')}</td>
-                    <td><code>${esc(String(dep.txn_hash || 'Pending').slice(0, 12))}</code></td>
+                    <td><code onclick="copyText('${esc(dep.txn_hash || '')}')">${esc(String(dep.txn_hash || 'Pending').slice(0, 12))}</code></td>
                     <td class="status-${esc(st)}">${esc(st)}</td>
                     <td>
                         <button class="btn btn-primary" onclick="openRecordModal('deposits','${esc(dep.id)}')">Edit</button>
@@ -478,13 +744,23 @@
             const tbody = document.getElementById('withdrawals-body');
             if (error) { tbody.innerHTML = `<tr><td colspan="5" class="text-error-cell">${esc(error.message)}</td></tr>`; return; }
             CACHE.withdrawals = data || [];
-            document.getElementById('stat-wdr-pending').textContent = CACHE.withdrawals.filter(w => (w.status || '').toLowerCase() === 'pending').length;
-            tbody.innerHTML = CACHE.withdrawals.length ? CACHE.withdrawals.map(w => {
+            const pending = CACHE.withdrawals.filter(w => (w.status || '').toLowerCase() === 'pending');
+            const vol = pending.reduce((s, w) => s + Number(w.amount || 0), 0);
+            document.getElementById('stat-wdr-pending').textContent = pending.length;
+            document.getElementById('stat-wdr-vol').textContent = `$${vol.toFixed(2)}`;
+            renderWithdrawals();
+        }
+
+        function renderWithdrawals() {
+            const filter = document.getElementById('wdr-status-filter')?.value || 'all';
+            const list = CACHE.withdrawals.filter(w => filter === 'all' || (w.status || 'pending').toLowerCase() === filter);
+            const tbody = document.getElementById('withdrawals-body');
+            tbody.innerHTML = list.length ? list.map(w => {
                 const st = (w.status || 'pending').toLowerCase();
                 return `<tr>
                     <td>${esc(w.user_email || w.user_id)}</td>
                     <td class="amount-green">$${Number(w.amount || 0).toFixed(2)}</td>
-                    <td><code>${esc(w.wallet_address || 'N/A')}</code></td>
+                    <td><code onclick="copyText('${esc(w.wallet_address || '')}')">${esc(w.wallet_address || 'N/A')}</code></td>
                     <td class="status-${esc(st)}">${esc(st)}</td>
                     <td>
                         <button class="btn btn-primary" onclick="openRecordModal('withdrawals','${esc(w.id)}')">Edit</button>
@@ -522,7 +798,7 @@
             document.getElementById('edit-rec-id').value = rec.id;
             document.getElementById('edit-rec-amount').value = rec.amount ?? 0;
             document.getElementById('edit-rec-status').value = (rec.status || 'pending').toLowerCase();
-            document.getElementById('record-modal').classList.add('open');
+            openModal('record-modal');
         }
 
         async function saveRecordModal() {
@@ -578,7 +854,7 @@
             CACHE.gcOrders = data || [];
             document.getElementById('stat-gc').textContent = CACHE.gcOrders.length;
             document.getElementById('gc-orders-body').innerHTML = CACHE.gcOrders.length ? CACHE.gcOrders.map(r => `<tr>
-                <td>${esc(r.user_email || r.user_id)}</td><td>${esc(r.card_title)}</td><td><code>${esc(r.voucher_code)}</code></td><td>$${Number(r.amount || 0).toFixed(2)}</td><td>${esc(r.status || 'completed')}</td><td>—</td>
+                <td>${esc(r.user_email || r.user_id)}</td><td>${esc(r.card_title)}</td><td><code onclick="copyText('${esc(r.voucher_code)}')">${esc(r.voucher_code)}</code></td><td>$${Number(r.amount || 0).toFixed(2)}</td><td>${esc(r.status || 'completed')}</td><td>—</td>
             </tr>`).join('') : `<tr><td colspan="6" class="text-muted-cell">No orders.</td></tr>`;
         }
 
@@ -588,6 +864,43 @@
             let total = 0;
             document.getElementById('tx-body').innerHTML = CACHE.tx.length ? CACHE.tx.map(r => { total += Number(r.amount || 0); return `<tr><td><code>${esc(r.user_id)}</code></td><td>${esc(r.type)}</td><td>$${Number(r.amount || 0).toFixed(2)}</td><td>${esc(r.method)}</td><td>${esc(r.status)}</td><td>—</td></tr>`; }).join('') : `<tr><td colspan="6" class="text-muted-cell">No transactions.</td></tr>`;
             document.getElementById('stat-tx').textContent = `$${total.toFixed(2)}`;
+        }
+
+        async function fetchEmailLogs() {
+            const tbody = document.getElementById('email-logs-body');
+            const { data, error } = await client.from('email_logs').select('*').order('created_at', { ascending: false }).limit(50);
+            if (error) { tbody.innerHTML = `<tr><td colspan="5" class="text-error-cell">${esc(error.message)}</td></tr>`; return; }
+            CACHE.emails = data || [];
+            tbody.innerHTML = CACHE.emails.length ? CACHE.emails.map(e => {
+                const st = (e.status || 'queued').toLowerCase();
+                return `<tr>
+                    <td>${esc(e.recipient_email)}</td>
+                    <td><code>${esc(e.event_type)}</code></td>
+                    <td>${esc(e.reference_id || '—')}</td>
+                    <td class="status-${esc(st)}">${esc(st)}</td>
+                    <td>${esc(e.created_at ? new Date(e.created_at).toLocaleString() : '—')}</td>
+                </tr>`;
+            }).join('') : `<tr><td colspan="5" class="text-muted-cell">No email logs.</td></tr>`;
+        }
+
+        async function sendManualEmail() {
+            const to = document.getElementById('mail-to').value.trim();
+            const eventType = document.getElementById('mail-event').value;
+            const refId = document.getElementById('mail-ref').value.trim() || `ADM-${Date.now()}`;
+            const note = document.getElementById('mail-note').value.trim();
+            if (!to) return showToast('Recipient email required.', true);
+
+            const { data: { session } } = await client.auth.getSession();
+            const token = session?.access_token || SUPABASE_KEY;
+            const res = await fetch(EMAIL_ENGINE_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ event_type: eventType, recipient_email: to, reference_id: refId, details: { Note: note || 'Dispatched from Command Centre' }, notify_admin: true })
+            });
+            if (!res.ok) return showToast(`Email engine HTTP ${res.status}`, true);
+            closeModal('email-dispatch-modal');
+            showToast('Email dispatched');
+            fetchEmailLogs();
         }
 
         async function exportToCSV(tableName) {

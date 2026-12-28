@@ -199,12 +199,64 @@
       border-bottom: 1px solid rgba(220, 38, 38, 0.25);
     }
 
-    /* Mobile Slide-In Navigation Drawer */
+    /* Animated Menu Toggle Button (Hamburger -> X) */
+    .menu-toggle-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 0.75rem;
+      background: linear-gradient(145deg, rgba(24, 10, 36, 0.95), rgba(10, 5, 16, 0.95));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .menu-toggle-btn:hover {
+      border-color: rgba(52, 211, 153, 0.85);
+      transform: scale(1.04);
+    }
+
+    .menu-toggle-btn .menu-bar {
+      width: 20px;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: #ecfdf5;
+      transform-origin: center;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.25s ease;
+    }
+
+    .menu-toggle-btn.is-open {
+      border-color: rgba(52, 211, 153, 0.95);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+      transform: scale(1.05) rotate(90deg);
+    }
+
+    .menu-toggle-btn.is-open .menu-bar:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+      background-color: #34d399;
+    }
+
+    .menu-toggle-btn.is-open .menu-bar:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0.2);
+    }
+
+    .menu-toggle-btn.is-open .menu-bar:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+      background-color: #34d399;
+    }
+
+    /* Mobile Slide-In Navigation Drawer (Redesigned Folder & Single-Colour Hubs List) */
     .menu-overlay {
       position: fixed;
       inset: 0;
-      background-color: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px);
+      background-color: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
       z-index: 9998;
       opacity: 0;
       pointer-events: none;
@@ -221,22 +273,84 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: 300px;
-      max-width: 85vw;
-      background-color: #0f172a;
-      border-left: 1px solid #1e293b;
+      width: 312px;
+      max-width: 86vw;
+      background: linear-gradient(180deg, #0b1614 0%, #091112 52%, #07090f 100%);
+      border-left: 1px solid rgba(16, 185, 129, 0.35);
       z-index: 9999;
-      padding: 1.5rem;
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
       overflow-y: auto;
       transform: translateX(100%);
-      transition: transform 0.3s ease-in-out;
-      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -14px 0 38px rgba(0, 0, 0, 0.85);
     }
 
     .menu-drawer.active {
       transform: translateX(0);
+    }
+
+    .drawer-folder {
+      border-radius: 1rem;
+      background: rgba(16, 185, 129, 0.07);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 0.75rem;
+      box-shadow: inset 0 1px 0 rgba(167, 243, 208, 0.12);
+    }
+
+    .drawer-folder-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.25rem 0.35rem 0.6rem;
+      margin-bottom: 0.45rem;
+      border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .hubs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .hub-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.62rem 0.78rem;
+      border-radius: 0.72rem;
+      background: rgba(6, 78, 59, 0.28);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      color: #a7f3d0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: left;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .hub-list-item:hover {
+      transform: translateX(-3px);
+      background: rgba(16, 185, 129, 0.26);
+      border-color: rgba(110, 231, 183, 0.6);
+      color: #ecfdf5;
+    }
+
+    .hub-list-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .hub-list-item i {
+      color: #34d399 !important;
+      flex-shrink: 0;
     }
 
     :root {
@@ -532,10 +646,17 @@
           </button>
         </div>
 
-        <button id="menuToggleBtn" onclick="toggleMobileMenu(true)" class="md:hidden p-2.5 rounded-xl bg-blackberry-card/80 border border-red-500/30 text-white focus:outline-none hover:border-red-500/60 transition-all">
-          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M3 6C3 5.44772 3.44772 5 4 5H20C20.5523 5 21 5.44772 21 6C21 6.55228 20.5523 7 20 7H4C3.44772 7 3 6.55228 3 6ZM3 12C3 11.4477 3.44772 11 4 11H20C20.5523 11 21 11.4477 21 12C21 12.5522 20.5523 13 20 13H4C3.44772 13 3 12.5522 3 12ZM3 18C3 17.4477 3.44772 17 4 17H20C20.5523 17 21 17.4477 21 18C21 18.5522 20.5523 19 20 19H4C3.44772 19 3 18.5522 3 18Z" />
-          </svg>
+        <button
+          id="menuToggleBtn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          onclick="toggleMobileMenu()"
+          class="md:hidden menu-toggle-btn focus:outline-none"
+        >
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
         </button>
       </div>
     </div>
@@ -543,59 +664,84 @@
 
   <!-- Mobile Slide-In Navigation Drawer -->
   <div id="mobile-menu-overlay" class="menu-overlay" onclick="toggleMobileMenu(false)"></div>
-  <aside id="mobile-menu-drawer" class="menu-drawer">
-    <div class="flex items-center justify-between pb-4 mb-4 border-b border-gray-800">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center font-bold text-red-500">G</div>
-        <span class="font-bold text-white tracking-wider">GROWTHMAX</span>
+  <aside id="mobile-menu-drawer" class="menu-drawer" aria-label="Mobile Navigation Drawer">
+    <div class="flex items-center justify-between pb-4 mb-4 border-b border-emerald-500/25">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center font-black text-emerald-300">G</div>
+        <div>
+          <span class="font-black text-white tracking-wider block leading-none">GROWTHMAX</span>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">Hubs Folder</span>
+        </div>
       </div>
-      <button onclick="toggleMobileMenu(false)" class="text-gray-400 hover:text-white p-2">
-        <i data-lucide="x" class="w-6 h-6"></i>
+      <button onclick="toggleMobileMenu(false)" aria-label="Close navigation menu" class="text-emerald-300 hover:text-emerald-100 p-2 rounded-lg hover:bg-emerald-500/10 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
 
-    <nav class="flex flex-col space-y-2">
-      <button onclick="showSection('landing'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800/60 hover:text-white transition">
-        <i data-lucide="home" class="w-5 h-5 text-purple-400"></i><span class="font-medium">Home</span>
-      </button>
-      <button onclick="scrollToHub('about'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800/60 hover:text-white transition">
-        <i data-lucide="info" class="w-5 h-5 text-red-400"></i><span class="font-medium">About Us</span>
-      </button>
-      <button onclick="scrollToHub('services'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800/60 hover:text-white transition">
-        <i data-lucide="trending-up" class="w-5 h-5 text-emerald-400"></i><span class="font-medium">Yield Plans</span>
-      </button>
-      <button onclick="scrollToHub('iphone18-showcase'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-emerald-300 hover:bg-gray-800/60 hover:text-white transition">
-        <i data-lucide="smartphone" class="w-5 h-5 text-emerald-400"></i><span class="font-medium">iPhone 18 Pro Max</span>
-      </button>
-      <button onclick="scrollToHub('partnerships'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-amber-300 hover:bg-gray-800/60 hover:text-white transition">
-        <i data-lucide="handshake" class="w-5 h-5 text-amber-400"></i><span class="font-medium">Partners & Sponsors</span>
-      </button>
-      <button onclick="scrollToHub('executives'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800/60 hover:text-white transition">
-        <i data-lucide="users" class="w-5 h-5 text-blue-400"></i><span class="font-medium">Executives</span>
-      </button>
-      <button onclick="scrollToHub('realestate'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800/60 hover:text-white transition">
-        <i data-lucide="building" class="w-5 h-5 text-amber-400"></i><span class="font-medium">Real Estate</span>
-      </button>
-      <button onclick="scrollToHub('giftcards'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800/60 hover:text-white transition">
-        <i data-lucide="gift" class="w-5 h-5 text-pink-400"></i><span class="font-medium">Gift Cards</span>
-      </button>
-      <button onclick="scrollToHub('faq'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800/60 hover:text-white transition">
-        <i data-lucide="help-circle" class="w-5 h-5 text-cyan-400"></i><span class="font-medium">FAQ</span>
-      </button>
-      <button onclick="scrollToHub('london-hq'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-red-300 hover:bg-gray-800/60 hover:text-white transition">
-        <i data-lucide="map-pin" class="w-5 h-5 text-red-400"></i><span class="font-medium">London HQ</span>
-      </button>
-      <button onclick="openBonusHubModal(); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-amber-300 hover:bg-gray-800/60 hover:text-white transition">
-        <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i><span class="font-medium">Bonus Hub</span>
-      </button>
-      <button onclick="showSection('dashboard'); toggleMobileMenu(false);" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800/60 hover:text-white transition">
-        <i data-lucide="layout-dashboard" class="w-5 h-5 text-indigo-400"></i><span class="font-medium">Dashboard</span>
-      </button>
-    </nav>
+    <div class="drawer-folder">
+      <div class="drawer-folder-header">
+        <span class="inline-flex items-center gap-1.5">
+          <i data-lucide="folder-open" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>Hubs List</span>
+        </span>
+        <span class="font-mono text-[9px] text-emerald-300/80">12</span>
+      </div>
 
-    <div class="mt-auto pt-6 border-t border-gray-800 flex flex-col space-y-3">
-      <button onclick="openAuthModal('login'); toggleMobileMenu(false);" class="w-full py-2.5 px-4 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 font-semibold border border-purple-500/30 transition text-center">Sign In</button>
-      <button onclick="signOutUser(); toggleMobileMenu(false);" class="w-full py-2.5 px-4 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 font-semibold border border-red-500/20 transition flex items-center justify-center space-x-2">
+      <nav id="hubs-list" class="hubs-list">
+        <button onclick="showSection('landing'); toggleMobileMenu(false);" class="hub-list-item">
+          <span class="hub-list-item-left"><i data-lucide="home" class="w-4 h-4"></i><span>Home</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
+        </button>
+        <button onclick="scrollToHub('about'); toggleMobileMenu(false);" class="hub-list-item">
+          <span class="hub-list-item-left"><i data-lucide="info" class="w-4 h-4"></i><span>About Us</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
+        </button>
+        <button onclick="scrollToHub('services'); toggleMobileMenu(false);" class="hub-list-item">
+          <span class="hub-list-item-left"><i data-lucide="trending-up" class="w-4 h-4"></i><span>Yield Plans</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
+        </button>
+        <button onclick="scrollToHub('iphone18-showcase'); toggleMobileMenu(false);" class="hub-list-item">
+          <span class="hub-list-item-left"><i data-lucide="smartphone" class="w-4 h-4"></i><span>iPhone 18 Pro Max</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
+        </button>
+        <button onclick="scrollToHub('partnerships'); toggleMobileMenu(false);" class="hub-list-item">
+          <span class="hub-list-item-left"><i data-lucide="handshake" class="w-4 h-4"></i><span>Partners &amp; Sponsors</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
+        </button>
+        <button onclick="scrollToHub('executives'); toggleMobileMenu(false);" class="hub-list-item">
+          <span class="hub-list-item-left"><i data-lucide="users" class="w-4 h-4"></i><span>Executives</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
+        </button>
+        <button onclick="scrollToHub('realestate'); toggleMobileMenu(false);" class="hub-list-item">
+          <span class="hub-list-item-left"><i data-lucide="building" class="w-4 h-4"></i><span>Real Estate</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
+        </button>
+        <button onclick="scrollToHub('giftcards'); toggleMobileMenu(false);" class="hub-list-item">
+          <span class="hub-list-item-left"><i data-lucide="gift" class="w-4 h-4"></i><span>Gift Cards</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
+        </button>
+        <button onclick="scrollToHub('faq'); toggleMobileMenu(false);" class="hub-list-item">
+          <span class="hub-list-item-left"><i data-lucide="help-circle" class="w-4 h-4"></i><span>FAQ</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
+        </button>
+        <button onclick="scrollToHub('london-hq'); toggleMobileMenu(false);" class="hub-list-item">
+          <span class="hub-list-item-left"><i data-lucide="map-pin" class="w-4 h-4"></i><span>London HQ</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
+        </button>
+        <button onclick="openBonusHubModal(); toggleMobileMenu(false);" class="hub-list-item">
+          <span class="hub-list-item-left"><i data-lucide="sparkles" class="w-4 h-4"></i><span>Bonus Hub</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
+        </button>
+        <button onclick="showSection('dashboard'); toggleMobileMenu(false);" class="hub-list-item">
+          <span class="hub-list-item-left"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Dashboard</span></span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-70"></i>
+        </button>
+      </nav>
+    </div>
+
+    <div class="mt-auto pt-6 border-t border-emerald-500/20 flex flex-col space-y-3">
+      <button onclick="openAuthModal('login'); toggleMobileMenu(false);" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 font-bold border border-emerald-400/35 transition text-center">Sign In</button>
+      <button onclick="signOutUser(); toggleMobileMenu(false);" class="w-full py-2.5 px-4 rounded-xl bg-emerald-950/50 hover:bg-emerald-900/50 text-emerald-300 font-semibold border border-emerald-500/25 transition flex items-center justify-center space-x-2">
         <i data-lucide="log-out" class="w-4 h-4"></i><span>Logout</span>
       </button>
     </div>
@@ -2131,12 +2277,18 @@
       openDepositModalWithPlan(p.name, p.min, p.max, p.profit, p.duration);
     }
 
-    function toggleMobileMenu(open) {
+    function toggleMobileMenu(forceOpen) {
       const drawer = document.getElementById('mobile-menu-drawer');
       const overlay = document.getElementById('mobile-menu-overlay');
+      const btn = document.getElementById('menuToggleBtn');
       if (!drawer || !overlay) return;
-      drawer.classList.toggle('active', Boolean(open));
-      overlay.classList.toggle('active', Boolean(open));
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('active');
+      drawer.classList.toggle('active', shouldOpen);
+      overlay.classList.toggle('active', shouldOpen);
+      if (btn) {
+        btn.classList.toggle('is-open', shouldOpen);
+        btn.setAttribute('aria-expanded', String(shouldOpen));
+      }
     }
 
     function setSlide(index) {
@@ -2505,7 +2657,6 @@
       }
       currentUser = session.user;
 
-      // Fast profile pre-check (RPC still enforces the atomic lock)
       const { data: existingProfile } = await supabaseClient
         .from('profiles')
         .select('balance, welcome_bonus_claimed')

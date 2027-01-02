@@ -260,25 +260,6 @@
     }
     #gm-toast.show { opacity: 1; transform: translateY(0); }
 
-    /* One-click copy wrapper */
-    .gm-code-wrap { position: relative; }
-    .gm-copy-btn {
-      position: absolute;
-      top: 0.5rem;
-      right: 0.5rem;
-      z-index: 5;
-      padding: 0.25rem 0.6rem;
-      border-radius: 0.5rem;
-      font-size: 10px;
-      font-weight: 800;
-      background: rgba(220, 38, 38, 0.25);
-      border: 1px solid rgba(239, 68, 68, 0.5);
-      color: #fecaca;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-    .gm-copy-btn:hover { background: rgba(220, 38, 38, 0.55); color: #ffffff; }
-
     /* Hide native Google Translate banner/popups */
     .goog-te-gadget { color: transparent !important; font-size: 0 !important; }
     .goog-te-gadget span,
@@ -290,7 +271,7 @@
       display: none !important;
     }
 
-    /* Right-Side Searchable Language List Drawer (matches red box in screenshot) */
+    /* Right-Side Searchable Language List Drawer */
     #gm-lang-wrapper {
       position: relative;
       display: inline-flex;
@@ -412,7 +393,6 @@
       border-bottom: 1px solid rgba(220, 38, 38, 0.25);
     }
 
-    /* Animated Menu Toggle Button (Blackberry / Red Theme) */
     .menu-toggle-btn {
       position: relative;
       width: 44px;
@@ -429,10 +409,7 @@
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .menu-toggle-btn:hover {
-      border-color: rgba(248, 113, 113, 0.9);
-      transform: scale(1.04);
-    }
+    .menu-toggle-btn:hover { border-color: rgba(248, 113, 113, 0.9); transform: scale(1.04); }
 
     .menu-toggle-btn .menu-bar {
       width: 20px;
@@ -449,22 +426,10 @@
       transform: scale(1.05) rotate(90deg);
     }
 
-    .menu-toggle-btn.is-open .menu-bar:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-      background-color: #f87171;
-    }
+    .menu-toggle-btn.is-open .menu-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); background-color: #f87171; }
+    .menu-toggle-btn.is-open .menu-bar:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+    .menu-toggle-btn.is-open .menu-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); background-color: #f87171; }
 
-    .menu-toggle-btn.is-open .menu-bar:nth-child(2) {
-      opacity: 0;
-      transform: scaleX(0.2);
-    }
-
-    .menu-toggle-btn.is-open .menu-bar:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-      background-color: #f87171;
-    }
-
-    /* Mobile Slide-In Navigation Drawer (Blackberry / Red Theme) */
     .menu-overlay {
       position: fixed;
       inset: 0;
@@ -475,11 +440,7 @@
       pointer-events: none;
       transition: opacity 0.3s ease;
     }
-
-    .menu-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .menu-overlay.active { opacity: 1; pointer-events: auto; }
 
     .menu-drawer {
       position: fixed;
@@ -499,7 +460,6 @@
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: -14px 0 38px rgba(0, 0, 0, 0.88);
     }
-
     .menu-drawer.active { transform: translateX(0); }
 
     .drawer-folder {
@@ -541,14 +501,12 @@
       text-align: left;
       transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
-
     .hub-list-item:hover {
       transform: translateX(-3px);
       background: rgba(220, 38, 38, 0.28);
       border-color: rgba(248, 113, 113, 0.7);
       color: #ffffff;
     }
-
     .hub-list-item-left { display: flex; align-items: center; gap: 0.65rem; }
     .hub-list-item i { color: #f87171 !important; flex-shrink: 0; }
 
@@ -807,10 +765,10 @@
     </div>
 
     <!-- Single-Column Searchable Language Drawer Trigger -->
-    <div id="gm-lang-wrapper" class="shrink-0">
+    <div id="gm-lang-wrapper" class="shrink-0 notranslate" data-no-translate>
       <button id="gm-lang-btn" type="button" aria-expanded="false" aria-controls="gm-lang-panel">
         <i data-lucide="languages" class="w-4 h-4 text-red-400"></i>
-        <span id="gm-lang-label">Language</span>
+        <span id="gm-lang-label">English</span>
         <span>▾</span>
       </button>
       <div id="google_translate_element" class="hidden" aria-hidden="true"></div>
@@ -818,7 +776,7 @@
   </div>
 
   <!-- Right-Side Searchable Language Panel -->
-  <aside id="gm-lang-panel" aria-label="Searchable Language Selector">
+  <aside id="gm-lang-panel" class="notranslate" data-no-translate aria-label="Searchable Language Selector">
     <div id="gm-lang-header">
       <input
         id="gm-lang-search"
@@ -829,6 +787,7 @@
       <button id="gm-lang-close" type="button" aria-label="Close language list">✕</button>
     </div>
     <ul id="gm-lang-list">
+      <li class="active" data-code="en">English</li>
       <li class="gm-lang-empty">Loading all languages...</li>
     </ul>
   </aside>
@@ -901,7 +860,7 @@
     </div>
   </header>
 
-  <!-- Mobile Slide-In Navigation Drawer (Blackberry / Red) -->
+  <!-- Mobile Slide-In Navigation Drawer -->
   <div id="mobile-menu-overlay" class="menu-overlay" onclick="toggleMobileMenu(false)"></div>
   <aside id="mobile-menu-drawer" class="menu-drawer" aria-label="Mobile Navigation Drawer">
     <div class="flex items-center justify-between pb-4 mb-4 border-b border-red-500/30">
@@ -1874,7 +1833,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-red-500/20 pb-3">
           <div>
             <h3 class="text-base font-bold text-white">Active Investments &amp; Auto-Credit ROI</h3>
-            <p class="text-[11px] text-gray-400">Real profit credited automatically by Postgres (pg_cron) from confirmed deposits based on each plan's rate &amp; cycle schedule.</p>
+            <p class="text-[11px] text-gray-400">Real profit credited automatically by Postgres (pg_cron) from confirmed/approved deposits based on each plan's rate &amp; cycle schedule.</p>
           </div>
           <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-red-600/25 border border-red-500/45 text-red-200">Auto-Credit Active</span>
         </div>
@@ -2342,7 +2301,7 @@
     </div>
   </footer>
 
-  <!-- Google Translate Init + Right-Side Searchable Drawer Controller -->
+  <!-- Google Translate Init + Right-Side Searchable Drawer Controller (English Always Included) -->
   <script type="text/javascript">
     function googleTranslateElementInit() {
       new google.translate.TranslateElement({
@@ -2358,12 +2317,41 @@
       const closeBtn = document.getElementById('gm-lang-close');
       const searchInput = document.getElementById('gm-lang-search');
       const listEl = document.getElementById('gm-lang-list');
-      let languages = [];
-      let selectedCode = '';
+      const ENGLISH_ENTRY = { code: 'en', name: 'English' };
+      let languages = [ENGLISH_ENTRY];
+      let selectedCode = 'en';
+
+      function clearGoogleTranslateCookies() {
+        const host = window.location.hostname;
+        const cookies = ['googtrans=/en/en; path=/', 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'];
+        if (host) {
+          cookies.push(`googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; domain=${host}; path=/`);
+          cookies.push(`googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; domain=.${host}; path=/`);
+        }
+        cookies.forEach(c => { document.cookie = c; });
+      }
+
+      function restoreEnglish() {
+        selectedCode = 'en';
+        if (label) label.textContent = 'English';
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo) {
+          combo.value = 'en';
+          combo.dispatchEvent(new Event('change'));
+        }
+        clearGoogleTranslateCookies();
+        if (window.location.hash && window.location.hash.includes('googtrans')) {
+          window.location.replace(window.location.href.split('#')[0]);
+        } else if (document.body.classList.contains('translated-ltr') || document.body.classList.contains('translated-rtl')) {
+          window.location.reload();
+        }
+      }
 
       function renderLanguages(filter = '') {
         const q = filter.trim().toLowerCase();
-        const matches = languages.filter(item => item.name.toLowerCase().includes(q));
+        const matches = languages.filter(item =>
+          item.name.toLowerCase().includes(q) || item.code.toLowerCase().includes(q)
+        );
         if (!matches.length) {
           listEl.innerHTML = '<li class="gm-lang-empty">No matching language</li>';
           return;
@@ -2372,17 +2360,24 @@
         matches.forEach(item => {
           const li = document.createElement('li');
           li.textContent = item.name;
+          li.dataset.code = item.code;
           if (item.code === selectedCode) li.classList.add('active');
           li.addEventListener('click', () => {
+            panel.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            if (item.code === 'en') {
+              restoreEnglish();
+              renderLanguages(searchInput.value);
+              return;
+            }
             const combo = document.querySelector('.goog-te-combo');
             if (combo) {
               combo.value = item.code;
               combo.dispatchEvent(new Event('change'));
               selectedCode = item.code;
               if (label) label.textContent = item.name;
+              renderLanguages(searchInput.value);
             }
-            panel.classList.remove('open');
-            btn.setAttribute('aria-expanded', 'false');
           });
           listEl.appendChild(li);
         });
@@ -2391,12 +2386,17 @@
       function syncFromGoogle() {
         const combo = document.querySelector('.goog-te-combo');
         if (!combo || !combo.options || combo.options.length < 2) return false;
-        languages = Array.from(combo.options)
+        const parsed = Array.from(combo.options)
           .filter(opt => opt.value)
           .map(opt => ({ code: opt.value, name: opt.textContent.trim() }));
+        const hasEnglish = parsed.some(l => l.code === 'en' || l.name.toLowerCase() === 'english');
+        languages = hasEnglish ? parsed : [ENGLISH_ENTRY, ...parsed];
+        languages.sort((a, b) => (a.code === 'en' ? -1 : b.code === 'en' ? 1 : a.name.localeCompare(b.name)));
         renderLanguages(searchInput.value);
         return true;
       }
+
+      renderLanguages('');
 
       const pollTimer = setInterval(() => {
         if (syncFromGoogle()) clearInterval(pollTimer);
@@ -2408,7 +2408,7 @@
         panel.classList.toggle('open', willOpen);
         btn.setAttribute('aria-expanded', String(willOpen));
         if (willOpen) {
-          if (!languages.length) syncFromGoogle();
+          syncFromGoogle();
           setTimeout(() => searchInput?.focus(), 40);
         }
       });
@@ -2539,6 +2539,14 @@
       return DISPOSABLE_EMAIL_DOMAINS.includes(domain) || domain.endsWith('.mailinator.com');
     }
 
+    function formatDeltaPill(balance, roiEarned) {
+      const safeBal = Number(balance || 0);
+      const safeRoi = Number(roiEarned || 0);
+      const pct = safeBal > 0 ? ((safeRoi / safeBal) * 100).toFixed(1) : '0.0';
+      const sign = safeRoi >= 0 ? '+' : '';
+      return `${sign}$${safeRoi.toFixed(2)} (${sign}${pct}%)`;
+    }
+
     let privacyMasked = false;
     function togglePrivacyMode() {
       privacyMasked = !privacyMasked;
@@ -2614,12 +2622,6 @@
         console.warn('Email engine dispatch skipped:', err);
       }
     }
-
-    const AFFILIATE_PARTNERSHIP_IMAGES = [
-      'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/IMG-20261224-WA0049.jpg',
-      'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/file_00000000ec9c91f498a56d3d7cd636f9.png',
-      'https://psbokzosswthttvxppcf.supabase.co/storage/v1/object/public/images/file_0000000095b891f493860ceed02fd043.png'
-    ];
 
     const WALLETS = {
       'USDT TRC20': 'TNKNFATEk2vMZA7FAFs5cHPim9ZQxf4G8W',
@@ -2951,701 +2953,576 @@
       `).join('');
     }
 
-    let currentUser = null;
-    let lastLoadedUserId = null;
-    let authMode = 'login';
-    let activePlan = null;
-    let currentGiftCardTitle = '';
-    let currentSlide = 0;
-    let teslaSlideIndex = 0;
-    let pendingTopInvestorPlan = null;
-    let pendingIPhone18Plan = null;
-    let iphone18FeatureIndex = 0;
-    let activeSponsorKey = 'binance';
-    let sponsorSlideIndex = 0;
-    let affiliateTimers = [];
-    let lastScrollY = window.scrollY;
-    let scrollDirection = 'down';
-    let preloaderDismissed = false;
-    let toastTimer = null;
-
-    let liveRoiTimer = null;
-    let dashboardBaseBalance = 0;
-    let dashboardBaseRoi = 0;
-    let dashboardActivePrincipal = 0;
-    let dashboardRefBalance = 0;
-
     function showToast(msg) {
       const toast = document.getElementById('gm-toast');
       const text = document.getElementById('gm-toast-text');
       if (!toast || !text) return;
       text.textContent = msg;
       toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2600);
     }
 
-    function copyTextWithToast(text, label = 'Copied to clipboard') {
-      if (!text) return;
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
-      showToast(label);
-    }
-
-    function copyDepositWallet() {
-      const addr = document.getElementById('wallet-address-display')?.textContent?.trim();
-      copyTextWithToast(addr, 'Wallet address copied');
-    }
-
-    function dismissPreloader() {
-      if (preloaderDismissed) return;
-      preloaderDismissed = true;
-      const preloader = document.getElementById('growthmax-preloader');
-      const status = document.getElementById('preloader-status');
-      if (status) status.textContent = 'Ready';
-      if (preloader) preloader.classList.add('is-hidden');
-    }
-
-    window.addEventListener('load', () => {
-      const video = document.getElementById('growthmax-preloader-video');
-      if (video && typeof video.play === 'function') video.play().catch(() => {});
-      setTimeout(dismissPreloader, 750);
-    });
-    setTimeout(dismissPreloader, 3500);
-
-    function toggleMobileMenu(forceState) {
-      const drawer = document.getElementById('mobile-menu-drawer');
-      const overlay = document.getElementById('mobile-menu-overlay');
-      const toggleBtn = document.getElementById('menuToggleBtn');
-      const isOpen = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('active');
-      drawer.classList.toggle('active', isOpen);
-      overlay.classList.toggle('active', isOpen);
-      if (toggleBtn) {
-        toggleBtn.classList.toggle('is-open', isOpen);
-        toggleBtn.setAttribute('aria-expanded', String(isOpen));
-      }
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-    }
-
-    function showSection(sectionName) {
-      const landing = document.getElementById('landing-section');
-      const dash = document.getElementById('dashboard-section');
-      if (sectionName === 'dashboard') {
-        if (!currentUser) { openAuthModal('login'); return; }
-        landing.classList.add('hidden');
-        dash.classList.remove('hidden');
-        loadUserDashboard();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        dash.classList.add('hidden');
-        landing.classList.remove('hidden');
-        renderScrollAnimations();
-      }
-    }
-
-    function scrollToHub(id) {
-      showSection('landing');
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-    }
-
-    function switchDashTab(tabName) {
-      ['overview', 'profile', 'referral'].forEach(t => {
-        const panel = document.getElementById(`dash-tab-${t}`);
-        const btn = document.getElementById(`dash-btn-${t}`);
-        if (panel) panel.classList.toggle('hidden', t !== tabName);
-        if (btn) {
-          btn.className = t === tabName
-            ? 'px-3.5 py-2 rounded-xl bg-red-600/35 text-white border border-red-500/60 font-bold transition'
-            : 'px-3.5 py-2 rounded-xl bg-[#14071f]/80 text-red-200 hover:text-white font-bold border border-red-500/25 transition';
-        }
-      });
-    }
-
-    function setSlide(index) {
-      const slides = document.querySelectorAll('.hero-slide');
-      const dots = document.querySelectorAll('.slide-dot');
-      if (!slides.length) return;
-      currentSlide = (index + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle('opacity-100', i === currentSlide));
-      slides.forEach((s, i) => s.classList.toggle('opacity-0', i !== currentSlide));
-      dots.forEach((d, i) => {
-        d.classList.toggle('bg-red-600', i === currentSlide);
-        d.classList.toggle('bg-white/40', i !== currentSlide);
-      });
-    }
-    function nextSlide() { setSlide(currentSlide + 1); }
-    function prevSlide() { setSlide(currentSlide - 1); }
-    setInterval(() => { if (!document.getElementById('landing-section')?.classList.contains('hidden')) nextSlide(); }, 5500);
+    let currentSponsorId = null, currentSponsorSlide = 0;
 
     function renderSponsorsGrid() {
       const grid = document.getElementById('sponsors-grid');
       if (!grid) return;
       const order = ['binance', 'bybit', 'trustwallet', 'elon', 'mukesh_ambani', 'amazon'];
-      grid.innerHTML = order.map(key => {
-        const s = SPONSOR_HUBS[key];
+      grid.innerHTML = order.map(id => {
+        const s = SPONSOR_HUBS[id];
         return `
-          <article class="rounded-3xl border p-5 flex flex-col justify-between gap-4 hover-zoom-3d ${s.cardClass}">
-            <div class="space-y-3">
-              <div class="h-40 rounded-2xl overflow-hidden relative border border-white/10">
-                <img src="${s.cardImage}" alt="${s.name}" onerror="this.onerror=null;this.src='${s.fallbackImage}';" class="w-full h-full object-cover">
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/80 border border-white/15 text-[10px] font-black uppercase ${s.accentText}">${s.badge}</span>
+          <article class="rounded-2xl border ${s.cardClass} p-5 flex flex-col justify-between gap-4 hover-zoom-3d shadow-xl">
+            <div class="space-y-3.5">
+              <div class="h-44 rounded-xl overflow-hidden relative border border-white/10 bg-black">
+                <img src="${s.cardImage}" alt="${s.name} Sponsor Hub" onerror="this.onerror=null;this.src='${s.fallbackImage}';" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-black/80 border border-white/15 ${s.accentText}">${s.badge}</span>
+                <span class="absolute bottom-2.5 right-2.5 text-[10px] font-mono px-2 py-0.5 rounded bg-black/80 text-gray-200">${s.depositPlan.profit} ROI</span>
               </div>
               <div>
                 <h3 class="text-xl font-black text-white">${s.name}</h3>
-                <p class="text-xs text-gray-300 mt-0.5">${s.subtitle}</p>
+                <p class="text-[11px] text-gray-300 mt-0.5">${s.subtitle}</p>
               </div>
-              <p class="text-xs text-gray-300/90 leading-relaxed line-clamp-3">${s.writeup}</p>
+              <p class="text-xs text-gray-300 leading-relaxed line-clamp-3">${s.writeup}</p>
             </div>
             <div class="flex gap-2 pt-1">
-              <button onclick="openSponsorHub('${s.id}')" class="flex-1 py-2.5 rounded-xl font-black text-xs transition ${s.accentBg}">Open Partner Hub</button>
-              <button onclick="openDepositModalWithPlan('${s.depositPlan.name}', ${s.depositPlan.min}, ${s.depositPlan.max}, '${s.depositPlan.profit}', '${s.depositPlan.duration}')" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/15 transition">Invest</button>
+              <button onclick="openSponsorHub('${s.id}')" class="flex-1 py-2.5 rounded-xl font-black text-xs transition ${s.accentBg}">Open Hub &amp; Terms</button>
+              <button onclick="openDepositModalWithPlan('${s.depositPlan.name}', ${s.depositPlan.min}, ${s.depositPlan.max}, '${s.depositPlan.profit}', '${s.depositPlan.duration}')" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-xs transition">Deposit</button>
             </div>
           </article>
         `;
       }).join('');
     }
 
-    function openSponsorHub(key) {
-      const s = SPONSOR_HUBS[key] || SPONSOR_HUBS.binance;
-      activeSponsorKey = s.id;
-      sponsorSlideIndex = 0;
-      const modal = document.getElementById('sponsor-hub-modal');
-      const card = document.getElementById('sponsor-modal-card');
-      card.className = `rounded-3xl border p-6 max-w-3xl w-full shadow-2xl space-y-5 relative max-h-[92vh] overflow-y-auto ${s.cardClass}`;
+    function openSponsorHub(id) {
+      const s = SPONSOR_HUBS[id];
+      if (!s) return;
+      currentSponsorId = id;
+      currentSponsorSlide = 0;
       document.getElementById('sponsor-modal-badge').textContent = s.badge;
       document.getElementById('sponsor-modal-title').textContent = `${s.name} Partnership Hub`;
       document.getElementById('sponsor-modal-subtitle').textContent = s.subtitle;
       document.getElementById('sponsor-modal-writeup').textContent = s.writeup;
       document.getElementById('sponsor-modal-terms').innerHTML = s.terms.map(t => `<li>${t}</li>`).join('');
-      document.getElementById('sponsor-modal-benefits').innerHTML = s.benefits.map(t => `<li>${t}</li>`).join('');
-      document.getElementById('sponsor-modal-specs').innerHTML = s.specs.map(t => `<li>${t}</li>`).join('');
-      document.getElementById('sponsor-modal-advantages').innerHTML = s.advantages.map(t => `<li>${t}</li>`).join('');
-      document.getElementById('sponsor-modal-bonuses').innerHTML = s.bonuses.map(t => `<li>${t}</li>`).join('');
+      document.getElementById('sponsor-modal-benefits').innerHTML = s.benefits.map(b => `<li>${b}</li>`).join('');
+      document.getElementById('sponsor-modal-specs').innerHTML = s.specs.map(x => `<li>${x}</li>`).join('');
+      document.getElementById('sponsor-modal-advantages').innerHTML = s.advantages.map(a => `<li>${a}</li>`).join('');
+      document.getElementById('sponsor-modal-bonuses').innerHTML = s.bonuses.map(n => `<li>${n}</li>`).join('');
       document.getElementById('sponsor-modal-testimonials').innerHTML = s.testimonials.map(t => `
-        <div class="p-3.5 rounded-xl bg-black/55 border border-white/10 space-y-1.5">
-          <p class="text-gray-200 italic">"${t.quote}"</p>
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
+          <p class="text-gray-200 italic leading-relaxed">"${t.quote}"</p>
           <p class="text-[11px] font-bold ${s.accentText}">— ${t.author}</p>
         </div>
       `).join('');
       const cta = document.getElementById('sponsor-modal-cta');
       cta.className = `sm:w-2/3 py-3 rounded-xl text-xs font-black transition ${s.accentBg}`;
-      cta.textContent = `Activate ${s.depositPlan.name} ($${s.depositPlan.min.toLocaleString()} Min)`;
+      cta.textContent = `Deposit ${s.depositPlan.name} ($${s.depositPlan.min.toLocaleString()} Min)`;
       setSponsorSlide(0);
+      const modal = document.getElementById('sponsor-hub-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       lucide.createIcons();
     }
 
     function setSponsorSlide(index) {
-      const s = SPONSOR_HUBS[activeSponsorKey] || SPONSOR_HUBS.binance;
-      sponsorSlideIndex = (index + s.slides.length) % s.slides.length;
-      const slide = s.slides[sponsorSlideIndex];
+      const s = SPONSOR_HUBS[currentSponsorId];
+      if (!s) return;
+      currentSponsorSlide = (index + s.slides.length) % s.slides.length;
+      const slide = s.slides[currentSponsorSlide];
       document.getElementById('sponsor-slide-img').src = slide.url;
       document.getElementById('sponsor-slide-tag').textContent = slide.tag;
       document.getElementById('sponsor-slide-caption').textContent = slide.caption;
       document.getElementById('sponsor-slide-desc').textContent = slide.desc;
-      document.getElementById('sponsor-slide-counter').textContent = `${sponsorSlideIndex + 1} / ${s.slides.length}`;
+      document.getElementById('sponsor-slide-counter').textContent = `${currentSponsorSlide + 1} / ${s.slides.length}`;
       s.slides.forEach((sl, i) => {
         const tab = document.getElementById(`sponsor-tab-${i}`);
         if (!tab) return;
         tab.textContent = sl.tab;
-        tab.className = i === sponsorSlideIndex
-          ? `py-2 px-3 rounded-xl font-bold border transition truncate ${s.accentBg}`
-          : 'py-2 px-3 rounded-xl font-bold border transition truncate bg-black/60 text-gray-300 border-white/15 hover:border-white/40';
+        tab.className = i === currentSponsorSlide
+          ? `py-2 px-3 rounded-xl font-bold border transition truncate ${s.accentBg} border-transparent`
+          : 'py-2 px-3 rounded-xl font-bold border transition truncate bg-black/60 text-gray-300 border-white/10 hover:border-white/30';
       });
     }
-    function nextSponsorSlide() { setSponsorSlide(sponsorSlideIndex + 1); }
-    function prevSponsorSlide() { setSponsorSlide(sponsorSlideIndex - 1); }
-    function closeSponsorHubModal() {
-      const modal = document.getElementById('sponsor-hub-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+    function nextSponsorSlide() { setSponsorSlide(currentSponsorSlide + 1); }
+    function prevSponsorSlide() { setSponsorSlide(currentSponsorSlide - 1); }
+    function closeSponsorHubModal() { const m = document.getElementById('sponsor-hub-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
     function proceedFromSponsorHub() {
-      const s = SPONSOR_HUBS[activeSponsorKey] || SPONSOR_HUBS.binance;
+      const s = SPONSOR_HUBS[currentSponsorId];
       closeSponsorHubModal();
-      openDepositModalWithPlan(s.depositPlan.name, s.depositPlan.min, s.depositPlan.max, s.depositPlan.profit, s.depositPlan.duration);
+      if (s) openDepositModalWithPlan(s.depositPlan.name, s.depositPlan.min, s.depositPlan.max, s.depositPlan.profit, s.depositPlan.duration);
     }
 
-    function toggleIPhone18Feature() {
-      iphone18FeatureIndex = (iphone18FeatureIndex + 1) % 2;
-      renderIPhone18Feature();
-    }
+    const IPHONE18_FEATURES = [
+      { badge: '3rd Plan Exclusive • Click Phone', state: 'Feature 1 / 2', title: 'Current USD Price: $1,199 USD', desc: 'Apple iPhone 18 Pro Max benchmark retail price is $1,199 USD — deposit into the 3rd Plan (Pro / Expert: $2,000 – $4,999) and receive it FREE.' },
+      { badge: '3rd Plan Reward • Click Phone', state: 'Feature 2 / 2', title: 'FREE on 3rd Plan Deposit', desc: 'Qualifying Pro / Expert investors unlock 35% ROI over 72H / 30 Days plus FREE Apple iPhone 18 Pro Max hardware reward eligibility.' }
+    ];
+    let currentIPhone18Feature = 0;
     function renderIPhone18Feature() {
-      const titleEl = document.getElementById('iphone18-feature-title');
-      const descEl = document.getElementById('iphone18-feature-desc');
-      const stateEl = document.getElementById('iphone18-feature-state');
-      if (!titleEl || !descEl) return;
-      if (iphone18FeatureIndex === 0) {
-        titleEl.textContent = 'Current USD Price: $1,199 USD';
-        descEl.textContent = 'Benchmark flagship retail pricing for the Apple iPhone 18 Pro Max is $1,199 USD. Click the spinning phone again to view how you get it FREE on the 3rd Plan.';
-        if (stateEl) stateEl.textContent = 'Feature 1 / 2';
-      } else {
-        titleEl.textContent = 'FREE on 3rd Plan ($2,000 – $4,999)';
-        descEl.textContent = 'Deposit into the 3rd Plan (Pro / Expert: 35% ROI • 72H / 30 Days) to qualify for a FREE Apple iPhone 18 Pro Max hardware reward alongside your returns.';
-        if (stateEl) stateEl.textContent = 'Feature 2 / 2';
-      }
+      const f = IPHONE18_FEATURES[currentIPhone18Feature];
+      document.getElementById('iphone18-feature-badge').textContent = f.badge;
+      document.getElementById('iphone18-feature-state').textContent = f.state;
+      document.getElementById('iphone18-feature-title').textContent = f.title;
+      document.getElementById('iphone18-feature-desc').textContent = f.desc;
     }
-    function openIPhone18Hub(name, min, max, profit, duration) {
-      pendingIPhone18Plan = { name, min, max, profit, duration };
-      const modal = document.getElementById('iphone18-hub-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      const vid = document.getElementById('iphone18-modal-video');
-      if (vid && typeof vid.play === 'function') vid.play().catch(() => {});
-    }
-    function closeIPhone18HubModal() {
-      const modal = document.getElementById('iphone18-hub-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-    function proceedFromIPhone18HubToDeposit() {
-      const plan = pendingIPhone18Plan || { name: 'Pro/Expert', min: 2000, max: 4999, profit: '35%', duration: '72H / 30 Days' };
-      closeIPhone18HubModal();
-      openDepositModalWithPlan(plan.name, plan.min, plan.max, plan.profit, plan.duration);
-    }
+    function toggleIPhone18Feature() { currentIPhone18Feature = (currentIPhone18Feature + 1) % IPHONE18_FEATURES.length; renderIPhone18Feature(); }
+    function openIPhone18Hub() { renderIPhone18Feature(); const m = document.getElementById('iphone18-hub-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeIPhone18HubModal() { const m = document.getElementById('iphone18-hub-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function proceedFromIPhone18HubToDeposit() { closeIPhone18HubModal(); openDepositModalWithPlan('Pro/Expert', 2000, 4999, '35%', '72H / 30 Days'); }
 
-    function openTopInvestorHub(name, min, max, profit, duration) {
-      pendingTopInvestorPlan = { name, min, max, profit, duration };
-      setTeslaSlide(0);
-      const modal = document.getElementById('tesla-hub-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-    function closeTeslaHubModal() {
-      const modal = document.getElementById('tesla-hub-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-    function setTeslaSlide(idx) {
-      teslaSlideIndex = (idx + TESLA_MODEL_3_SLIDES.length) % TESLA_MODEL_3_SLIDES.length;
-      const s = TESLA_MODEL_3_SLIDES[teslaSlideIndex];
-      document.getElementById('tesla-slide-img').src = s.url;
-      document.getElementById('tesla-slide-badge').textContent = s.badge;
-      document.getElementById('tesla-slide-title').textContent = s.title;
-      document.getElementById('tesla-slide-counter').textContent = `${teslaSlideIndex + 1} / ${TESLA_MODEL_3_SLIDES.length}`;
+    let currentTeslaSlide = 0;
+    function setTeslaSlide(index) {
+      currentTeslaSlide = (index + TESLA_MODEL_3_SLIDES.length) % TESLA_MODEL_3_SLIDES.length;
+      const slide = TESLA_MODEL_3_SLIDES[currentTeslaSlide];
+      document.getElementById('tesla-slide-img').src = slide.url;
+      document.getElementById('tesla-slide-badge').textContent = slide.badge;
+      document.getElementById('tesla-slide-title').textContent = slide.title;
+      document.getElementById('tesla-slide-counter').textContent = `${currentTeslaSlide + 1} / ${TESLA_MODEL_3_SLIDES.length}`;
       for (let i = 0; i < 3; i++) {
         const tab = document.getElementById(`tesla-tab-${i}`);
-        if (!tab) continue;
-        tab.className = i === teslaSlideIndex
+        if (tab) tab.className = i === currentTeslaSlide
           ? 'py-2 px-3 rounded-xl font-bold bg-red-600 text-white border border-red-400/50 transition'
           : 'py-2 px-3 rounded-xl font-bold bg-black/60 text-gray-300 border border-white/10 hover:border-red-500 transition';
       }
     }
-    function nextTeslaSlide() { setTeslaSlide(teslaSlideIndex + 1); }
-    function prevTeslaSlide() { setTeslaSlide(teslaSlideIndex - 1); }
-    function proceedFromTeslaHubToDeposit() {
-      const plan = pendingTopInvestorPlan || { name: 'Top Investor', min: 5000, max: 1000000, profit: '42%', duration: '98H / 62 Days' };
-      closeTeslaHubModal();
-      openDepositModalWithPlan(plan.name, plan.min, plan.max, plan.profit, plan.duration);
+    function nextTeslaSlide() { setTeslaSlide(currentTeslaSlide + 1); }
+    function prevTeslaSlide() { setTeslaSlide(currentTeslaSlide - 1); }
+    function openTopInvestorHub(name, min, max, profit, duration) {
+      selectedPlan = { name, min, max, profit, duration };
+      setTeslaSlide(0);
+      const m = document.getElementById('tesla-hub-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      lucide.createIcons();
     }
+    function closeTeslaHubModal() { const m = document.getElementById('tesla-hub-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function proceedFromTeslaHubToDeposit() {
+      closeTeslaHubModal();
+      openDepositModalWithPlan('Top Investor', 5000, 1000000, '42%', '98H / 62 Days');
+    }
+
+    function toggleMobileMenu(forceState) {
+      const overlay = document.getElementById('mobile-menu-overlay');
+      const drawer = document.getElementById('mobile-menu-drawer');
+      const btn = document.getElementById('menuToggleBtn');
+      const isOpen = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('active');
+      overlay.classList.toggle('active', isOpen);
+      drawer.classList.toggle('active', isOpen);
+      if (btn) { btn.classList.toggle('is-open', isOpen); btn.setAttribute('aria-expanded', String(isOpen)); }
+    }
+
+    function scrollToHub(id) {
+      const landing = document.getElementById('landing-section');
+      const dash = document.getElementById('dashboard-section');
+      if (landing && landing.classList.contains('hidden')) {
+        dash?.classList.add('hidden');
+        landing.classList.remove('hidden');
+      }
+      setTimeout(() => {
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.slide-dot');
+    function setSlide(index) {
+      if (!slides.length) return;
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => { s.classList.toggle('opacity-100', i === currentSlide); s.classList.toggle('opacity-0', i !== currentSlide); });
+      dots.forEach((d, i) => { d.classList.toggle('bg-red-600', i === currentSlide); d.classList.toggle('bg-white/40', i !== currentSlide); });
+    }
+    function nextSlide() { setSlide(currentSlide + 1); }
+    function prevSlide() { setSlide(currentSlide - 1); }
+    setInterval(nextSlide, 5500);
 
     function openHowItWorksModal() { const m = document.getElementById('how-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeHowItWorksModal() { const m = document.getElementById('how-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
-    function openDepositModal() {
-      if (!currentUser) { openAuthModal('login'); return; }
-      document.getElementById('deposit-step-1').classList.remove('hidden');
-      document.getElementById('deposit-step-2').classList.add('hidden');
-      document.getElementById('deposit-msg').textContent = '';
-      const m = document.getElementById('deposit-modal'); m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function openDepositModalWithPlan(name, min, max, profit, duration) {
-      if (!currentUser) { openAuthModal('login'); return; }
-      openDepositModal();
-      selectPlan(name, min, max, profit, duration);
-    }
-    function closeDepositModal() { const m = document.getElementById('deposit-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function backToStep1() {
-      document.getElementById('deposit-step-2').classList.add('hidden');
-      document.getElementById('deposit-step-1').classList.remove('hidden');
-    }
-    function selectPlan(name, min, max, profit, duration) {
-      activePlan = { name, min, max, profit, duration };
-      document.getElementById('deposit-step-1').classList.add('hidden');
-      document.getElementById('deposit-step-2').classList.remove('hidden');
-      document.getElementById('selected-plan-title').textContent = `${name} • ${profit} ROI • ${duration}`;
-      document.getElementById('deposit-amount').value = min;
-      updateWalletDisplay();
-    }
-    function updateWalletDisplay() {
-      const method = document.getElementById('payment-method').value;
-      document.getElementById('wallet-address-display').textContent = WALLETS[method] || WALLETS['USDT TRC20'];
-    }
-    async function submitDeposit() {
-      if (!currentUser || !activePlan) return;
-      const amount = Number(document.getElementById('deposit-amount').value);
-      const method = document.getElementById('payment-method').value;
-      const txnHash = document.getElementById('txn-hash').value.trim();
-      const msg = document.getElementById('deposit-msg');
-      if (!amount || amount < activePlan.min || amount > activePlan.max) {
-        msg.innerHTML = `<span class="text-red-400">Enter an amount between $${activePlan.min.toLocaleString()} and $${activePlan.max.toLocaleString()}.</span>`;
-        return;
+    let currentUser = null, isLoginMode = true, selectedPlan = null;
+
+    function showSection(sectionName) {
+      const landing = document.getElementById('landing-section');
+      const dash = document.getElementById('dashboard-section');
+      if (sectionName === 'dashboard') {
+        if (!currentUser) { openAuthModal('login'); return; }
+        landing.classList.add('hidden'); dash.classList.remove('hidden');
+        loadDashboardData();
+      } else {
+        dash.classList.add('hidden'); landing.classList.remove('hidden');
       }
-      if (!txnHash) {
-        msg.innerHTML = `<span class="text-red-400">Please enter the transaction hash / TxID.</span>`;
-        return;
-      }
-      const { error } = await supabaseClient.from('deposits').insert([{
-        user_id: currentUser.id,
-        user_email: currentUser.email,
-        plan_name: activePlan.name,
-        amount,
-        payment_method: method,
-        txn_hash: txnHash,
-        status: 'pending'
-      }]);
-      if (error) {
-        msg.innerHTML = `<span class="text-red-400">${error.message}</span>`;
-        return;
-      }
-      dispatchGrowthmaxEmail({
-        event: 'deposit_submitted',
-        email: currentUser.email,
-        plan: activePlan.name,
-        amount,
-        method,
-        txn_hash: txnHash
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchDashTab(tab) {
+      ['overview', 'profile', 'referral'].forEach(t => {
+        document.getElementById(`dash-tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`dash-btn-${t}`);
+        if (btn) btn.className = t === tab
+          ? 'px-3.5 py-2 rounded-xl bg-red-600/35 text-white border border-red-500/60 font-bold transition'
+          : 'px-3.5 py-2 rounded-xl bg-[#14071f]/80 text-red-200 hover:text-white font-bold border border-red-500/25 transition';
       });
-      msg.innerHTML = `<span class="text-emerald-400 font-bold">Deposit submitted for verification!</span>`;
-      loadUserDashboard();
-      setTimeout(closeDepositModal, 1200);
-    }
-
-    function openGiftCardCheckout(title) {
-      if (!currentUser) { openAuthModal('login'); return; }
-      currentGiftCardTitle = title;
-      document.getElementById('gc-selected-title').value = title;
-      document.getElementById('gc-brand-note').textContent = GIFT_CARD_NOTES[title] || 'Instant voucher issued from balance.';
-      document.getElementById('gc-modal-msg').textContent = '';
-      const m = document.getElementById('giftcard-modal'); m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closeGiftCardModal() { const m = document.getElementById('giftcard-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    async function processGiftCardPurchase() {
-      if (!currentUser) return;
-      const amount = Number(document.getElementById('gc-amount').value);
-      const msg = document.getElementById('gc-modal-msg');
-      const { data: profile } = await supabaseClient.from('profiles').select('balance').eq('id', currentUser.id).single();
-      const bal = Number(profile?.balance || 0);
-      if (bal < amount) {
-        msg.innerHTML = `<span class="text-red-400 font-bold">Insufficient balance ($${bal.toFixed(2)} available).</span>`;
-        return;
-      }
-      const code = `GM-${Math.random().toString(36).substring(2, 6).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
-      const { error: upErr } = await supabaseClient.from('profiles').update({ balance: bal - amount }).eq('id', currentUser.id);
-      if (upErr) { msg.innerHTML = `<span class="text-red-400">${upErr.message}</span>`; return; }
-      await supabaseClient.from('giftcard_orders').insert([{
-        user_id: currentUser.id,
-        user_email: currentUser.email,
-        card_type: currentGiftCardTitle,
-        amount,
-        voucher_code: code,
-        status: 'issued'
-      }]);
-      msg.innerHTML = `<span class="text-emerald-400 font-mono font-bold">Issued Code: ${code}</span>`;
-      loadUserDashboard();
-    }
-
-    async function investRealEstate(propertyName, minAmount) {
-      if (!currentUser) { openAuthModal('login'); return; }
-      openDepositModalWithPlan(`Real Estate: ${propertyName}`, minAmount, 1000000, '12.8% APY', 'Quarterly');
     }
 
     function openAuthModal(mode = 'login') {
-      authMode = mode;
-      document.getElementById('auth-title').textContent = mode === 'login' ? 'Sign In to GROWTHMAX' : 'Create GROWTHMAX Account';
-      document.getElementById('auth-submit-btn').textContent = mode === 'login' ? 'Sign In' : 'Register Now';
-      document.getElementById('auth-toggle-text').textContent = mode === 'login' ? "Don't have an account?" : 'Already have an account?';
-      document.getElementById('auth-toggle-btn').textContent = mode === 'login' ? 'Register Now' : 'Sign In';
+      isLoginMode = mode === 'login';
+      document.getElementById('auth-title').textContent = isLoginMode ? 'Sign In to GROWTHMAX' : 'Register on GROWTHMAX';
+      document.getElementById('auth-submit-btn').textContent = isLoginMode ? 'Sign In' : 'Create Account';
+      document.getElementById('auth-toggle-text').textContent = isLoginMode ? "Don't have an account?" : "Already have an account?";
+      document.getElementById('auth-toggle-btn').textContent = isLoginMode ? 'Register Now' : 'Sign In';
       document.getElementById('auth-modal-msg').textContent = '';
       const m = document.getElementById('auth-modal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
     function closeAuthModal() { const m = document.getElementById('auth-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function toggleAuthMode() { openAuthModal(authMode === 'login' ? 'register' : 'login'); }
+    function toggleAuthMode() { openAuthModal(isLoginMode ? 'register' : 'login'); }
 
     async function handleAuthSubmit(e) {
       e.preventDefault();
-      const email = document.getElementById('auth-email').value.trim();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
       const password = document.getElementById('auth-password').value;
-      const msg = document.getElementById('auth-modal-msg');
-      if (authMode === 'register' && isDisposableEmail(email)) {
-        msg.innerHTML = '<span class="text-red-400">Disposable email addresses are not supported.</span>';
-        return;
+      const msgEl = document.getElementById('auth-modal-msg');
+      const btn = document.getElementById('auth-submit-btn');
+      btn.disabled = true; btn.textContent = 'Processing...'; msgEl.textContent = '';
+
+      if (!isLoginMode && isDisposableEmail(email)) {
+        msgEl.innerHTML = '<span class="text-red-400">Disposable/temporary email addresses are not allowed.</span>';
+        btn.disabled = false; btn.textContent = 'Create Account'; return;
       }
-      msg.innerHTML = '<span class="text-gray-300">Authenticating...</span>';
-      if (authMode === 'login') {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-        if (error) { msg.innerHTML = `<span class="text-red-400">${error.message}</span>`; return; }
-        currentUser = data.user;
-        closeAuthModal();
-        showSection('dashboard');
-      } else {
-        const refBy = new URLSearchParams(window.location.search).get('ref') || null;
-        const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { data: { referred_by: refBy } } });
-        if (error) { msg.innerHTML = `<span class="text-red-400">${error.message}</span>`; return; }
-        dispatchGrowthmaxEmail({ event: 'user_registered', email, referred_by: refBy });
-        if (data.session) {
+
+      try {
+        const refCode = new URLSearchParams(window.location.search).get('ref') || localStorage.getItem('gm_ref') || null;
+        if (isLoginMode) {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
           currentUser = data.user;
-          closeAuthModal();
-          showSection('dashboard');
+          closeAuthModal(); showSection('dashboard');
+          await dispatchGrowthmaxEmail({ event_type: 'login', email: currentUser.email, user_id: currentUser.id });
         } else {
-          msg.innerHTML = '<span class="text-emerald-400">Account created! Check your email to verify.</span>';
+          const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { data: { referred_by: refCode } } });
+          if (error) throw error;
+          if (data.user) {
+            await supabaseClient.from('profiles').upsert({
+              id: data.user.id, email: data.user.email, balance: 0, total_roi_earned: 0, ref_balance: 0, recovered_balance: 0, referred_by: refCode
+            }, { onConflict: 'id' });
+            await dispatchGrowthmaxEmail({ event_type: 'welcome', email: data.user.email, user_id: data.user.id, referred_by: refCode });
+            if (refCode) await dispatchGrowthmaxEmail({ event_type: 'referral', referred_email: data.user.email, referral_code: refCode });
+          }
+          msgEl.innerHTML = '<span class="text-emerald-400">Account created! Check email or sign in.</span>';
+          btn.disabled = false; btn.textContent = 'Create Account';
         }
+      } catch (err) {
+        msgEl.innerHTML = `<span class="text-red-400">${err.message}</span>`;
+        btn.disabled = false; btn.textContent = isLoginMode ? 'Sign In' : 'Create Account';
       }
     }
 
     async function signOutUser() {
       await supabaseClient.auth.signOut();
       currentUser = null;
-      lastLoadedUserId = null;
       showSection('landing');
-      showToast('Signed out');
     }
 
-    async function loadUserDashboard() {
+    function updateAuthUI() {
+      const container = document.getElementById('auth-buttons-container');
+      if (!container) return;
+      if (currentUser) {
+        container.innerHTML = `<button onclick="showSection('dashboard')" class="px-4 py-2 text-xs font-bold btn-3d-red text-white rounded-xl">Dashboard</button>`;
+      } else {
+        container.innerHTML = `
+          <button onclick="openAuthModal('login')" class="px-4 py-2 text-xs font-bold text-gray-100 hover:text-white bg-black/40 border border-white/20 hover:border-red-500 rounded-xl transition">Sign In</button>
+          <button onclick="openAuthModal('register')" class="px-4 py-2 text-xs font-bold text-white btn-3d-red rounded-xl transition">Get Started</button>
+        `;
+      }
+    }
+
+    async function loadDashboardData() {
       if (!currentUser) return;
       document.getElementById('user-email-display').textContent = currentUser.email;
       document.getElementById('profile-email').value = currentUser.email;
-      const refUrl = `${window.location.origin}${window.location.pathname}?ref=${currentUser.id}`;
-      document.getElementById('ref-link-input').value = refUrl;
+      document.getElementById('ref-link-input').value = `${window.location.origin}${window.location.pathname}?ref=${currentUser.id}`;
 
-      const { data: profile } = await supabaseClient.from('profiles').select('*').eq('id', currentUser.id).single();
-      const bal = Number(profile?.balance || 0);
-      const roi = Number(profile?.total_roi || 0);
-      const refBal = Number(profile?.referral_earnings || 0);
-      const recovered = Number(profile?.recovered_funds || 0);
+      const { data: profile } = await supabaseClient.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
+      const balance = Number(profile?.balance ?? 0);
+      const totalRoi = Number(profile?.total_roi_earned ?? profile?.total_roi ?? 0);
+      const refBal = Number(profile?.ref_balance ?? profile?.referral_earnings ?? 0);
+      const recovered = Number(profile?.recovered_balance ?? profile?.recovered_funds ?? 0);
       const username = profile?.username || currentUser.email.split('@')[0];
 
-      dashboardBaseBalance = bal;
-      dashboardBaseRoi = roi;
-      dashboardRefBalance = refBal;
-      lastPortfolioSnapshot = { balance: bal, roi, principal: 0, ref: refBal };
-
       document.getElementById('welcome-username-text').textContent = username;
-      document.getElementById('profile-username').value = username;
-      document.getElementById('user-balance').textContent = `$${bal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      document.getElementById('user-total-roi').textContent = `$${roi.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      document.getElementById('user-ref-balance').textContent = `$${refBal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      document.getElementById('recoveredBalanceDisplay').textContent = `$${recovered.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
-      const pnlPct = bal > 0 ? ((roi / bal) * 100).toFixed(1) : '0.0';
-      document.getElementById('hero-pnl-badge').textContent = `+$${roi.toFixed(2)} (${pnlPct}%)`;
-      document.getElementById('alloc-val-cash').textContent = `$${bal.toFixed(2)}`;
-      document.getElementById('alloc-val-ref').textContent = `$${refBal.toFixed(2)}`;
-      renderPortfolioSparkline();
+      document.getElementById('profile-username').value = profile?.username || '';
+      document.getElementById('user-balance').textContent = `$${balance.toFixed(2)}`;
+      document.getElementById('hero-pnl-badge').textContent = formatDeltaPill(balance, totalRoi);
+      document.getElementById('user-total-roi').textContent = `$${totalRoi.toFixed(2)}`;
+      document.getElementById('user-ref-balance').textContent = `$${refBal.toFixed(2)}`;
+      document.getElementById('recoveredBalanceDisplay').textContent = `$${recovered.toFixed(2)}`;
 
       const { data: deposits } = await supabaseClient.from('deposits').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false });
       const depList = deposits || [];
-      document.getElementById('deposit-count-badge').textContent = String(depList.length);
+      document.getElementById('deposit-count-badge').textContent = depList.length;
       document.getElementById('deposit-history').innerHTML = depList.length
-        ? depList.map(d => `<div class="p-3 rounded-xl bg-black/55 border border-white/10 flex justify-between items-center"><div><p class="font-bold text-white">$${Number(d.amount).toLocaleString()} • ${d.plan_name}</p><p class="text-[10px] text-gray-400">${d.payment_method}</p></div><span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${d.status === 'approved' || d.status === 'confirmed' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${d.status}</span></div>`).join('')
+        ? depList.map(d => `<div class="p-2.5 rounded-xl bg-black/50 border border-white/10 flex justify-between"><div><p class="font-bold text-white">$${Number(d.amount).toFixed(2)} • ${d.plan_name || 'Yield'}</p><p class="text-[10px] text-gray-400">${d.method || 'Crypto'}</p></div><span class="text-[10px] font-bold uppercase ${d.status === 'approved' || d.status === 'confirmed' ? 'text-emerald-400' : 'text-amber-300'}">${d.status || 'pending'}</span></div>`).join('')
         : '<p class="text-gray-400">No deposits recorded yet.</p>';
 
-      const activeDeps = depList.filter(d => d.status === 'approved' || d.status === 'confirmed');
-      const activePrincipal = activeDeps.reduce((acc, d) => acc + Number(d.amount || 0), 0);
-      dashboardActivePrincipal = activePrincipal;
-      lastPortfolioSnapshot.principal = activePrincipal;
+      const confirmedDeps = depList.filter(d => d.status === 'approved' || d.status === 'confirmed');
+      const activePrincipal = confirmedDeps.reduce((sum, d) => sum + Number(d.amount || 0), 0);
+      document.getElementById('active-investments-list').innerHTML = confirmedDeps.length
+        ? confirmedDeps.map(d => `<div class="p-3.5 rounded-2xl bg-black/55 border border-red-500/25 flex flex-wrap items-center justify-between gap-2"><div><p class="font-bold text-white">${d.plan_name || 'Yield Plan'}</p><p class="text-[10px] text-gray-400">Principal: $${Number(d.amount).toFixed(2)}</p></div><span class="font-mono font-bold text-emerald-300">Auto-Crediting</span></div>`).join('')
+        : '<p class="text-gray-400">No active yield plans yet. Select a package to begin auto-crediting ROI.</p>';
+
+      const totalCap = Math.max(1, balance + activePrincipal + refBal);
+      document.getElementById('alloc-bar-cash').style.width = `${(balance / totalCap) * 100}%`;
+      document.getElementById('alloc-bar-active').style.width = `${(activePrincipal / totalCap) * 100}%`;
+      document.getElementById('alloc-bar-ref').style.width = `${(refBal / totalCap) * 100}%`;
+      document.getElementById('alloc-val-cash').textContent = `$${balance.toFixed(2)}`;
       document.getElementById('alloc-val-active').textContent = `$${activePrincipal.toFixed(2)}`;
+      document.getElementById('alloc-val-ref').textContent = `$${refBal.toFixed(2)}`;
 
-      const totalAlloc = Math.max(1, bal + activePrincipal + refBal);
-      document.getElementById('alloc-bar-cash').style.width = `${(bal / totalAlloc) * 100}%`;
-      document.getElementById('alloc-bar-active').style.width = `${(activePrincipal / totalAlloc) * 100}%`;
-      document.getElementById('alloc-bar-ref').style.width = `${(refBal / totalAlloc) * 100}%`;
-
-      document.getElementById('active-investments-list').innerHTML = activeDeps.length
-        ? activeDeps.map(d => `<div class="p-3.5 rounded-2xl bg-black/60 border border-red-500/25 flex flex-wrap justify-between items-center gap-2"><div><p class="font-bold text-white">${d.plan_name}</p><p class="text-[10px] text-gray-400">Principal: $${Number(d.amount).toLocaleString()}</p></div><span class="px-2.5 py-1 rounded-full bg-red-600/25 text-red-200 font-mono text-[10px] font-bold">Earning ROI</span></div>`).join('')
-        : '<p class="text-gray-400">No active confirmed investments yet. Select a Yield Package to start.</p>';
+      lastPortfolioSnapshot = { balance, roi: totalRoi, principal: activePrincipal, ref: refBal };
+      renderPortfolioSparkline();
 
       const { data: withdrawals } = await supabaseClient.from('withdrawals').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false });
       const wList = withdrawals || [];
-      document.getElementById('withdrawal-count-badge').textContent = String(wList.length);
+      document.getElementById('withdrawal-count-badge').textContent = wList.length;
       document.getElementById('withdrawal-history').innerHTML = wList.length
-        ? wList.map(w => `<div class="p-3 rounded-xl bg-black/55 border border-white/10 flex justify-between items-center"><div><p class="font-bold text-white">$${Number(w.amount).toLocaleString()}</p><p class="text-[10px] font-mono text-gray-400 truncate max-w-[150px]">${w.wallet_address}</p></div><span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-red-950/80 text-red-300">${w.status}</span></div>`).join('')
-        : '<p class="text-gray-400">No withdrawals yet.</p>';
+        ? wList.map(w => `<div class="p-2.5 rounded-xl bg-black/50 border border-white/10 flex justify-between"><div><p class="font-bold text-white">$${Number(w.amount).toFixed(2)}</p><p class="text-[10px] text-gray-400 truncate max-w-[140px]">${w.wallet_address}</p></div><span class="text-[10px] font-bold uppercase ${w.status === 'approved' ? 'text-emerald-400' : 'text-amber-300'}">${w.status || 'pending'}</span></div>`).join('')
+        : '<p class="text-gray-400">No withdrawals requested yet.</p>';
 
-      const { data: cards } = await supabaseClient.from('giftcard_orders').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false });
-      const cList = cards || [];
-      document.getElementById('giftcard-history').innerHTML = cList.length
-        ? cList.map(c => `<div class="p-3 rounded-xl bg-black/55 border border-white/10 flex flex-wrap justify-between items-center gap-2"><div><p class="font-bold text-white">${c.card_type} — $${Number(c.amount).toFixed(2)}</p><p class="text-[10px] text-gray-400">${c.status}</p></div><span class="font-mono text-xs text-red-300 bg-red-950/60 px-2.5 py-1 rounded-lg border border-red-500/30">${c.voucher_code}</span></div>`).join('')
+      const { data: gcs } = await supabaseClient.from('gift_cards').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false });
+      const gcList = gcs || [];
+      document.getElementById('giftcard-history').innerHTML = gcList.length
+        ? gcList.map(g => `<div class="p-3 rounded-xl bg-black/50 border border-white/10 flex flex-wrap justify-between gap-2"><div><p class="font-bold text-white">${g.brand} — $${Number(g.amount).toFixed(2)}</p><p class="font-mono text-[11px] text-emerald-300">${g.code}</p></div><span class="text-[10px] text-gray-400">${new Date(g.created_at).toLocaleDateString()}</span></div>`).join('')
         : '<p class="text-gray-400">No gift card orders logged yet.</p>';
-    }
 
-    async function submitWithdrawal() {
-      if (!currentUser) return;
-      const amount = Number(document.getElementById('withdraw-amount').value);
-      const address = document.getElementById('withdraw-address').value.trim();
-      const msg = document.getElementById('withdraw-msg');
-      if (!amount || amount < 10) { msg.innerHTML = '<span class="text-red-400">Minimum withdrawal is $10.</span>'; return; }
-      if (!address) { msg.innerHTML = '<span class="text-red-400">Enter destination wallet address.</span>'; return; }
-      const { error } = await supabaseClient.from('withdrawals').insert([{
-        user_id: currentUser.id,
-        user_email: currentUser.email,
-        amount,
-        wallet_address: address,
-        status: 'pending'
-      }]);
-      if (error) { msg.innerHTML = `<span class="text-red-400">${error.message}</span>`; return; }
-      msg.innerHTML = '<span class="text-emerald-400 font-bold">Withdrawal request queued.</span>';
-      loadUserDashboard();
+      const { data: refs } = await supabaseClient.from('profiles').select('email, created_at').eq('referred_by', currentUser.id);
+      const refList = refs || [];
+      document.getElementById('referrals-list').innerHTML = refList.length
+        ? refList.map(r => `<div class="p-2.5 rounded-xl bg-black/50 border border-white/10 flex justify-between"><span class="text-white font-mono">${r.email}</span><span class="text-[10px] text-gray-400">${new Date(r.created_at).toLocaleDateString()}</span></div>`).join('')
+        : '<p class="text-gray-400">No referred users registered under your link yet.</p>';
     }
 
     async function updateProfileUsername() {
       if (!currentUser) return;
       const username = document.getElementById('profile-username').value.trim();
-      const status = document.getElementById('username-status');
-      if (!username) { status.innerHTML = '<span class="text-red-400">Username cannot be empty.</span>'; return; }
+      const statusEl = document.getElementById('username-status');
+      if (!username) { statusEl.innerHTML = '<span class="text-red-400">Enter a username.</span>'; return; }
       const { error } = await supabaseClient.from('profiles').update({ username }).eq('id', currentUser.id);
-      if (error) { status.innerHTML = `<span class="text-red-400">${error.message}</span>`; return; }
-      status.innerHTML = '<span class="text-emerald-400 font-bold">Username updated.</span>';
-      loadUserDashboard();
+      if (error) statusEl.innerHTML = `<span class="text-red-400">${error.message}</span>`;
+      else { statusEl.innerHTML = '<span class="text-emerald-400">Username updated!</span>'; document.getElementById('welcome-username-text').textContent = username; }
     }
 
     function copyRefLink() {
       const input = document.getElementById('ref-link-input');
-      copyTextWithToast(input?.value, 'Referral link copied');
-      const msg = document.getElementById('copy-msg');
-      if (msg) msg.textContent = 'Copied to clipboard!';
+      if (!input) return;
+      navigator.clipboard?.writeText(input.value);
+      document.getElementById('copy-msg').textContent = 'Referral link copied!';
+      showToast('Referral link copied');
     }
 
+    function openDepositModal() {
+      document.getElementById('deposit-step-1').classList.remove('hidden');
+      document.getElementById('deposit-step-2').classList.add('hidden');
+      document.getElementById('deposit-msg').textContent = '';
+      const m = document.getElementById('deposit-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function openDepositModalWithPlan(name, min, max, profit, duration) {
+      openDepositModal();
+      selectPlan(name, min, max, profit, duration);
+    }
+    function closeDepositModal() { const m = document.getElementById('deposit-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function selectPlan(name, min, max, profit, duration) {
+      selectedPlan = { name, min, max, profit, duration };
+      document.getElementById('deposit-step-1').classList.add('hidden');
+      document.getElementById('deposit-step-2').classList.remove('hidden');
+      document.getElementById('selected-plan-title').textContent = `${name} • ${profit} ROI • ${duration} (Min $${min})`;
+      document.getElementById('deposit-amount').value = min;
+      updateWalletDisplay();
+    }
+    function backToStep1() {
+      document.getElementById('deposit-step-2').classList.add('hidden');
+      document.getElementById('deposit-step-1').classList.remove('hidden');
+    }
+    function updateWalletDisplay() {
+      const method = document.getElementById('payment-method').value;
+      document.getElementById('wallet-address-display').textContent = WALLETS[method] || WALLETS['USDT TRC20'];
+    }
+    function copyDepositWallet() {
+      const addr = document.getElementById('wallet-address-display').textContent;
+      navigator.clipboard?.writeText(addr);
+      showToast('Deposit address copied');
+    }
+
+    async function submitDeposit() {
+      if (!currentUser) { closeDepositModal(); openAuthModal('login'); return; }
+      const amount = Number(document.getElementById('deposit-amount').value);
+      const method = document.getElementById('payment-method').value;
+      const txnHash = document.getElementById('txn-hash').value.trim();
+      const msgEl = document.getElementById('deposit-msg');
+      if (!amount || amount < (selectedPlan?.min || 50)) {
+        msgEl.innerHTML = `<span class="text-red-400">Minimum deposit for this plan is $${selectedPlan?.min || 50}.</span>`; return;
+      }
+      if (!txnHash) { msgEl.innerHTML = '<span class="text-red-400">Please enter your transaction hash / TxID.</span>'; return; }
+      const { error } = await supabaseClient.from('deposits').insert({
+        user_id: currentUser.id, email: currentUser.email, amount, method, txn_hash: txnHash,
+        plan_name: selectedPlan?.name || 'Beginners', status: 'pending'
+      });
+      if (error) msgEl.innerHTML = `<span class="text-red-400">${error.message}</span>`;
+      else {
+        msgEl.innerHTML = '<span class="text-emerald-400">Deposit submitted for verification!</span>';
+        await dispatchGrowthmaxEmail({ event_type: 'deposit_submitted', email: currentUser.email, amount, method, txn_hash: txnHash, plan_name: selectedPlan?.name });
+        setTimeout(() => { closeDepositModal(); if (!document.getElementById('dashboard-section').classList.contains('hidden')) loadDashboardData(); }, 1100);
+      }
+    }
+
+    async function submitWithdrawal() {
+      if (!currentUser) { openAuthModal('login'); return; }
+      const amount = Number(document.getElementById('withdraw-amount').value);
+      const walletAddress = document.getElementById('withdraw-address').value.trim();
+      const msgEl = document.getElementById('withdraw-msg');
+      if (!amount || amount < 10) { msgEl.innerHTML = '<span class="text-red-400">Minimum withdrawal is $10.</span>'; return; }
+      if (!walletAddress) { msgEl.innerHTML = '<span class="text-red-400">Enter a destination wallet address.</span>'; return; }
+      const { error } = await supabaseClient.from('withdrawals').insert({
+        user_id: currentUser.id, email: currentUser.email, amount, wallet_address: walletAddress, status: 'pending'
+      });
+      if (error) msgEl.innerHTML = `<span class="text-red-400">${error.message}</span>`;
+      else {
+        msgEl.innerHTML = '<span class="text-emerald-400">Withdrawal request submitted!</span>';
+        await dispatchGrowthmaxEmail({ event_type: 'withdrawal_requested', email: currentUser.email, amount, wallet_address: walletAddress });
+        document.getElementById('withdraw-amount').value = '';
+        document.getElementById('withdraw-address').value = '';
+        loadDashboardData();
+      }
+    }
+
+    let selectedGiftCardBrand = 'Amazon Gift Card';
+    function openGiftCardCheckout(brand) {
+      selectedGiftCardBrand = brand;
+      document.getElementById('gc-selected-title').value = brand;
+      document.getElementById('gc-brand-note').textContent = GIFT_CARD_NOTES[brand] || 'Instant digital voucher code issued from your Growthmax balance.';
+      document.getElementById('gc-modal-msg').textContent = 'Ready to issue voucher code.';
+      const m = document.getElementById('giftcard-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeGiftCardModal() { const m = document.getElementById('giftcard-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    async function processGiftCardPurchase() {
+      if (!currentUser) { closeGiftCardModal(); openAuthModal('login'); return; }
+      const amount = Number(document.getElementById('gc-amount').value);
+      const msgEl = document.getElementById('gc-modal-msg');
+      const code = `GM-${Math.random().toString(36).substring(2, 6).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+      const { error } = await supabaseClient.from('gift_cards').insert({
+        user_id: currentUser.id, brand: selectedGiftCardBrand, amount, code
+      });
+      if (error) msgEl.innerHTML = `<span class="text-red-400">${error.message}</span>`;
+      else {
+        msgEl.innerHTML = `<span class="text-emerald-400 font-bold">Issued: ${code}</span>`;
+        if (!document.getElementById('dashboard-section').classList.contains('hidden')) loadDashboardData();
+      }
+    }
+
+    function investRealEstate(propertyName, minAmt) { openDepositModalWithPlan(`Real Estate: ${propertyName}`, minAmt, 1000000, '12.8% APY', 'Quarterly'); }
     function openBonusHubModal() { const m = document.getElementById('bonusHubModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeBonusHubModal() { const m = document.getElementById('bonusHubModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
     function openPromoModal() { openBonusHubModal(); }
     function selectBonusOption(tier) {
       closeBonusHubModal();
       const map = {
-        '500_bonus': ['Claim $500 Bonus', 'Bonus Tier', 'Eligible accounts receive a $500 promotional credit match upon completing a verified Pro/Expert deposit.'],
-        'year_end': ['Year End Promo Offer', 'Seasonal Event', 'Holiday deposit boosts are active across 14-day, 30-day, and 62-day Growthmax yield vaults.'],
-        'top_investor': ["Top Investor's Bonus", 'VIP Allocation', 'Allocators depositing $5,000+ unlock 42% ROI cycles and Tesla Model 3 showcase eligibility.']
+        '500_bonus': ['Claim $500 Bonus', 'Eligible on verified deposits of $500+. Select a package to proceed.'],
+        'year_end': ['Year End Promo Offer', 'Seasonal bonus multiplier active for Growthmax members.'],
+        'top_investor': ["Top Investor's Bonus", 'VIP allocation & Tesla Model 3 showcase eligibility on $5,000+.']
       };
-      const [title, tag, desc] = map[tier] || map['500_bonus'];
-      openAlertModal(title, tag, desc);
+      const [title, desc] = map[tier] || ['Bonus Tier', 'Select a package to continue.'];
+      openAlertModal(title, 'Promotion', desc);
     }
-
     function initiateAutoRecovery() {
-      openAlertModal('Lost Funds Auto-Recovery', 'Case File Intake', 'Sign in and submit your transaction hash to our compliance desk to open a formal tracing file under Growthmax Investment Company.');
+      if (!currentUser) { openAuthModal('login'); return; }
+      openAlertModal('Auto-Recovery Case File', 'Active Investor Required', 'Your account is eligible for a recovery review. Our support desk will verify your active deposit status.');
     }
-
-    function openAlertModal(title, tag, message) {
-      const wrap = document.getElementById('dynamicFeedbackModal');
-      const content = document.getElementById('modalDynamicContent');
-      content.innerHTML = `
-        <div class="glass-card-3d border border-red-500/40 rounded-3xl p-6 space-y-4 shadow-2xl">
+    function openAlertModal(title, subtitle, message) {
+      const modal = document.getElementById('dynamicFeedbackModal');
+      document.getElementById('modalDynamicContent').innerHTML = `
+        <div class="glass-card-3d border border-red-500/40 rounded-3xl p-6 space-y-4 text-xs">
           <div class="flex justify-between items-start border-b border-white/10 pb-3">
-            <div><span class="text-[10px] font-black uppercase tracking-widest text-red-400">${tag}</span><h3 class="text-xl font-black text-white mt-0.5">${title}</h3></div>
+            <div><span class="text-[10px] uppercase tracking-widest text-red-400 font-bold">${subtitle}</span><h3 class="text-xl font-black text-white">${title}</h3></div>
             <button onclick="closeFeedbackModal()" class="text-gray-400 hover:text-white text-xl font-bold">&times;</button>
           </div>
-          <p class="text-xs text-gray-300 leading-relaxed">${message}</p>
-          <button onclick="closeFeedbackModal()" class="w-full py-2.5 btn-3d-red text-white font-bold rounded-xl text-xs">Close</button>
+          <p class="text-gray-300 leading-relaxed">${message}</p>
+          <button onclick="closeFeedbackModal()" class="w-full py-2.5 btn-3d-red text-white font-bold rounded-xl">Close</button>
         </div>
       `;
-      wrap.classList.remove('hidden');
-      wrap.classList.add('flex');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
     }
-    function closeFeedbackModal() {
-      const wrap = document.getElementById('dynamicFeedbackModal');
-      wrap.classList.add('hidden');
-      wrap.classList.remove('flex');
-    }
+    function closeFeedbackModal() { const m = document.getElementById('dynamicFeedbackModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function subscribeDigest(e) { e.preventDefault(); document.getElementById('digest-email').value = ''; showToast('Subscribed to Growthmax market updates'); }
 
-    function subscribeDigest(e) {
-      e.preventDefault();
-      const email = document.getElementById('digest-email')?.value?.trim();
-      if (!email) return;
-      dispatchGrowthmaxEmail({ event: 'digest_subscribed', email });
-      showToast('Subscribed to Growthmax market updates');
-      e.target.reset();
-    }
-
-    function closeLivePopup() {
-      const popup = document.getElementById('live-popup-notification');
-      popup.classList.add('translate-y-32', 'opacity-0');
-    }
-
-    const LIVE_EVENTS = [
-      ['Investor from London', 'Just deposited $2,500 in Pro / Expert Yield'],
-      ['Investor from Lagos', 'Redeemed $250 Amazon Gift Card voucher'],
-      ['Investor from Dubai', 'Activated $5,000 Top Investor 42% ROI plan'],
-      ['Investor from Frankfurt', 'Completed Real Estate tranche settlement']
+    const POPUP_EVENTS = [
+      { user: 'Investor from UK', details: 'Just deposited $2,500 in Pro / Expert Yield' },
+      { user: 'Investor from Nigeria', details: 'Claimed $120 instant Gift Card voucher' },
+      { user: 'Investor from UAE', details: 'Allocated $5,000 in Top Investor Plan' },
+      { user: 'Investor from Germany', details: 'Earned 35% cycle payout on Yield Vault' }
     ];
-    let liveEventIdx = 0;
-    setInterval(() => {
-      const popup = document.getElementById('live-popup-notification');
-      if (!popup) return;
-      const [user, details] = LIVE_EVENTS[liveEventIdx % LIVE_EVENTS.length];
-      liveEventIdx++;
-      document.getElementById('popup-user').textContent = user;
-      document.getElementById('popup-details').textContent = details;
-      popup.classList.remove('translate-y-32', 'opacity-0');
-      setTimeout(closeLivePopup, 4800);
-    }, 12000);
-
-    function renderScrollAnimations() {
-      const dirClass = scrollDirection === 'up' ? 'scroll-from-top' : '';
-      document.querySelectorAll('.reveal-on-scroll').forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.92) {
-          el.classList.toggle('scroll-from-top', scrollDirection === 'up');
-          el.classList.add('is-visible');
-        }
-      });
-      document.querySelectorAll('.affiliate-chat-card').forEach((card, i) => {
-        const rect = card.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.95) {
-          setTimeout(() => {
-            card.classList.toggle('scroll-from-top', scrollDirection === 'up');
-            card.classList.add('is-slid');
-          }, i * 120);
-        }
-      });
+    let popupIdx = 0;
+    function showLivePopup() {
+      const el = document.getElementById('live-popup-notification');
+      if (!el) return;
+      const ev = POPUP_EVENTS[popupIdx % POPUP_EVENTS.length]; popupIdx++;
+      document.getElementById('popup-user').textContent = ev.user;
+      document.getElementById('popup-details').textContent = ev.details;
+      el.classList.remove('translate-y-32', 'opacity-0');
+      setTimeout(() => el.classList.add('translate-y-32', 'opacity-0'), 4200);
     }
-    window.addEventListener('scroll', () => {
-      scrollDirection = window.scrollY < lastScrollY ? 'up' : 'down';
-      lastScrollY = window.scrollY;
-      renderScrollAnimations();
-    }, { passive: true });
+    function closeLivePopup() { document.getElementById('live-popup-notification')?.classList.add('translate-y-32', 'opacity-0'); }
+    setInterval(showLivePopup, 14000);
 
-    (async function boot() {
+    function initScrollReveals() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            entry.target.classList.add('is-slid');
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal-on-scroll, .affiliate-chat-card').forEach(el => observer.observe(el));
+    }
+
+    function dismissPreloader() {
+      const pre = document.getElementById('growthmax-preloader');
+      if (pre) pre.classList.add('is-hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
       renderSponsorsGrid();
-      setAllocationPreset('balanced');
-      renderPayoutSchedule();
       renderIPhone18Feature();
       updateROICalculator();
-      renderScrollAnimations();
-      lucide.createIcons();
+      setAllocationPreset('balanced');
+      renderPayoutSchedule();
+      initScrollReveals();
 
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (session?.user) {
-        currentUser = session.user;
-        document.getElementById('auth-buttons-container')?.classList.add('hidden');
-      }
-      supabaseClient.auth.onAuthStateChange((_event, sess) => {
-        currentUser = sess?.user || null;
-        if (currentUser && currentUser.id !== lastLoadedUserId) {
-          lastLoadedUserId = currentUser.id;
-          loadUserDashboard();
-        }
+      const refParam = new URLSearchParams(window.location.search).get('ref');
+      if (refParam) localStorage.setItem('gm_ref', refParam);
+
+      const { data } = await supabaseClient.auth.getSession();
+      currentUser = data?.session?.user || null;
+      updateAuthUI();
+
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        currentUser = session?.user || null;
+        updateAuthUI();
       });
-    })();
+
+      setTimeout(dismissPreloader, 700);
+    });
+    window.addEventListener('load', () => setTimeout(dismissPreloader, 400));
   </script>
 
   <!-- Smartsupp Live Chat Widget -->
   <script type="text/javascript">
     var _smartsupp = _smartsupp || {};
-    _smartsupp.key = 'b0b6607d850e5c8e3e91cf7b6a15403287bf1f50';
-    window.smartsupp || (function (d) {
-      var s, c, o = smartsupp = function () { o._.push(arguments); };
-      o._ = [];
-      s = d.getElementsByTagName('script')[0];
-      c = d.createElement('script');
-      c.type = 'text/javascript';
-      c.async = true;
-      c.charset = 'utf-8';
-      c.src = 'https://www.smartsuppchat.com/loader.js?';
-      s.parentNode.insertBefore(c, s);
+    _smartsupp.key = '808e2948be34b60b79f0b7f6e629d4c25e1b86d4';
+    window.smartsupp||(function(d) {
+      var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+      s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+      c.type='text/javascript';c.async=true;c.charset='utf-8';
+      c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
     })(document);
   </script>
 </body>

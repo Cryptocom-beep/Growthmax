@@ -401,7 +401,15 @@
         const SUPABASE_URL = 'https://psbokzosswthttvxppcf.supabase.co';
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBzYm9rem9zc3d0aHR0dnhwcGNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA5NjYzNDYsImV4cCI6MjEwNjU0MjM0Nn0.diXojuSglO9Q26IbsYG8JsHHvyrbxnHsz9KtFnZnD7E';
         const EMAIL_ENGINE_URL = `${SUPABASE_URL}/functions/v1/growthmax-email-engine`;
-        const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const adminClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+            auth: {
+                storageKey: 'growthmax-admin-auth-token',
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: false,
+            },
+        });
+        const client = adminClient;
 
         const CACHE = { users: [], deposits: [], withdrawals: [], recovery: [], re: [], gcOrders: [], tx: [], emails: [] };
         let currentSessionUser = null;
